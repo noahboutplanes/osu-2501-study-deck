@@ -111,6 +111,13 @@ a{color:var(--blue)}
 .tabs button.on{border-color:var(--mag);color:var(--mag)}
 .mapw{position:relative;border-radius:14px;overflow:hidden;border:1.5px solid var(--line);background:var(--card)}
 .mapw img{display:block;width:100%;height:auto}
+#lmap{height:min(72vh,640px);width:100%}
+.wpl{font:600 12px/1.1 Barlow,sans-serif;padding:2px 6px;border-radius:6px;background:rgba(15,23,35,.85);color:#fff;border:0;box-shadow:none}
+.wpl:before{display:none}
+.wpl.apt{background:#1f5fa8}
+#lmap.nolbl .wpl:not(.apt){display:none}
+.leaflet-popup-content{font:14px/1.4 Barlow,sans-serif}
+.leaflet-popup-content .ref{margin:4px 0}
 .lm{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:14px 0}
 .lmc{background:var(--card);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .lmc img{width:100%;border-radius:10px}
@@ -182,6 +189,7 @@ a{color:var(--blue)}
 
 <div class="pane" id="pa-map">
 <div class="chips" id="mapchips"></div>
+<div class="mapw" id="lmapw"><div id="lmap"></div></div>
 <div class="mapw"><img id="mapimg" alt=""></div>
 <p class="ref" id="mapcap"></p>
 </div>
@@ -535,12 +543,35 @@ $("#mlist").onclick=e=>{const b=e.target.closest("button[data-i]");if(b){mi=+b.d
 
 // practice area
 const MAPS=[
+{k:"Interactive map",live:1},
 {k:"Sectional",src:"img/pa-sectional.jpg",alt:"VFR sectional with the OSU practice area outlined and sub-areas numbered 1 to 7",cap:"The practice area outlined on the sectional, with OSU's sub-areas 1 to 7. Area 7, up to Richwood, is the complex and multi-engine triangle. Figure from OSU's Practice Area ground lesson."},
 {k:"Satellite with landmarks",src:"img/pa-satellite.jpg",alt:"Satellite map northwest of Columbus with OSU landmark waypoints labeled",cap:"Satellite view with OSU's landmark waypoints, from the Practice Area ground lesson. KOSU is at the bottom; the magenta ring is the Columbus Class C."},
 {k:"KOSU departures and arrivals",src:"img/kosu-dep-arr.jpg",alt:"Street map of KOSU departure and arrival routes by runway in use",cap:"Departure and arrival routes by runway in use, from the OSU Procedures Manual."}];
+const WPTS=[["Powell",40.1578,-83.0752,1,"right"],["Packer Lake", 40.401, -83.2335, 7, "right"], ["GUNNE (fix on V144)", 40.3635, -83.2325, -1, "right"], ["Delaware Reservoir", 40.3644, -83.0674, 6, "right"], ["North-Alum", 40.325, -82.9487, 3, "right"], ["Ostrander", 40.2704, -83.2154, 11, "right"], ["Land Bridge", 40.2424, -82.9719, 4, "top"], ["Alum Creek", 40.2116, -82.9652, 3, "bottom"], ["The Quarry", 40.2171, -83.1999, 9, "right"], ["Square Lakes", 40.2077, -83.071, 2, "right"], ["New Bridge", 40.2005, -83.1391, 8, "left"], ["Zoo", 40.1583, -83.1153, 0, "right"], ["O'Shaughnessy Dam", 40.1583, -83.1256, 0, "left"], ["33-42", 40.165, -83.2319, 10, "right"], ["Plain City", 40.1116, -83.2654, 13, "right"], ["River-Belt", 40.1125, -83.1122, 15, "top"], ["33N River", 40.1026, -83.1101, 15, "bottom"], ["315-Belt", 40.1157, -83.0348, 15, "top"], ["71-Belt", 40.1145, -82.977, 15, "top"]];
+const POWELL=1;
+const APTS=[["KOSU", 40.0795, -83.0732, -1, "right", "Ohio State University Airport. Tower 118.8, Ground 121.7, ATIS 121.35."], ["KDLZ", 40.2795, -83.1134, 5, "right", ""], ["KMRT", 40.2245, -83.3517, 12, "right", ""]];
+let LM=null,lmLayers=null;
+function ge(la,lo){return `https://earth.google.com/web/@${la},${lo},300a,2500d,35y,0h,60t,0r`}
+function loadLeaflet(cb){if(window.L)return cb();const c=document.createElement("link");c.rel="stylesheet";c.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(c);
+ const s=document.createElement("script");s.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";s.onload=cb;s.onerror=()=>{$("#lmap").innerHTML='<p class="ref" style="padding:16px">The interactive map could not load (no internet?). Use the OSU map images above.</p>'};document.head.appendChild(s)}
+function initLmap(){if(LM){setTimeout(()=>LM.invalidateSize(),50);return}
+ loadLeaflet(()=>{
+  const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:17,attribution:"Imagery © Esri, Maxar, Earthstar Geographics"});
+  const roads=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",{maxZoom:17,opacity:.7});
+  const sec=L.tileLayer("https://tiles.arcgis.com/tiles/ssFJjBXIUyZDrSYZ/arcgis/rest/services/VFR_Sectional/MapServer/tile/{z}/{y}/{x}",{minZoom:8,maxNativeZoom:12,maxZoom:15,attribution:"Sectional © FAA Aeronautical Information Services"});
+  LM=L.map("lmap",{center:[40.22,-83.13],zoom:10,layers:[sat,roads],scrollWheelZoom:false});
+  L.control.layers({"Satellite":L.layerGroup([sat,roads]),"Sectional (FAA)":sec},null,{collapsed:false}).addTo(LM);
+  const g=L.layerGroup().addTo(LM);
+  const pop=(n,la,lo,i,extra)=>{const l=i>=0?LMS[i]:null;return `<b>${esc(n)}</b>${l?`<div>${esc(l[1])}</div><div class="ref"><strong>Why it matters:</strong> ${esc(l[2])}</div>`:""}${extra?`<div>${esc(extra)}</div>`:""}<a href="${ge(la,lo)}" target="_blank" rel="noopener">3D view in Google Earth</a>`};
+  WPTS.forEach(([n,la,lo,i,d])=>L.circleMarker([la,lo],{radius:6,color:"#fff",weight:2,fillColor:"#d6338a",fillOpacity:1}).bindTooltip(n,{permanent:true,direction:d,className:"wpl",offset:d==="left"?[-6,0]:d==="right"?[6,0]:d==="top"?[0,-6]:[0,6]}).bindPopup(pop(n,la,lo,i)).addTo(g));
+  APTS.forEach(([n,la,lo,i,d,x])=>L.circleMarker([la,lo],{radius:8,color:"#fff",weight:2,fillColor:"#1f5fa8",fillOpacity:1}).bindTooltip(n,{permanent:true,direction:d,className:"wpl apt",offset:[8,0]}).bindPopup(pop(n,la,lo,i,x)).addTo(g));
+  const lbl=()=>$("#lmap").classList.toggle("nolbl",LM.getZoom()<11);LM.on("zoomend",lbl);lbl();
+ })}
 let mapk=0;
 function drawMap(){chips($("#mapchips"),MAPS.map(m=>m.k),MAPS[mapk].k,d=>{mapk=MAPS.findIndex(m=>m.k===d);drawMap()});
- const m=MAPS[mapk];$("#mapimg").src=m.src;$("#mapimg").alt=m.alt;$("#mapcap").innerHTML=esc(m.cap)+` Live charts: <a href="https://skyvector.com/airport/OSU">SkyVector</a> · 3D: <a href="https://earth.google.com/web/search/Ohio+State+University+Airport">Google Earth</a>.`}
+ const m=MAPS[mapk];$("#lmapw").style.display=m.live?"":"none";$("#mapimg").parentNode.style.display=m.live?"none":"";
+ if(m.live){initLmap();$("#mapcap").innerHTML=`Tap any waypoint for what it is, why it matters and a 3D view. Switch to the FAA sectional at top right. Zoom in to see labels. <strong>Waypoint positions were traced from OSU's ForeFlight map (accurate to roughly a quarter mile) and the practice area boundary is not drawn here.</strong> Use the Sectional tab for OSU's official boundary, and a current chart in flight.`;return}
+ $("#mapimg").src=m.src;$("#mapimg").alt=m.alt;$("#mapcap").innerHTML=esc(m.cap)+` Live charts: <a href="https://skyvector.com/airport/OSU">SkyVector</a> · 3D: <a href="https://earth.google.com/web/search/Ohio+State+University+Airport">Google Earth</a>.`}
 const G=q=>"https://earth.google.com/web/search/"+encodeURIComponent(q);
 const LMS=[
 ["Zoo and O'Shaughnessy Dam","Columbus Zoo on the east bank of the Scioto; the dam sits just west of it. A big parking lot and the dam's spillway stand out.","Inbound report point when 9L, 9R or 5 is in use. When departing on those runways, avoid flying over it (head toward Powell).","img/lm-zoo-dam.jpg","O'Shaughnessy Dam, Ohio"],
