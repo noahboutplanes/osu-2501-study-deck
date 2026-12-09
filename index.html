@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2501 Study Deck</title>
-<meta name="claude:search" content="A study site for the Commercial Pilot Stage I course flown in a Cessna 172S: spaced-repetition flashcards, mixed quizzes with fill-in-the-blank and free response, and step-by-step maneuver chair-flying drills. It looks like a sectional chart, with chart-blue and magenta on white. Similar to Anki or Quizlet, built for stage check and oral exam prep.">
+<title>OSU Flight Study Deck</title>
+<meta name="claude:search" content="A study site for collegiate flight courses: pick a course and the check you are preparing for, then study with spaced-repetition flashcards, mixed quizzes with fill-in-the-blank and free response, and step-by-step maneuver chair-flying drills, plus a practice area guide with maps, landmarks and decision drills. It looks like a sectional chart, with chart-blue and magenta on white. Similar to Anki or Quizlet, built for stage check and oral exam prep.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -90,46 +90,117 @@ th{font-size:14px;color:var(--mut);font-weight:600}
 a{color:var(--blue)}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mut);flex:none;width:7em}}
 @media(prefers-reduced-motion:no-preference){.card.flip{animation:fl .25s ease-out}@keyframes fl{from{transform:translateY(6px);opacity:.4}to{transform:none;opacity:1}}}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px;color:var(--mut);margin-bottom:10px}
+.crumb a{text-decoration:none;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin:16px 0}
+.tile{display:flex;flex-direction:column;gap:6px;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:16px;padding:16px 18px;min-height:120px;text-decoration:none;color:var(--ink)}
+.tile:hover{border-color:var(--blue)}
+.tile b{font:700 24px/1.05 "Barlow Condensed",sans-serif}
+.tile .num{font:700 15px Barlow;color:var(--mag)}
+.tile .st{margin-top:auto;font-size:14px;color:var(--mut)}
+.tile.ready{border-color:var(--blue);background:var(--tint)}
+.tile.off{opacity:.62;cursor:default}
+.tile.pa{background:var(--blue);border-color:var(--blue);color:#fff}.tile.pa .st,.tile.pa .num{color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;padding:8px 0 8px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{font-size:18px;color:var(--mut);max-width:34em}
+.cont{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--tint);border-radius:16px;padding:14px 18px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin:14px 0 18px}
+.tabs button{border:0;background:transparent;padding:10px 14px;min-height:44px;font-weight:600;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button.on{border-color:var(--mag);color:var(--mag)}
+.mapw{position:relative;border-radius:14px;overflow:hidden;border:1.5px solid var(--line);background:var(--card)}
+.mapw img{display:block;width:100%;height:auto}
+.lm{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:14px 0}
+.lmc{background:var(--card);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.lmc img{width:100%;border-radius:10px}
+.lmc b{font:700 20px "Barlow Condensed";color:var(--blue)}
+.warn{border-left:5px solid var(--mag);background:var(--tint);border-radius:10px;padding:12px 16px;margin:12px 0;font-size:15px}
+.freq{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
 </style>
 </head>
 <body>
 <header class="top"><div class="bar">
-<div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="15" cy="15" r="6" fill="none" stroke="#a8146f" stroke-width="3" stroke-dasharray="3 2"/></svg>2501 Study Deck</div>
-<nav id="nav"><a href="#cards" data-v="cards">Flashcards</a><a href="#quiz" data-v="quiz">Quiz</a><a href="#maneuvers" data-v="maneuvers">Maneuvers</a><a href="#checks" data-v="checks">Checks</a></nav>
+<a class="logo" href="#home" style="text-decoration:none"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="15" cy="15" r="6" fill="none" stroke="#a8146f" stroke-width="3" stroke-dasharray="3 2"/></svg>OSU Flight Study Deck</a>
+<nav id="nav"><a href="#home" data-v="home">Courses</a><a href="#practice-area" data-v="practice-area">Practice area</a></nav>
 </div></header>
 <main>
 
-<section class="view" id="v-cards">
-<h2>Today's review</h2>
+<section class="view" id="v-home">
+<div class="hero"><div><h1>What are you studying for?</h1><p>Pick your course, then the check you're facing. Everything opens straight into practice: flashcards, quizzes and maneuver chair-flying.</p></div>
+<div id="contbox"></div></div>
+<div class="grid" id="courses"></div>
+</section>
+
+<section class="view" id="v-course">
+<div class="crumb"><a href="#home">Courses</a> › <span id="cname"></span></div>
+<h2 id="ctitle"></h2>
+<p class="ref" id="csub"></p>
+<div class="grid" id="targets"></div>
+</section>
+
+<section class="view" id="v-study">
+<div class="crumb"><a href="#home">Courses</a> › <a href="#course-2501">2501</a> › <span id="tname"></span></div>
+<h2 id="ttitle"></h2>
+<p class="ref" id="tsub"></p>
+<div class="tabs" role="tablist" id="stabs"><button data-t="cards">Flashcards</button><button data-t="quiz">Quiz</button><button data-t="maneuvers">Maneuvers</button><button data-t="checks">What's tested</button></div>
+
+<div class="pane" id="p-cards">
 <div class="chips" id="decks"></div>
 <div class="stage">
 <div id="cardbox"></div>
 <aside class="side">
 <div class="rings" title="Cards in each Leitner box"><svg id="rings" viewBox="0 0 200 200" role="img" aria-label="Cards per review box"></svg></div>
-<div class="stat"><b id="sDue">0</b>due now in this deck</div>
+<div class="stat"><b id="sDue">0</b>due now</div>
 <div class="stat"><b id="sMast">0%</b>in box 4 or higher (spaced 7+ days)</div>
-<button class="btn" id="resetDeck">Reset this deck</button>
+<button class="btn" id="resetDeck">Reset these cards</button>
 </aside>
+</div>
+</div>
+
+<div class="pane" id="p-quiz">
+<p class="ref">Ten questions, mixed across topics on purpose. Multiple choice, fill in the blank and free response.</p>
+<div id="quizbox"></div>
+</div>
+
+<div class="pane" id="p-maneuvers">
+<p class="ref">Say the next step out loud, then tap to check. Procedures from the OSU Procedures Manual (Rev. 40), speeds from the C172S POH, standards from the Private Pilot ACS (FAA-S-ACS-6C).</p>
+<div class="mv"><div class="mlist" id="mlist"></div><div id="mbox"></div></div>
+</div>
+
+<div class="pane" id="p-checks">
+<p class="ref">Progress checks 20%, block tests 20% (first attempt), stage check 40% (first attempt), lessons complete 20%. Every flight is graded to the Private Pilot ACS.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Event</th><th>When</th><th>What's evaluated</th><th>Standard</th><th>Drill here</th></tr></thead><tbody id="ctab"></tbody></table></div>
 </div>
 </section>
 
-<section class="view" id="v-quiz">
-<h2>Mixed quiz</h2>
-<p class="ref">Ten questions, mixed across topics on purpose. Multiple choice, fill in the blank and free response.</p>
-<div class="chips" id="qdecks"></div>
-<div id="quizbox"></div>
-</section>
+<section class="view" id="v-practice-area">
+<div class="crumb"><a href="#home">Courses</a> › Practice area</div>
+<h2>The OSU practice area</h2>
+<p class="ref">For every course. Know the boundary, the landmarks and the calls before you get there. From the OSU Procedures Manual (Sec. 5) and the OSU Practice Area ground lesson.</p>
+<div class="tabs" id="patabs"><button data-t="map">Map</button><button data-t="landmarks">Landmarks</button><button data-t="rules">Rules and frequencies</button><button data-t="drill">Decision drill</button></div>
 
-<section class="view" id="v-maneuvers">
-<h2>Maneuvers: chair-fly it</h2>
-<p class="ref">Say the next step out loud, then tap to check. Procedures from the OSU Procedures Manual (Rev. 40), speeds from the C172S POH, standards from the Private Pilot ACS (FAA-S-ACS-6C).</p>
-<div class="mv"><div class="mlist" id="mlist"></div><div id="mbox"></div></div>
-</section>
+<div class="pane" id="pa-map">
+<div class="chips" id="mapchips"></div>
+<div class="mapw"><img id="mapimg" alt=""></div>
+<p class="ref" id="mapcap"></p>
+</div>
 
-<section class="view" id="v-checks">
-<h2>Check events and what they test</h2>
-<p class="ref">Progress checks 20%, block tests 20% (first attempt), stage check 40% (first attempt), lessons complete 20%. Every flight is graded to the Private Pilot ACS.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>Event</th><th>When</th><th>What's evaluated</th><th>Standard</th><th>Drill here</th></tr></thead><tbody id="ctab"></tbody></table></div>
+<div class="pane" id="pa-landmarks">
+<p class="ref">Landmark names match the waypoints on OSU's ForeFlight map. Tap "3D view" to fly over it in Google Earth.</p>
+<div class="lm" id="lmlist"></div>
+</div>
+
+<div class="pane" id="pa-rules">
+<h3>The boundary, in OSU's words</h3>
+<p>East from <b>Plain City</b> to the western tip of <b>Alum Creek Dam</b>, then north along the west side of <b>Alum Creek Reservoir</b> to <b>Route 42</b>, then west to <b>TRC</b> (the 7½-mile oval track), south of <b>Mechanicsburg</b>, and back east to Plain City. The triangle from the northern border up to <b>Richwood</b> is for complex and multi-engine training.</p>
+<h3 style="margin-top:18px">Frequencies</h3>
+<div class="freq" id="freqs"></div>
+<h3 style="margin-top:18px">Rules</h3>
+<ol class="steps" id="parules"></ol>
+</div>
+
+<div class="pane" id="pa-drill"><div id="drillbox"></div></div>
 </section>
 
 <section class="why" aria-label="Why the site works this way">
@@ -347,45 +418,93 @@ const EVENTS=[
 ["FL-22 Stage Check","End of course","Oral: 2 knowledge and 2 risk items from each Private ACS task plus OSU ground items. Flight: sample of Private ACS tasks","Oral 80%; flight to ACS","Everything"]
 ];
 
+const COURSES=[
+{id:"2101",n:"Private Pilot Stage I",ready:0},{id:"2102",n:"Private Pilot Stage II",ready:0},
+{id:"2501",n:"Commercial Pilot Stage I",ready:1,sub:"Cessna 172S. Graded to the Private Pilot ACS."},
+{id:"3101",n:"Instrument Rating",ready:0},{id:"4101",n:"Commercial Stage II",ready:0},{id:"4102",n:"Commercial Stage III",ready:0},
+{id:"4301",n:"Commercial Multi-Engine",ready:0},{id:"5101",n:"Flight Instructor (CFI)",ready:0},{id:"5102",n:"Multi-Engine Instructor",ready:0},{id:"5200",n:"Instrument Instructor (CFII)",ready:0}];
+const ALL=[...new Set(CARDS.map(c=>c.d))];
+const TO=["Normal takeoff","Short-field takeoff","Soft-field takeoff","Crosswind takeoff"],LD=["Normal landing","Short-field landing","Soft-field landing","No-flap landing","Crosswind landing","Go-around"];
+const TARGETS=[
+{id:"bt1",n:"Block Test 1",k:"Block test",ev:0,d:["Speeds","Aircraft","Regs","Airspace","Weather","Aero"],m:[]},
+{id:"fl7",n:"FL-7 Progress Check",k:"Prog check · dual XC",ev:1,d:["OSU","Weather","Airspace","Human"],m:["Pre-maneuver check","Normal takeoff","Normal landing","Go-around","Engine failure in flight"]},
+{id:"bt2",n:"Block Test 2",k:"Block test",ev:2,d:["Block 2","Human","Regs"],m:[]},
+{id:"fl14",n:"FL-14 Progress Check",k:"Prog check · XC and landings",ev:3,d:["OSU","Speeds","Weather"],m:[...TO,...LD,"180° power-off"]},
+{id:"bt3",n:"Block Test 3",k:"Block test",ev:4,d:["Block 3","Aero","Aircraft"],m:[]},
+{id:"fl21",n:"FL-21 Progress Check",k:"Prog check · stage check rehearsal",ev:5,d:["Speeds","OSU","Aircraft","Aero"],m:"all"},
+{id:"fl22",n:"FL-22 Stage Check",k:"Stage check · oral and flight",ev:6,d:ALL,m:"all"},
+{id:"all",n:"Everything in 2501",k:"All cards, questions and maneuvers",ev:-1,d:ALL,m:"all"}];
+
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KEY="a2501.srs.v1";
 let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const getLast=()=>{try{return localStorage.getItem("osu.last")}catch(e){return null}};
+const setLast=v=>{try{localStorage.setItem("osu.last",v)}catch(e){}};
 const DAY=864e5,GAP=[0,1,3,7,14,30];
 const now=()=>Date.now();
 const box=c=>(S[c.id]||{b:0}).b;
 const due=c=>!S[c.id]||S[c.id].n<=now();
-const decks=["All",...new Set(CARDS.map(c=>c.d))];
-let deck="All",cur=null,shown=false,sessionSeen=0;
+let T=TARGETS[0],tab="cards",deck="All",cur=null,shown=false;
+const tCards=t=>CARDS.filter(c=>t.d.includes(c.d));
+const tMan=t=>t.m==="all"?MAN:MAN.filter(m=>t.m.includes(m.n));
 
 function chips(el,list,val,fn){el.innerHTML=list.map(d=>`<button class="chip${d===val?" on":""}" data-d="${esc(d)}">${esc(d)}</button>`).join("");el.onclick=e=>{const b=e.target.closest(".chip");if(b)fn(b.dataset.d)}}
-function pool(){return CARDS.filter(c=>deck==="All"||c.d===deck)}
+
+// home
+function drawHome(){
+ $("#courses").innerHTML=COURSES.map(c=>c.ready?`<a class="tile ready" href="#course-${c.id}"><span class="num">AVN ${c.id}</span><b>${esc(c.n)}</b><span class="st">Ready · ${CARDS.length} cards, ${QUIZ.length} questions, ${MAN.length} maneuvers</span></a>`:`<div class="tile off" aria-disabled="true"><span class="num">AVN ${c.id}</span><b>${esc(c.n)}</b><span class="st">In progress</span></div>`).join("")+
+ `<a class="tile pa" href="#practice-area"><span class="num">All courses</span><b>Practice area guide</b><span class="st">Map, landmarks, rules and decision drills</span></a>`;
+ const l=TARGETS.find(t=>t.id===getLast());
+ $("#contbox").innerHTML=l?`<div class="cont"><div style="flex:1 1 180px"><div class="ref">Pick up where you left off</div><b style="font:700 22px 'Barlow Condensed'">2501 · ${esc(l.n)}</b><div class="ref">${tCards(l).filter(due).length} cards due</div></div><a class="btn pri" href="#study-${l.id}">Continue</a></div>`:`<div class="cont"><div style="flex:1 1 180px"><div class="ref">New here?</div><b style="font:700 22px 'Barlow Condensed'">Start with 2501 · Block Test 1</b></div><a class="btn pri" href="#study-bt1">Start</a></div>`}
+
+function drawCourse(id){const c=COURSES.find(x=>x.id===id)||COURSES[2];
+ $("#cname").textContent="AVN "+c.id;$("#ctitle").textContent="AVN "+c.id+": "+c.n;
+ if(!c.ready){$("#csub").textContent="";$("#targets").innerHTML=`<div class="card empty" style="grid-column:1/-1"><h3>In progress</h3><p>This course is being built. 2501 and the practice area guide are ready now.</p><div class="row" style="justify-content:center"><a class="btn pri" href="#course-2501">Go to 2501</a><a class="btn" href="#practice-area">Practice area</a></div></div>`;return}
+ $("#csub").textContent=c.sub+" Pick the event you're preparing for.";
+ $("#targets").innerHTML=TARGETS.map(t=>`<a class="tile${t.id==="all"?" ready":""}" href="#study-${t.id}"><span class="num">${esc(t.k)}</span><b>${esc(t.n)}</b><span class="st">${tCards(t).filter(due).length} cards due · ${tMan(t).length?tMan(t).length+" maneuvers":"ground only"}</span></a>`).join("")}
+
+// study
+function openStudy(id){T=TARGETS.find(t=>t.id===id)||TARGETS[0];setLast(T.id);deck="All";
+ $("#tname").textContent=T.n;$("#ttitle").textContent="2501 · "+T.n;
+ const ev=T.ev>=0?EVENTS[T.ev]:null;$("#tsub").textContent=ev?ev[2]+". Standard: "+ev[3]+".":"Every card, question and maneuver in the course.";
+ document.querySelector('#stabs [data-t="maneuvers"]').style.display=tMan(T).length?"":"none";
+ if(tab==="maneuvers"&&!tMan(T).length)tab="cards";
+ mi=0;rev=0;Q=[];showTab()}
+function showTab(){document.querySelectorAll("#stabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+ ["cards","quiz","maneuvers","checks"].forEach(p=>$("#p-"+p).style.display=p===tab?"":"none");
+ if(tab==="cards"){chips($("#decks"),["All",...T.d],deck,d=>{deck=d;showTab()});next();drawCard()}
+ if(tab==="quiz")newQuiz();
+ if(tab==="maneuvers")drawM();
+ if(tab==="checks")$("#ctab").innerHTML=EVENTS.map((r,i)=>`<tr${i===T.ev?' style="background:var(--tint)"':""}>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}
+$("#stabs").onclick=e=>{const b=e.target.closest("button");if(b){tab=b.dataset.t;showTab()}};
+
+function pool(){return tCards(T).filter(c=>deck==="All"||c.d===deck)}
 function next(){const p=pool().filter(due);if(!p.length){cur=null;return}
  p.sort((a,b)=>box(a)-box(b)||Math.random()-.5);cur=p[0]===cur&&p.length>1?p[1]:p[0];shown=false}
 function rings(){const p=pool(),cnt=[0,0,0,0,0,0];p.forEach(c=>cnt[Math.min(box(c),5)]++);
  const max=Math.max(1,...cnt);let h="";
  for(let i=5;i>=0;i--){const r=18+i*14;h+=`<circle cx="100" cy="100" r="${r}" fill="none" stroke="${i>=3?"var(--blue)":"var(--line)"}" stroke-width="${3+8*cnt[i]/max}" ${i%2?'stroke-dasharray="6 4"':""}/>`}
  h+=`<text x="100" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="var(--mag)" font-family="Barlow Condensed">${p.length}</text>`;
- $("#rings").innerHTML=h;
- $("#sDue").textContent=p.filter(due).length;
+ $("#rings").innerHTML=h;$("#sDue").textContent=p.filter(due).length;
  $("#sMast").textContent=Math.round(100*p.filter(c=>box(c)>=3).length/Math.max(1,p.length))+"%"}
 function drawCard(){rings();const b=$("#cardbox");
  if(!cur){const nx=pool().map(c=>S[c.id]?S[c.id].n:0).filter(n=>n>now()).sort((a,b)=>a-b)[0];
-  b.innerHTML=`<div class="card empty"><h3>Deck clear for now</h3><p>Next card comes back ${nx?new Date(nx).toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"}):"soon"}. Try the quiz or a maneuver while you wait.</p><div class="row" style="justify-content:center"><a class="btn pri" href="#quiz">Take a quiz</a><button class="btn" id="cram">Review this deck anyway</button></div></div>`;
+  b.innerHTML=`<div class="card empty"><h3>All caught up</h3><p>Next card comes back ${nx?new Date(nx).toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"}):"soon"}. Try the quiz while you wait.</p><div class="row" style="justify-content:center"><button class="btn pri" id="toquiz">Take a quiz</button><button class="btn" id="cram">Review these anyway</button></div></div>`;
+  $("#toquiz").onclick=()=>{tab="quiz";showTab()};
   $("#cram").onclick=()=>{pool().forEach(c=>{if(S[c.id])S[c.id].n=now()});save();next();drawCard()};return}
  b.innerHTML=`<div class="card flip"><div class="tag">${esc(cur.d)} · box ${box(cur)+1} of 6</div><div class="q">${esc(cur.q)}</div>${shown?`<div class="a">${cur.a}<div class="ref">${esc(cur.r)}</div></div>`:`<p class="ref">Say or write your answer first.</p>`}
  <div class="row" style="margin-top:auto">${shown?`<button class="btn m" data-r="0">Missed<kbd>1</kbd></button><button class="btn g" data-r="1">Got it<kbd>2</kbd></button><button class="btn e" data-r="2">Easy<kbd>3</kbd></button>`:`<button class="btn pri" id="show">Show answer<kbd>Space</kbd></button>`}</div></div>`;
  b.onclick=e=>{if(e.target.closest("#show")){shown=true;drawCard()}const r=e.target.closest("[data-r]");if(r)rate(+r.dataset.r)}}
-function rate(r){const o=S[cur.id]||{b:0};let nb=r===0?0:Math.min(5,o.b+(r===2?2:1));
- S[cur.id]={b:nb,n:r===0?now():now()+GAP[nb]*DAY-36e5};save();sessionSeen++;next();drawCard()}
-function initCards(){chips($("#decks"),decks,deck,d=>{deck=d;initCards()});next();drawCard()}
+function rate(r){const o=S[cur.id]||{b:0};const nb=r===0?0:Math.min(5,o.b+(r===2?2:1));
+ S[cur.id]={b:nb,n:r===0?now():now()+GAP[nb]*DAY-36e5};save();next();drawCard()}
 $("#resetDeck").onclick=()=>{pool().forEach(c=>delete S[c.id]);save();next();drawCard()};
 
 // quiz
-const qd=["All",...new Set(QUIZ.map(q=>q.d))];let qdeck="All",Q=[],qi=0,score=0,ans=false;
+let Q=[],qi=0,score=0,ans=false;
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function newQuiz(){Q=shuffle(QUIZ.filter(q=>qdeck==="All"||q.d===qdeck)).slice(0,10);qi=0;score=0;ans=false;drawQ()}
+function newQuiz(){let p=QUIZ.filter(q=>T.d.includes(q.d));if(p.length<5)p=QUIZ.slice();Q=shuffle(p.slice()).slice(0,10);qi=0;score=0;ans=false;drawQ()}
 function norm(s){return s.toLowerCase().replace(/[^a-z0-9.]/g,"")}
 function drawQ(){const b=$("#quizbox");
  if(qi>=Q.length){b.innerHTML=`<div class="card"><h3>${score} of ${Q.length}</h3><p>${score/Q.length>=.8?"At block test standard (80%). ":"Below the 80% block test line. "}Missed items are worth a second look in Flashcards.</p><div class="row"><button class="btn pri" id="again">New mixed quiz</button></div></div>`;$("#again").onclick=newQuiz;return}
@@ -397,17 +516,16 @@ function drawQ(){const b=$("#quizbox");
  ans=false;
  if(q.t==="mc")b.querySelector(".qz").onclick=e=>{const o=e.target.closest(".opt");if(!o||ans)return;ans=true;const i=+o.dataset.i,ok=i===q.a;if(ok)score++;
   b.querySelectorAll(".opt").forEach((x,k)=>{if(k===q.a)x.classList.add("right");else if(k===i)x.classList.add("wrong")});fb(ok,q.e)};
- if(q.t==="fill"){$("#fin").focus();$("#ff").onsubmit=e=>{e.preventDefault();if(ans)return;ans=true;const ok=q.a.some(x=>norm(x)===norm($("#fin").value));if(ok)score++;fb(ok,(ok?"":"Answer: "+q.a[0]+". ")+q.e)}}
+ if(q.t==="fill")$("#ff").onsubmit=e=>{e.preventDefault();if(ans)return;ans=true;const ok=q.a.some(x=>norm(x)===norm($("#fin").value));if(ok)score++;fb(ok,(ok?"":"Answer: "+q.a[0]+". ")+q.e)};
  if(q.t==="frq")$("#frb").onclick=()=>{if(ans)return;ans=true;$("#fbk").innerHTML=`<div class="fb"><b>Tick what your answer covered:</b><div class="kp">${q.k.map((k,i)=>`<label><input type="checkbox" id="k${i}">${esc(k)}</label>`).join("")}</div><p class="ref">${esc(q.e)}</p><button class="btn pri" id="frd">Score it</button></div>`;
   $("#frd").onclick=()=>{const n=q.k.filter((_,i)=>$("#k"+i).checked).length;const ok=n>=Math.ceil(q.k.length*.75);if(ok)score++;fb(ok,`${n} of ${q.k.length} key points. ${ok?"Counts as correct.":"Needs 3 of 4 to count."}`)}}}
 function fb(ok,txt){$("#fbk").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Correct.":"Not quite."}</b> ${esc(txt)}</div><div class="row" style="margin-top:12px"><button class="btn pri" id="nq">Next<kbd>Enter</kbd></button></div>`;$("#nq").onclick=()=>{qi++;drawQ()};$("#nq").focus()}
-function initQuiz(){chips($("#qdecks"),qd,qdeck,d=>{qdeck=d;initQuiz()});newQuiz()}
 
 // maneuvers
 let mi=0,rev=0;
-function drawM(){const groups=[...new Set(MAN.map(m=>m.g))];
- $("#mlist").innerHTML=groups.map(g=>`<div class="grp">${esc(g)}</div>`+MAN.map((m,i)=>m.g===g?`<button data-i="${i}" class="${i===mi?"on":""}">${esc(m.n)}</button>`:"").join("")).join("");
- const m=MAN[mi],steps=m.s;let k=0;
+function drawM(){const L=tMan(T);if(!L.length)return;if(mi>=L.length)mi=0;const groups=[...new Set(L.map(m=>m.g))];
+ $("#mlist").innerHTML=groups.map(g=>`<div class="grp">${esc(g)}</div>`+L.map((m,i)=>m.g===g?`<button data-i="${i}" class="${i===mi?"on":""}">${esc(m.n)}</button>`:"").join("")).join("");
+ const m=L[mi],steps=m.s;let k=0;
  const lis=steps.map(s=>{if(s.startsWith("PH:"))return`<li class="ph">${esc(s.slice(3))}</li>`;k++;return k<=rev?`<li>${esc(s)}</li>`:`<li class="hid">What's next?</li>`}).join("");
  const total=steps.filter(s=>!s.startsWith("PH:")).length;
  $("#mbox").innerHTML=`<h3>${esc(m.n)}</h3><div class="facts">${m.f.map(([a,b])=>`<div class="fact"><b>${esc(b)}</b>${esc(a)}</div>`).join("")}</div><p class="ref">${esc(m.acs)}</p>
@@ -415,21 +533,76 @@ function drawM(){const groups=[...new Set(MAN.map(m=>m.g))];
  $("#nx").onclick=()=>{if(rev<total){rev++;drawM()}};$("#all").onclick=()=>{rev=total;drawM()};$("#rs").onclick=()=>{rev=0;drawM()}}
 $("#mlist").onclick=e=>{const b=e.target.closest("button[data-i]");if(b){mi=+b.dataset.i;rev=0;drawM()}};
 
-$("#ctab").innerHTML=EVENTS.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
-new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document.body,{childList:true,subtree:true});
-$("#ctab").innerHTML=$("#ctab").innerHTML;
+// practice area
+const MAPS=[
+{k:"Sectional",src:"img/pa-sectional.jpg",alt:"VFR sectional with the OSU practice area outlined and sub-areas numbered 1 to 7",cap:"The practice area outlined on the sectional, with OSU's sub-areas 1 to 7. Area 7, up to Richwood, is the complex and multi-engine triangle. Figure from OSU's Practice Area ground lesson."},
+{k:"Satellite with landmarks",src:"img/pa-satellite.jpg",alt:"Satellite map northwest of Columbus with OSU landmark waypoints labeled",cap:"Satellite view with OSU's landmark waypoints, from the Practice Area ground lesson. KOSU is at the bottom; the magenta ring is the Columbus Class C."},
+{k:"KOSU departures and arrivals",src:"img/kosu-dep-arr.jpg",alt:"Street map of KOSU departure and arrival routes by runway in use",cap:"Departure and arrival routes by runway in use, from the OSU Procedures Manual."}];
+let mapk=0;
+function drawMap(){chips($("#mapchips"),MAPS.map(m=>m.k),MAPS[mapk].k,d=>{mapk=MAPS.findIndex(m=>m.k===d);drawMap()});
+ const m=MAPS[mapk];$("#mapimg").src=m.src;$("#mapimg").alt=m.alt;$("#mapcap").innerHTML=esc(m.cap)+` Live charts: <a href="https://skyvector.com/airport/OSU">SkyVector</a> · 3D: <a href="https://earth.google.com/web/search/Ohio+State+University+Airport">Google Earth</a>.`}
+const G=q=>"https://earth.google.com/web/search/"+encodeURIComponent(q);
+const LMS=[
+["Zoo and O'Shaughnessy Dam","Columbus Zoo on the east bank of the Scioto; the dam sits just west of it. A big parking lot and the dam's spillway stand out.","Inbound report point when 9L, 9R or 5 is in use. When departing on those runways, avoid flying over it (head toward Powell).","img/lm-zoo-dam.jpg","O'Shaughnessy Dam, Ohio"],
+["Powell","Town north-northeast of KOSU, along OH-750 and the Olentangy (OH-315) corridor.","Inbound report point when 27L, 27R or 23 is in use. Avoid flying over it when departing on 27s.","","Powell, Ohio"],
+["Square Lakes","Four rectangular water reservoirs between Liberty Rd and OH-315, north of Home Rd.","Easy-to-spot checkpoint north of Powell, east of the Scioto.","img/lm-square-lakes.jpg","Liberty Township, Delaware County, Ohio"],
+["Alum Creek Reservoir and North-Alum","Long, narrow reservoir running north-south; North-Alum is its north end near Kilbourne and OH-521.","Eastern boundary: the practice area runs along its west side. The dam's western tip anchors the southeast corner.","img/lm-alum-creek.jpg","Alum Creek Lake, Ohio"],
+["Land Bridge","A crossing over the middle of Alum Creek Reservoir, shown on OSU's map just south of US-36.","Eastern-edge checkpoint. Position taken from OSU's map; confirm on a current chart.","","Alum Creek Lake, Ohio"],
+["Delaware and KDLZ","City of Delaware, with Delaware Municipal (KDLZ) just west. AWOS 119.025, CTAF 122.7, elevation 945.","Weather or emergency option in the north-central area. Expect pattern and approach traffic; V144 passes overhead.","","Delaware Municipal Airport, Ohio"],
+["Delaware Reservoir","Reservoir north of Delaware along US-23.","Northeast checkpoint near the boundary's Route 42 edge.","","Delaware Lake, Ohio"],
+["Packer Lake and 5E9","Packer Airport (5E9) near Richwood, CTAF 122.9, elevation 918.","In the complex and multi-engine triangle (area 7).","","Richwood, Ohio"],
+["New Bridge","Bridge over the Scioto north of the O'Shaughnessy Dam, per OSU's map.","Checkpoint between KOSU and the central practice area.","","O'Shaughnessy Reservoir, Ohio"],
+["The Quarry","Quarry west of the Scioto, between Dublin and Ostrander, per OSU's map.","Central-west checkpoint.","","Ostrander, Ohio"],
+["33-42","Where US-33 and US-42 meet, northwest of Dublin.","Checkpoint on the way to the western areas.","","US 33 and US 42, Ohio"],
+["Ostrander","Village between Delaware and Marysville.","Central checkpoint dividing the north areas.","","Ostrander, Ohio"],
+["Marysville and KMRT","City of Marysville, with Union County Airport (KMRT). AWOS 119.275, CTAF 122.8, elevation 1,021.","Weather or emergency option in the west.","","Union County Airport, Marysville, Ohio"],
+["Plain City","Small town at the southwest edge, along US-42.","Boundary corner: the southern edge runs east from here.","","Plain City, Ohio"],
+["TRC and Mechanicsburg","Transportation Research Center's 7½-mile oval near East Liberty; Mechanicsburg to the southwest.","Western boundary: TRC, then south of Mechanicsburg.","","Transportation Research Center, East Liberty, Ohio"],
+["The Belt (I-270)","River-Belt, 315-Belt and 71-Belt are where the Scioto, OH-315 and I-71 cross the I-270 outerbelt.","OSU's ground lesson uses them on arrivals. Confirm the exact report with your instructor; the Procedures Manual only names the Zoo, the Dam and Powell.","","Interstate 270 and Ohio 315, Columbus"]];
+function drawLms(){$("#lmlist").innerHTML=LMS.map(([n,w,u,img,q])=>`<div class="lmc">${img?`<img src="${img}" alt="${esc(n)} from above">`:""}<b>${esc(n)}</b><div>${esc(w)}</div><div class="ref"><strong>Why it matters:</strong> ${esc(u)}</div><a href="${G(q)}">3D view</a></div>`).join("")}
+const FREQ=[["Practice area","122.75"],["OSU flight school","123.30"],["KOSU ATIS","121.35"],["KOSU Ground","121.70"],["KOSU Tower","118.80"],["Columbus Approach (north)","125.95"]];
+const RULES=["Announce location, altitude and intentions on 122.75 regularly. Not everyone is on it.","Someone already working an area has the right-of-way there. Find another area.","Stay inside the boundary unless training needs or traffic require otherwise.","Avoid long stays near airport traffic patterns, and watch approach corridors (KDLZ, KMRT, V144).","Leave early enough to get back. If weather drops fast, land at a nearby airport, then call the school.","No turns below 500 AGL out of KOSU as a normal procedure. Decline a tower request if it isn't safe.","Columbus Class C overlies the east side of KOSU's arrivals and departures.","Slow flight and stalls at 2,000 AGL or higher; accelerated stalls 3,000 AGL; ground reference at 1,000 AGL.","Simulated engine failures end by 500 AGL; emergency descents end by 1,000 AGL."];
+const DRILL=[
+{q:"ATIS says runway 27L in use. You're coming back from the practice area. Where do you report?",o:["Over the Zoo","Over Powell","Over the O'Shaughnessy Dam","Over Plain City"],a:1,e:"27s in use: report over Powell (OSU PM Sec. 5)."},
+{q:"Departing 9R for the practice area. Which way?",o:["Toward the Zoo","Toward Powell, avoiding the Zoo and Dam","Straight east","Toward Plain City"],a:1,e:"9s and 5 departures fly toward Powell and avoid the Zoo/Dam, because inbound traffic reports there."},
+{q:"Departing 27R for the practice area. What should you avoid?",o:["The Zoo","The Dam","Powell","Square Lakes"],a:2,e:"27s departures fly toward the Zoo or Dam and avoid Powell, where inbounds report."},
+{q:"You arrive at the area you planned and another OSU airplane is already doing steep turns there.",o:["Work alongside them, it's shared","They have the right-of-way: move to another area and announce on 122.75","Ask them to leave on 123.30","Climb 500 ft above them"],a:1,e:"OSU PM: whoever is already in an area has effective right-of-way."},
+{q:"Clouds are lowering fast to the west while you're near Ostrander. Your best option?",o:["Finish the lesson first","Head back now; if it's already bad, land at KDLZ or KMRT and call the school","Climb above the layer","Wait it out in the area"],a:1,e:"Plan the return early. Landing nearby and calling OSU is approved."},
+{q:"Which frequency do you use to talk to the OSU flight school from the practice area?",o:["122.75","123.30","121.35","118.80"],a:1,e:"122.75 is the practice area advisory frequency; 123.30 reaches the school."},
+{q:"You want to practice in the triangle up to Richwood in a 172S on a normal lesson. OK?",o:["Yes, any time","It's set aside for complex and multi-engine training","Only above 5,000 ft","Only solo"],a:1,e:"OSU PM: the triangle north to Richwood is for complex and multi-engine training."},
+{q:"What marks the eastern edge of the practice area?",o:["I-71","The west side of Alum Creek Reservoir","The Scioto River","US-23"],a:1,e:"North along the west side of Alum Creek Reservoir up to Route 42."},
+{q:"Engine fails at 3,000 AGL just east of Marysville. Nearest airport option?",o:["KOSU","KMRT (Union County)","5E9 Packer","KCMH"],a:1,e:"KMRT sits at Marysville. Know the airports under every part of the area."},
+{q:"You're about to start S-turns. Minimum altitude?",o:["500 AGL","1,000 AGL","2,000 AGL","3,000 AGL"],a:1,e:"Ground reference maneuvers at 1,000 AGL (OSU PM Sec. 11)."}];
+let di=0,dscore=0,dans=false;
+function drawDrill(){const b=$("#drillbox");if(di>=DRILL.length){b.innerHTML=`<div class="card"><h3>${dscore} of ${DRILL.length}</h3><p>Run it again until it's automatic.</p><div class="row"><button class="btn pri" id="dagain">Again</button></div></div>`;$("#dagain").onclick=()=>{di=0;dscore=0;shuffle(DRILL);drawDrill()};return}
+ const q=DRILL[di];b.innerHTML=`<div class="prog"><i style="width:${100*di/DRILL.length}%"></i></div><div class="card" style="margin-top:12px"><div class="tag">Practice area call · ${di+1} of ${DRILL.length}</div><div class="q">${esc(q.q)}</div><div class="qz">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div><div id="dfb"></div></div>`;dans=false;
+ b.querySelector(".qz").onclick=e=>{const o=e.target.closest(".opt");if(!o||dans)return;dans=true;const i=+o.dataset.i,ok=i===q.a;if(ok)dscore++;
+  b.querySelectorAll(".opt").forEach((x,k)=>{if(k===q.a)x.classList.add("right");else if(k===i)x.classList.add("wrong")});
+  $("#dfb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Good call.":"Not quite."}</b> ${esc(q.e)}</div><div class="row" style="margin-top:12px"><button class="btn pri" id="dn">Next</button></div>`;$("#dn").onclick=()=>{di++;drawDrill()};$("#dn").focus()}}
+let patab="map";
+function showPa(){document.querySelectorAll("#patabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===patab));
+ ["map","landmarks","rules","drill"].forEach(p=>$("#pa-"+p).style.display=p===patab?"":"none");
+ if(patab==="map")drawMap();if(patab==="landmarks")drawLms();
+ if(patab==="rules"){$("#freqs").innerHTML=FREQ.map(([a,b])=>`<div class="fact"><b>${b}</b>${esc(a)}</div>`).join("");$("#parules").innerHTML=RULES.map(r=>`<li>${esc(r)}</li>`).join("")}
+ if(patab==="drill")drawDrill()}
+$("#patabs").onclick=e=>{const b=e.target.closest("button");if(b){patab=b.dataset.t;showPa()}};
 
-// routing
-const views=["cards","quiz","maneuvers","checks"];let inited={};
-function route(){let v=location.hash.slice(1);if(!views.includes(v))v="cards";
- views.forEach(x=>{$("#v-"+x).classList.toggle("on",x===v)});
- document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
- if(!inited[v]){inited[v]=1;({cards:initCards,quiz:initQuiz,maneuvers:drawM,checks:()=>{}})[v]()}}
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document.body,{childList:true,subtree:true});
+
+// routing: #home, #course-ID, #study-TARGET, #practice-area
+function route(){const h=location.hash.slice(1)||"home";let v="home";
+ if(h.startsWith("course-")){v="course";drawCourse(h.slice(7))}
+ else if(h.startsWith("study-")){v="study";openStudy(h.slice(6))}
+ else if(h==="practice-area"){v="practice-area";showPa()}
+ else drawHome();
+ document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
+ document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===(v==="practice-area"?"practice-area":"home")));
+ scrollTo(0,0)}
 addEventListener("hashchange",route);route();
-addEventListener("keydown",e=>{if(e.target.matches("input,textarea,button"))return;const v=location.hash.slice(1)||"cards";
- if(v==="cards"&&cur){if(e.key===" "&&!shown){e.preventDefault();shown=true;drawCard()}else if(shown&&"123".includes(e.key)&&e.key.length===1){rate(+e.key-1)}}
- if(v==="maneuvers"&&e.key===" "){e.preventDefault();$("#nx")?.click()}
- if(v==="quiz"&&e.key==="Enter"&&$("#nq")){e.preventDefault();$("#nq").click()}});
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea,button"))return;if(!$("#v-study").classList.contains("on"))return;
+ if(tab==="cards"&&cur){if(e.key===" "&&!shown){e.preventDefault();shown=true;drawCard()}else if(shown&&e.key.length===1&&"123".includes(e.key)){rate(+e.key-1)}}
+ if(tab==="maneuvers"&&e.key===" "){e.preventDefault();$("#nx")?.click()}
+ if(tab==="quiz"&&e.key==="Enter"&&$("#nq")){e.preventDefault();$("#nq").click()}});
 }
 </script>
 </body>
