@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rare Air, aviation rare-answer trivia</title>
 <meta name="description" content="Aviation trivia: ten name-one prompts per flight drawn from topic banks, where rarer correct answers climb you higher and every prompt shows its FAA reference.">
-<meta name="claude:search" content="Rare Air, an aviation trivia game: ten name-one prompts per flight drawn from topic banks, rarer correct answers score more and climb you higher, with the full answer list and FAA reference shown after each prompt. Departures-board styling: ink plates, amber figures, a flat sky that moves as you climb.">
+<meta name="claude:search" content="Rare Air, an aviation trivia game: ten name-one prompts per flight drawn from topic banks, rarer correct answers score more and climb you higher, with the full answer list and FAA reference shown after each prompt. Departures-board styling: ink plates, amber figures, a pixel-art sky that drifts and moves as you climb.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;800&display=swap" rel="stylesheet">
@@ -596,31 +596,69 @@ $("#share").onclick=()=>{const t=`Rare Air · ${G.name} · ${fl(G.score)}\n${G.l
 $("#again").onclick=()=>{drawStart();show("start");skyTo_(0)};
 $("#home").onclick=e=>{e.preventDefault();clearInterval(T);drawStart();show("start");skyTo_(0)};
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!$("#res").hidden&&$("#v-play").classList.contains("on")&&document.activeElement!==$("#next")){e.preventDefault();$("#next").click()}});
-// ---- Sky: a fixed world behind the UI. Cloud layers sit at real altitudes and slide past as you climb.
-const SKYC={light:[[0,"#78b4e4","#d9eefb"],[8000,"#5a9bdb","#c0ddf5"],[18000,"#3976c5","#9dc6ee"],[28000,"#1c4e99","#78ade6"],[35000,"#0a2961","#5a90d3"]],
- dark:[[0,"#0c1828","#1d3150"],[12000,"#081222","#15263f"],[35000,"#02050c","#0a1730"]]};
-const LAYERS=[{alt:1800,k:"cu",n:6,w:[110,190],dur:170},{alt:4500,k:"cu",n:5,w:[200,320],dur:130},{alt:8000,k:"sc",n:6,w:[280,440],dur:150},
- {alt:13000,k:"ac",n:16,w:[40,80],dur:210},{alt:19000,k:"as",n:4,w:[30,48],dur:260},{alt:27000,k:"ci",n:12,w:[140,320],dur:300},{alt:33000,k:"cs",n:5,w:[25,40],dur:380}];
-const SKY_WIN=7000,SKY_EYE=.4;let skyFt=0,skyTo=0,skyRaf=0;
+// ---- Sky: a pixel-art world behind the UI. Cloud layers sit at real altitudes and slide past as you climb; clouds drift on their own.
+// Always a daytime sky (bright even in dark mode), getting deeper blue with altitude.
+const SKYC=[[0,"#79c2ec","#e6f5fb"],[8000,"#62b3e8","#cbeaf8"],[18000,"#4797df","#a6d6f4"],[28000,"#2f76cf","#82bcee"],[36000,"#1f5cbd","#67a7e6"]];
+const LAYERS=[{alt:1800,k:"cu",n:5,w:[150,260],dur:160},{alt:4500,k:"cu",n:4,w:[260,420],dur:120},{alt:8000,k:"sc",n:5,w:[320,520],dur:140},
+ {alt:13000,k:"ac",n:12,w:[60,110],dur:200},{alt:19000,k:"as",n:3,w:[360,620],dur:260},{alt:27000,k:"ci",n:9,w:[160,340],dur:300},{alt:33000,k:"cs",n:3,w:[420,700],dur:360}];
+const SKY_WIN=7000,SKY_EYE=.4,PX=6;let skyFt=0,skyTo=0,skyRaf=0;
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-function skyCol(ft,which){const st=SKYC[matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"];let a=st[0],b=st[st.length-1];
- for(let i=0;i<st.length-1;i++)if(ft>=st[i][0]&&ft<=st[i+1][0]){a=st[i];b=st[i+1];break}
- const t=b[0]===a[0]?0:Math.min(1,Math.max(0,(ft-a[0])/(b[0]-a[0])));const ca=hex(a[which]),cb=hex(b[which]);return `rgb(${ca.map((v,i)=>Math.round(v+(cb[i]-v)*t)).join(",")})`}
-function buildSky(){const sky=$("#sky");const r=rnd(7);let h=`<div class="ground">${Array.from({length:8},(_,i)=>`<i style="left:${i*13+r()*6}%;width:${4+r()*7}%"></i>`).join("")}</div>`;
- for(const L of LAYERS){let items="";for(let c=0;c<2;c++)for(let k=0;k<L.n;k++){const x=c*50+(k+r()*.7)/L.n*50,w=L.w[0]+r()*(L.w[1]-L.w[0]),y=r()*70;
-  if(L.k==="cu"||L.k==="sc"||L.k==="ac"){const flat=L.k==="sc"?.28:L.k==="ac"?.5:.42;const hh=w*flat;let bumps=`<b style="left:0;bottom:0;width:${w}px;height:${hh*.55}px;border-radius:${hh}px"></b>`;
-    const nb=L.k==="ac"?2:4;for(let j=0;j<nb;j++){const bw=w*(.28+r()*.3);bumps+=`<b style="left:${w*(.08+j/nb*.7)}px;bottom:${hh*.15}px;width:${bw}px;height:${bw*(L.k==="sc"?.55:.85)}px"></b>`}
-    items+=`<div class="puff" style="left:${x}%;bottom:${y}px;width:${w}px;height:${hh}px;opacity:${.75+r()*.25}">${bumps}</div>`}
-  else if(L.k==="ci")items+=`<div class="streak" style="left:${x}%;bottom:${y*2}px;width:${w}px;opacity:${.5+r()*.4}"></div>`;
-  else items+=`<div class="sheet" style="left:${x}%;bottom:${y}px;width:${w}%;opacity:${L.k==="as"?.55:.3}"></div>`}
-  h+=`<div class="lyr" data-alt="${L.alt}"><div class="drift">${items}</div></div>`}
+const mix=(a,b,t)=>`rgb(${hex(a).map((v,i)=>Math.round(v+(hex(b)[i]-v)*t)).join(",")})`;
+function skyPair(ft){let a=SKYC[0],b=SKYC[SKYC.length-1];for(let i=0;i<SKYC.length-1;i++)if(ft>=SKYC[i][0]&&ft<=SKYC[i+1][0]){a=SKYC[i];b=SKYC[i+1];break}
+ const t=b[0]===a[0]?0:Math.min(1,Math.max(0,(ft-a[0])/(b[0]-a[0])));return[mix(a[1],b[1],t),mix(a[2],b[2],t)]}
+// Draw a sprite on a low-res canvas, return a data URL shown with image-rendering: pixelated.
+function sprite(w,h,draw){const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");draw(x,(px,py,col,pw=1,ph=1)=>{x.fillStyle=col;x.fillRect(px,py,pw,ph)});return c.toDataURL()}
+// Pixel cumulus: union of circles on a grid, white with a highlight edge and blue-gray shading underneath.
+function cloudSprite(cols,rows,r,flat,nb){const blobs=[{x:cols/2,y:rows*.74,rx:cols/2-1,ry:rows*.26}];
+ for(let j=0;j<nb;j++){const rr=rows*(flat?.22+r()*.18:.3+r()*.22),rx=Math.min(rr*(1.15+r()*.35),cols*.3);let bx=cols*(.22+(nb>1?j/(nb-1):.5)*.56)+(r()-.5)*cols*.08;bx=Math.max(rx+1,Math.min(cols-rx-1,bx));blobs.push({x:bx,y:rows*.74-rr*.55,rx,ry:rr})}
+ const inside=(x,y)=>blobs.some(b=>((x+.5-b.x)/b.rx)**2+((y+.5-b.y)/b.ry)**2<=1);
+ return sprite(cols,rows,(c,p)=>{for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){if(!inside(x,y))continue;
+  const top=!inside(x,y-1),left=!inside(x-1,y),below=y/rows;let col="#ffffff";
+  if(below>.78)col="#c8dcee";else if(below>.62)col="#e3eef8";if(top&&below<.62)col="#ffffff";if(left&&below>.45)col="#d6e5f3";p(x,y,col)}})}
+function streakSprite(cols,r){return sprite(cols,4,(c,p)=>{let x=0;for(let row=0;row<3;row++){const s=Math.floor(r()*cols*.25),e=cols-Math.floor(r()*cols*.25);p(s,row,"rgba(255,255,255,.9)",Math.max(2,e-s),1)}})}
+function sheetSprite(cols,r,a){return sprite(cols,6,(c,p)=>{for(let y=0;y<6;y++){const inset=Math.abs(y-2.5)*2+Math.floor(r()*3);p(inset,y,`rgba(255,255,255,${a})`,cols-inset*2,1)}})}
+function sunSprite(){const n=26,R=12;return sprite(n,n,(c,p)=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++){const d=Math.hypot(x+.5-n/2,y+.5-n/2);if(d>R)continue;p(x,y,d>R-1.6?"#ffc94a":d>R-4?"#ffd768":"#ffe58f")}})}
+// Small side-view high-wing trainer, original pixel sprite.
+function planeSprite(){const art=[".......WWWWWWWWWWW......",".......wwwwwwwwwww...TT.","..........GGGGG.d...TTT.",".PWWWWWWWGGGGGWWWWWWWWT.","PPWWWWWWWWWWWWWWWWWWWW..",".PrrrrrrrrrrrrrrrrrW....","...WWWWWWWWWWWWWW.......",".....d.........d........","....ooo.......ooo......."];
+ const C={W:"#f4f7fb",w:"#c9d3df",G:"#3f6f9e",T:"#d23a3a",r:"#d23a3a",P:"#2b3440",d:"#7a8899",o:"#1f2a38"};
+ return sprite(24,art.length,(c,p)=>art.forEach((row,y)=>[...row].forEach((ch,x)=>{if(C[ch])p(x,y,C[ch])})))}
+// Pixel airport: tree line, grass, runway with markings, hangar, tower, a parked airplane and a windsock.
+function groundSprite(cols,r){const rows=70;return sprite(cols,rows,(c,p)=>{
+ p(0,0,"#5aa046",cols,rows);for(let y=4;y<rows;y++)for(let x=0;x<cols;x++)if(r()<.07)p(x,y,r()<.5?"#4f9440":"#66ad50");
+ for(let x=0;x<cols;x+=1){const h=2+Math.round(2*Math.abs(Math.sin(x*.45)+Math.sin(x*.17)));p(x,0,"#2f6b35",1,h)}
+ p(0,22,"#55606e",cols,11);p(0,22,"#6b7684",cols,1);p(0,32,"#444e5a",cols,1);
+ for(let x=2;x<cols;x+=10)p(x,27,"#f4f4f0",5,1);p(0,23,"#f4f4f0",cols,1);p(0,31,"#f4f4f0",cols,1);
+ for(let k=0;k<4;k++){p(3,24+k*2,"#f4f4f0",6,1);p(cols-9,24+k*2,"#f4f4f0",6,1)}
+ const tx=Math.round(cols*.22);p(tx,33,"#55606e",5,12);p(tx+2,33,"#e8c33a",1,12);p(tx,44,"#55606e",Math.round(cols*.4),6);
+ const hx=Math.round(cols*.58);p(hx,40,"#8b95a2",26,12);p(hx-1,38,"#6f7a87",28,3);p(hx+5,44,"#4d5662",16,8);for(let x=hx+6;x<hx+21;x+=3)p(x,44,"#5e6774",1,8);
+ const wx=Math.round(cols*.36);p(wx,45,"#cfd6de",3,1);p(wx+9,47,"#cfd6de",1,1);
+ const sx=Math.round(cols*.86);p(sx,8,"#dfe4ea",1,13);
+ const cx=Math.round(cols*.08);p(cx,9,"#c9cfd8",4,12);p(cx+1,9,"#aeb6c1",1,12);p(cx-2,5,"#7f8a97",8,5);p(cx-1,6,"#9fd7f2",6,2);p(cx-2,4,"#4a5563",8,1);p(cx-1,20,"#8b95a2",6,2);
+ for(let i=0;i<5;i++){const fx=Math.round(r()*cols),fy=36+Math.round(r()*30);p(fx,fy,"#2f6b35",3,3);p(fx+1,fy-1,"#3c7e3f",1,1)}
+ })}
+let SKY_SPRITES=null;
+function buildSky(){const sky=$("#sky");const r=rnd(7);const vw=innerWidth;
+ const gcols=Math.ceil(vw/PX)+2,ground=groundSprite(gcols,rnd(11));
+ const sx=Math.round(gcols*.86)*PX;
+ let h=`<div class="sun"><img alt="" src="${sunSprite()}"></div><div class="ground" style="background-image:url(${ground});background-size:${gcols*PX}px auto"><i class="sock" style="left:${sx+PX}px;top:${8*PX}px"></i><img class="parked" alt="" src="${planeSprite()}" style="left:${Math.round(gcols*.36)*PX}px;top:${36*PX}px"></div>`;
+ for(const L of LAYERS){let items="";for(let c=0;c<2;c++)for(let k=0;k<L.n;k++){const x=c*50+(k+r()*.7)/L.n*50,w=L.w[0]+r()*(L.w[1]-L.w[0]),y=r()*90;const cols=Math.round(w/PX);let src,hh;
+  if(L.k==="cu"||L.k==="sc"||L.k==="ac"){const flat=L.k==="sc"?.3:L.k==="ac"?.45:.42;const rows=Math.max(5,Math.round(cols*flat));src=cloudSprite(cols,rows,r,L.k==="sc",L.k==="ac"?2:3+Math.floor(r()*2));hh=rows*PX}
+  else if(L.k==="ci"){src=streakSprite(cols,r);hh=4*PX}
+  else{src=sheetSprite(cols,r,L.k==="as"?.55:.35);hh=6*PX}
+  items+=`<img alt="" src="${src}" style="left:${x}%;bottom:${y}px;width:${cols*PX}px;height:${hh}px">`}
+  h+=`<div class="lyr" data-alt="${L.alt}"><div class="drift" style="animation-duration:${L.dur}s">${items}</div></div>`}
+ h+=`<div class="lyr" data-alt="3000"><img class="flyer" alt="" src="${planeSprite()}"></div>`;
  sky.innerHTML=h;drawSky(skyFt)}
-function drawSky(ft){const sky=$("#sky"),vh=innerHeight;sky.style.background=skyCol(ft,1);
+function drawSky(ft){const sky=$("#sky"),vh=innerHeight;const[top,bot]=skyPair(ft);
+ // stepped (banded) gradient for the retro look
+ const N=10,st=[];for(let i=0;i<N;i++){const c=mix("#"+hex8(top),"#"+hex8(bot),i/(N-1));st.push(`${c} ${i*100/N}%`,`${c} ${(i+1)*100/N}%`)}
+ sky.style.background=`linear-gradient(to bottom, ${st.join(",")})`;
  const g=sky.querySelector(".ground");if(g)g.style.transform=`translateY(${-vh*(SKY_EYE-ft/SKY_WIN)}px)`;
- sky.querySelectorAll(".lyr").forEach(l=>{const y=vh*(SKY_EYE+(+l.dataset.alt-ft)/SKY_WIN);l.style.visibility=(y<-350||y>vh+50)?"hidden":"visible";l.style.transform=`translateY(${-y}px)`})}
+ sky.querySelectorAll(".lyr").forEach(l=>{const y=vh*(SKY_EYE+(+l.dataset.alt-ft)/SKY_WIN);l.style.visibility=(y<-400||y>vh+80)?"hidden":"visible";l.style.transform=`translateY(${-y}px)`})}
+const hex8=rgb=>rgb.match(/\d+/g).map(v=>(+v).toString(16).padStart(2,"0")).join("");
 function skyTo_(ft){skyTo=ft;cancelAnimationFrame(skyRaf);const from=skyFt,t0=performance.now(),D=matchMedia("(prefers-reduced-motion: reduce)").matches?1:1800;
  const step=now=>{const t=Math.min(1,(now-t0)/D),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;skyFt=from+(skyTo-from)*e;drawSky(skyFt);if(t<1)skyRaf=requestAnimationFrame(step)};skyRaf=requestAnimationFrame(step)}
-addEventListener("resize",()=>drawSky(skyFt));matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>drawSky(skyFt));
+let skyW=innerWidth;addEventListener("resize",()=>{if(Math.abs(innerWidth-skyW)>40){skyW=innerWidth;buildSky()}else drawSky(skyFt)});
 buildSky();
 drawStart();
 </script>
