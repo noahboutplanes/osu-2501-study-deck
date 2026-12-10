@@ -48,6 +48,7 @@ main{max-width:1000px;margin:auto;padding:20px max(16px,4vw) 48px}
 .inp{display:flex;gap:8px}
 .inp input{flex:1;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:20px;background:var(--bg);min-height:52px}
 .inp input:focus{border-color:var(--blue);outline:none}
+.tried{font-size:14px;color:var(--red);min-height:1.2em;margin-top:-6px}.tried span{color:var(--mut)}
 .res{border-top:2px dashed var(--line);padding-top:14px;display:grid;gap:12px}
 .verdict{font:700 26px "Barlow Condensed"}
 .verdict.miss{color:var(--red)}
@@ -96,7 +97,7 @@ kbd{font:12px Barlow;border:1px solid var(--line);border-radius:4px;padding:0 5p
 <div class="tiers" id="tierkey"></div>
 <p class="ref">30 seconds per prompt. 100 points max per prompt, 700 per flight. Every point is 50 ft of climb, so a perfect flight tops out at FL350.</p>
 <div class="flights" id="flights"></div>
-<p class="foot">Rarity tiers are editorial estimates of how often a student pilot would think of each answer, not real player data. Answers are matched leniently: spelling slips, plurals, extra words like "sign" or "chart", and common synonyms (permit/license, solid/steady) all count. If a correct answer still gets rejected, check the list shown after the prompt. Aircraft numbers are for the C172S; always confirm against the POH for the aircraft you fly.</p>
+<p class="foot">Rarity tiers are editorial estimates of how often a student pilot would think of each answer, not real player data. A wrong guess doesn't end the prompt: keep guessing until the timer runs out, or press Pass. Answers are matched leniently: misspellings, acronyms (RSL), plurals, extra words like "sign" or "chart", and common synonyms (permit/license, solid/steady) all count. If a correct answer still gets rejected, check the list shown after the prompt. Aircraft numbers are for the C172S; always confirm against the POH for the aircraft you fly.</p>
 </div></section>
 
 <section class="view" id="v-play">
@@ -106,7 +107,8 @@ kbd{font:12px Barlow;border:1px solid var(--line);border-radius:4px;padding:0 5p
 <div class="q" id="pq"></div>
 <div class="hint" id="ph"></div>
 <div class="timer" id="timer"><i></i></div>
-<form class="inp" id="form" autocomplete="off"><input id="guess" placeholder="Your answer" aria-label="Your answer" autocapitalize="off" spellcheck="false"><button class="btn pri" type="submit">Submit</button></form>
+<form class="inp" id="form" autocomplete="off"><input id="guess" placeholder="Your answer" aria-label="Your answer" autocapitalize="off" spellcheck="false"><button class="btn pri" type="submit">Submit</button><button class="btn" type="button" id="pass">Pass</button></form>
+<div class="tried" id="tried" aria-live="polite"></div>
 <div class="res" id="res" hidden>
 <div class="verdict" id="verdict"></div>
 <div class="ans" id="anslist"></div>
@@ -143,7 +145,7 @@ const FLIGHTS=[
 [5,"Temperature gauge (liquid-cooled engine)","coolant temp, coolant temperature, temperature gauge, cht"],[5,"Flotation gear (for hire over water)","flotation, life vests, life preservers, flotation device"],[5,"Pyrotechnic signaling device (for hire over water)","flares, pyrotechnic, pyrotechnic signaling device"]],
 w:"ATOMATOFLAMES. Shoulder harnesses apply to small civil airplanes made after July 18, 1978; anticollision lights to small airplanes certificated after March 11, 1996. Flotation gear and a pyrotechnic device are only required for hire over water beyond power-off gliding distance from shore.",r:"14 CFR 91.205(b)"},
 {q:"Name a document that has to be on board the airplane for it to be legal to fly",h:"Aircraft documents only, not your pilot certificate, medical or ID.",a:[
-[1,"Airworthiness certificate","airworthiness, aw certificate"],[1,"Registration certificate","registration"],[2,"Operating limitations (POH/AFM)","poh, afm, operating limitations, pilots operating handbook, flight manual, operating handbook"],
+[1,"Airworthiness certificate","airworthiness, aw certificate, awc, aw"],[1,"Registration certificate","registration"],[2,"Operating limitations (POH/AFM)","poh, afm, operating limitations, pilots operating handbook, flight manual, operating handbook"],
 [2,"Weight and balance data","weight and balance, w&b, wb, weight and balance data"],[4,"Required placards and markings","placards, markings, instrument markings"],[5,"Radio station license (international flight)","radio license, radio station license, station license"]],
 w:"ARROW. Placards and instrument markings count as part of the operating limitations under 91.9. The FCC radio station license is only needed for flights outside the U.S.",r:"14 CFR 91.9, 91.203; FCC 47 CFR 87"},
 {q:"91.103 Preflight Action: name something you must become familiar with before a flight",h:"Any item from NWKRAFT.",a:[
@@ -287,13 +289,22 @@ w:"Pressure altitude is read with 29.92 set. Density altitude is pressure altitu
 
 const $=s=>document.querySelector(s);
 const norm=s=>s.toLowerCase().replace(/&/g,"and").replace(/^(the|a|an)\s+/,"").replace(/[^a-z0-9]/g,"");
-function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>3)return 9;const d=[];for(let i=0;i<=m;i++){d[i]=[i];for(let j=1;j<=n;j++)d[i][j]=i?0:j}
+ for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]}
+// Sound-alike skeleton so "liscence" = "license", "anteserv" ~ "antiservo": unify letters that sound the same, drop vowels, collapse doubles
+const skel=w=>{w=w.replace(/ph/g,"f").replace(/ck/g,"k").replace(/q/g,"k").replace(/c(?=[eiy])/g,"s").replace(/c/g,"k").replace(/z/g,"s").replace(/x/g,"ks");return w[0]+w.slice(1).replace(/[aeiouyhw]/g,"").replace(/(.)\1+/g,"$1")};
+const tol=n=>n>=12?3:n>=8?2:n>=5?1:0;
+// Acronyms: "RSL" = Radio Station License. Built from the answer's own words, with and without filler words.
+function acros(x){const out=new Set();for(const ph of [x[1],...(x[2]||"").split(",")]){const raw=ph.replace(/\(.*?\)/g," ").toLowerCase().replace(/[^a-z0-9 \-\/]/g,"").split(/[\s\-\/]+/).filter(Boolean);if(raw.length<2)continue;
+ out.add(raw.map(w=>w[0]).join(""));const c=raw.filter(w=>!STOP.has(w));if(c.length>=2)out.add(c.map(w=>w[0]).join(""))}return out}
 function keys(x){const out=[norm(x[1]),norm(x[1].replace(/\s*\(.*?\)\s*/g,""))];(x[2]||"").split(",").forEach(k=>{k=norm(k);if(k)out.push(k)});return [...new Set(out.filter(Boolean))]}
 function match(p,g){const g0=g;g=norm(g);if(!g)return -1;
  // exact first, then the Part N style numbers, then a small typo allowance on longer words
  for(let i=0;i<p.a.length;i++)if(keys(p.a[i]).includes(g))return i;
  const gp=g.replace(/^(part|far|cfr|14cfr|49cfr)/,"");for(let i=0;i<p.a.length;i++)if(gp!==g&&keys(p.a[i]).includes(gp))return i;
- let best=-1,bd=9;for(let i=0;i<p.a.length;i++)for(const k of keys(p.a[i])){if(k.length<5||/\d/.test(k))continue;const d=lev(g,k),tol=k.length>=9?2:1;if(d<=tol&&d<bd){bd=d;best=i}}
+ if(/^[a-z]{2,6}$/.test(g)){const hits=new Set();p.a.forEach((x,i)=>{if(acros(x).has(g))hits.add(i)});if(hits.size===1)return [...hits][0]}
+ let best=-1,bd=9;for(let i=0;i<p.a.length;i++)for(const k of keys(p.a[i])){if(k.length<5||/\d/.test(k))continue;const d=lev(g,k);if(d<=tol(k.length)&&d<bd){bd=d;best=i}
+  else if(bd>4&&g.length>=5&&skel(g)===skel(k)&&skel(k).length>=3){bd=4;best=i}}
  if(best>=0)return best;
  return tokMatch(p,g0)}
 // Lenient matching: compare the meaningful words, so "radio station permit" finds "radio station license".
@@ -304,7 +315,7 @@ function stem(w){if(w.length>4&&w.endsWith("ies"))return w.slice(0,-3)+"y";if(w.
 function toks(str){const raw=str.toLowerCase().replace(/\(.*?\)/g," ").replace(/&/g," and ").replace(/[-\/]/g," ").replace(/[^a-z0-9 ]/g,"").split(/\s+/).filter(Boolean).map(stem).map(w=>SYN[w]||w);
  const c=raw.filter(w=>!STOP.has(w));return c.length?c:raw}
 const GENERIC=new Set("fuel oil runway taxiway flight pressure temperature air aircraft airplane engine light green red white steady flashing radio wing weather wind ground altitude speed airspeed".split(" "));
-function tokEq(a,b){if(a===b)return true;if(/\d/.test(a+b))return false;if(a.length>=5&&b.length>=5&&lev(a,b)<=1)return true;if(a.length>=6&&b.length>=6&&lev(a,b)<=2)return true;return false}
+function tokEq(a,b){if(a===b)return true;if(/\d/.test(a+b))return false;if(a.length>=5&&b.length>=5){if(lev(a,b)<=tol(Math.min(a.length,b.length)))return true;if(skel(a)===skel(b))return true}return false}
 function tokMatch(p,g){const gt=toks(g);if(!gt.length)return -1;let best=-1,bs=0;
  p.a.forEach((x,i)=>{const phrases=[x[1],...(x[2]||"").split(",")].filter(t=>t.trim());for(const ph of phrases){const kt=toks(ph);if(!kt.length)continue;
   if(gt.join("")===kt.join("")){if(bs<2){bs=2;best=i}continue}
@@ -338,18 +349,22 @@ function start(id){let name,P;
  show("play");prompt()}
 function setAlt(){const pts=G.score,pct=Math.min(100,pts/700*100);$("#fill").style.height=pct+"%";$("#plane").style.bottom=pct+"%";$("#altnum").innerHTML=(pts*FT_PER_PT).toLocaleString()+"<small>ft</small>";skyTo_(pts*FT_PER_PT)}
 function prompt(){const p=G.P[G.i];$("#pflight").textContent=G.name;$("#pcount").textContent=`Prompt ${G.i+1} of ${G.P.length}`;$("#pq").textContent=p.q;$("#ph").innerHTML=esc(p.h||"")+` <b>${p.a.length} accepted answers.</b>`;
- $("#res").hidden=true;$("#form").hidden=false;$("#timer").hidden=false;const inp=$("#guess");inp.value="";inp.disabled=false;inp.focus();setAlt();
+ G.tried=[];$("#tried").textContent="";$("#tried").hidden=false;$("#res").hidden=true;$("#form").hidden=false;$("#timer").hidden=false;const inp=$("#guess");inp.value="";inp.disabled=false;inp.focus();setAlt();
  let left=30;const bar=$("#timer i");bar.style.width="100%";$("#timer").classList.remove("low");clearInterval(T);
- T=setInterval(()=>{left-=.25;bar.style.width=(left/30*100)+"%";$("#timer").classList.toggle("low",left<=8);if(left<=0)answer(null)},250)}
-function answer(g){clearInterval(T);const p=G.P[G.i];const idx=g==null?-1:match(p,g);const tier=idx>=0?p.a[idx][0]:0;const pts=tier?TIERS[tier].p:0;
- G.score+=pts;G.log.push({q:p.q,g:g==null?"(time)":g,hit:idx>=0?p.a[idx][1]:null,tier,pts});
+ T=setInterval(()=>{left-=.25;bar.style.width=(left/30*100)+"%";$("#timer").classList.toggle("low",left<=8);if(left<=0)reveal(-1,G.tried.length?G.tried[G.tried.length-1]:null,"Out of time")},250)}
+function guess(g){const p=G.P[G.i];const idx=match(p,g);if(idx>=0)return reveal(idx,g);
+ const n=norm(g);if(!G.tried.some(t=>norm(t)===n))G.tried.push(g.trim());const inp=$("#guess");inp.value="";inp.focus();
+ $("#tried").innerHTML=`“${esc(g.trim())}” isn't on the list, or check your spelling. Keep guessing.`+(G.tried.length>1?` <span>Tried: ${G.tried.map(esc).join(", ")}</span>`:"")}
+function reveal(idx,g,why){clearInterval(T);const p=G.P[G.i];const tier=idx>=0?p.a[idx][0]:0;const pts=tier?TIERS[tier].p:0;
+ $("#tried").hidden=true;G.score+=pts;G.log.push({q:p.q,g:g==null?(why||"(time)"):g,hit:idx>=0?p.a[idx][1]:null,tier,pts});
  $("#form").hidden=true;$("#timer").hidden=true;$("#guess").disabled=true;
  const v=$("#verdict");v.className="verdict "+(tier?"t"+tier:"miss");
- v.textContent=tier?`${TIERS[tier].n} +${pts} · ${p.a[idx][1]}`:(g==null||!norm(g)?"Out of time":`Not on the list: “${g}”`);
+ v.textContent=tier?`${TIERS[tier].n} +${pts} · ${p.a[idx][1]}`:(why||"Passed");
  const sorted=p.a.map((x,i)=>[x,i]).sort((a,b)=>b[0][0]-a[0][0]);
  $("#anslist").innerHTML=sorted.map(([x,i])=>`<span class="t${x[0]}${i===idx?" you":""}" title="${TIERS[x[0]].n}">${esc(x[1])}</span>`).join("");
  $("#why").textContent=p.w;$("#ref").textContent="Ref: "+p.r;$("#res").hidden=false;setAlt();$("#next").focus()}
-$("#form").onsubmit=e=>{e.preventDefault();const g=$("#guess").value;if(!norm(g))return;answer(g)};
+$("#form").onsubmit=e=>{e.preventDefault();const g=$("#guess").value;if(!norm(g))return;guess(g)};
+$("#pass").onclick=()=>reveal(-1,G.tried.length?G.tried[G.tried.length-1]:null,"Passed");
 $("#next").onclick=()=>{G.i++;if(G.i<G.P.length)prompt();else end()};
 function end(){const b=best();if(G.id==="daily")b.daily={d:dayNum(),s:Math.max(G.score,b.daily&&b.daily.d===dayNum()?b.daily.s:0)};else b[G.id]=Math.max(G.score,b[G.id]||0);localStorage.setItem(BEST,JSON.stringify(b));
  $("#eflight").textContent=G.name;$("#efl").textContent=fl(G.score);$("#escore").textContent=`${G.score} of 700 points · ${(G.score*FT_PER_PT).toLocaleString()} ft`;
