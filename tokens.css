@@ -1,0 +1,54 @@
+:root {
+  color-scheme: light dark;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem; --text-4xl: 2.488rem;
+  --text-display-s: 1.728rem; --text-display: 2.074rem; --text-section: 1.44rem; --text-title: 1.2rem; --text-lead: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1240px; --gutter: 40px; --gap-columns: 32px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 1100; --z-modal: 1200; --z-toast: 1300; --z-tooltip: 1400;
+
+  /* Wayfind, platform: the day board */
+  --color-paper: oklch(95.5% 0.006 250); --color-paper-2: oklch(91% 0.009 250); --color-paper-3: oklch(99.5% 0.005 250);
+  --color-ink: oklch(16% 0.014 262); --color-ink-2: oklch(29% 0.014 262); --color-muted: oklch(45% 0.016 260);
+  --color-rule: oklch(80% 0.011 250); --color-edge: oklch(16% 0.014 262);
+  --color-accent: oklch(51% 0.22 264); --color-accent-ink: oklch(99.5% 0.003 250); --color-accent-press: oklch(43% 0.2 264); --color-focus: oklch(51% 0.22 264);
+  --color-error: oklch(50% 0.19 27); --color-success: oklch(46% 0.12 150);
+  --color-mark: oklch(50% 0.2 345);
+  /* the plate: the dark sign face, same role in both modes */
+  --color-plate: oklch(16% 0.014 262); --color-plate-2: oklch(25% 0.016 262); --color-plate-ink: oklch(96% 0.005 250); --color-plate-muted: oklch(73% 0.012 255); --color-plate-rule: oklch(34% 0.014 262);
+  --color-accent-2: oklch(81% 0.16 82); --color-accent-2-ink: oklch(16% 0.014 262);
+  /* Rare Air: tier swatches and the sky */
+  --tier-1: oklch(60% 0.015 260); --tier-2: oklch(60% 0.14 150); --tier-3: oklch(58% 0.2 264); --tier-4: oklch(58% 0.21 345); --tier-5: oklch(81% 0.16 82);
+  --color-cloud: oklch(98% 0.006 240); --color-ground: oklch(62% 0.07 140); --color-field: oklch(52% 0.06 140);
+
+  --font-display: "Chivo Mono", ui-monospace, monospace; --font-body: var(--font-display); --font-outlier: var(--font-body);
+  --radius-card: 0; --radius-pill: 999px; --rule-hair: 1px; --rule-bar: 2px;
+  --tracking-display: -0.03em; --display-weight: 800;
+}
+
+/* Wayfind, night: the same board after dark. Follows the device, or data-theme when set. */
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: oklch(15% 0.012 262); --color-paper-2: oklch(22% 0.014 262); --color-paper-3: oklch(18.5% 0.013 262);
+  --color-ink: oklch(96% 0.005 250); --color-ink-2: oklch(86% 0.008 250); --color-muted: oklch(73% 0.012 255);
+  --color-rule: oklch(34% 0.014 262); --color-edge: oklch(66% 0.014 258);
+  --color-accent: oklch(66% 0.17 264); --color-accent-ink: oklch(15% 0.012 262); --color-accent-press: oklch(74% 0.14 264); --color-focus: oklch(70% 0.17 264);
+  --color-error: oklch(74% 0.15 27); --color-success: oklch(78% 0.13 150);
+  --color-mark: oklch(72% 0.17 345);
+  --color-plate: oklch(24.5% 0.017 262); --color-plate-2: oklch(31% 0.018 262); --color-plate-rule: oklch(40% 0.018 262); --color-plate-muted: oklch(78% 0.012 255);
+  --color-cloud: oklch(42% 0.03 260); --color-ground: oklch(30% 0.04 150); --color-field: oklch(24% 0.03 150);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-paper: oklch(15% 0.012 262); --color-paper-2: oklch(22% 0.014 262); --color-paper-3: oklch(18.5% 0.013 262);
+    --color-ink: oklch(96% 0.005 250); --color-ink-2: oklch(86% 0.008 250); --color-muted: oklch(73% 0.012 255);
+    --color-rule: oklch(34% 0.014 262); --color-edge: oklch(66% 0.014 258);
+    --color-accent: oklch(66% 0.17 264); --color-accent-ink: oklch(15% 0.012 262); --color-accent-press: oklch(74% 0.14 264); --color-focus: oklch(70% 0.17 264);
+    --color-error: oklch(74% 0.15 27); --color-success: oklch(78% 0.13 150);
+    --color-mark: oklch(72% 0.17 345);
+    --color-plate: oklch(24.5% 0.017 262); --color-plate-2: oklch(31% 0.018 262); --color-plate-rule: oklch(40% 0.018 262); --color-plate-muted: oklch(78% 0.012 255);
+    --color-cloud: oklch(42% 0.03 260); --color-ground: oklch(30% 0.04 150); --color-field: oklch(24% 0.03 150);
+  }
+}

@@ -1,6 +1,6 @@
 # OSU Flight Study Deck
 
-A study site for OSU Flight Education courses. It's one HTML file plus an `img/` folder, so it runs on GitHub Pages with no build step.
+A study site for OSU Flight Education courses. It's plain HTML and CSS plus an `img/` folder, so it runs on GitHub Pages with no build step.
 
 **How it works:** open the site, pick your course, then pick what you're studying for (a block test, progress check or stage check). Everything opens straight into practice. Courses that aren't built yet show "In progress". AVN 2501 (Commercial Pilot Stage I, C172S) is ready now.
 
@@ -15,6 +15,10 @@ Progress is saved in your browser's localStorage, so it doesn't follow you to ot
 **Sources:** OSU Flight Education Procedures Manual (Rev. 40), the Commercial TCO, the 2501 block test study guides, the OSU Practice Area ground lesson, the Cessna 172S POH, the Private Pilot ACS (FAA-S-ACS-6C), 14 CFR, the AIM, the PHAK and the AFH.
 
 This is a study aid only. Your instructor, the current OSU documents, current charts, the airplane's POH and the FAA publications are the authority. Landmark positions marked "taken from OSU's map" should be confirmed on a current chart.
+
+## Editing the look
+
+`app.css` styles both pages. Colours, type sizes and spacing are named in `tokens.css`, with the dark-mode values at the bottom; `base.css` holds the shared defaults.
 
 ## Editing content
 
