@@ -263,9 +263,9 @@ body:not(.at-home, .air) .why { display: none; }
 .panel h1 { font-size: var(--text-4xl); }
 .panel .lead { margin-top: var(--space-md); max-width: 65ch; }
 .tiers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-block: var(--space-lg) var(--space-sm); border: var(--rule-bar) solid var(--color-edge); }
-.tiers .t { display: grid; align-content: space-between; gap: var(--space-xs); padding: var(--space-md); font-size: var(--text-sm); line-height: 1.25; }
+.tiers .t { display: grid; align-content: space-between; gap: var(--space-xs); padding: var(--space-md); font-size: var(--text-xs); line-height: 1.25; }
 .tiers .t + .t { border-left: var(--rule-hair) solid var(--color-rule); }
-.tiers .t > span { display: flex; gap: var(--space-xs); align-items: baseline; }
+.tiers .t > span { display: flex; gap: var(--space-xs); align-items: baseline; min-width: 0; }
 .tiers .t b { font-size: var(--text-2xl); font-weight: 800; line-height: 1; }
 .t1 { --tier: var(--tier-1); } .t2 { --tier: var(--tier-2); } .t3 { --tier: var(--tier-3); } .t4 { --tier: var(--tier-4); } .t5 { --tier: var(--tier-5); } .t0 { --tier: transparent; }
 .sw { display: inline-block; flex: none; width: 12px; height: 12px; border: var(--rule-hair) solid var(--color-edge); background: var(--tier); }
@@ -297,7 +297,7 @@ body:not(.at-home, .air) .why { display: none; }
 .alt { position: sticky; top: var(--space-3xl); display: grid; border: var(--rule-bar) solid var(--color-edge); background: var(--color-plate); color: var(--color-plate-ink); }
 .tape { position: relative; height: 22rem; overflow: hidden; }
 .tape .fill { position: absolute; inset: 0; background: var(--color-plate-rule); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 800ms var(--ease-in-out); }
-.tape .tick { position: absolute; inset-inline: 0; padding-left: var(--space-xs); border-top: var(--rule-hair) solid var(--color-plate-muted); color: var(--color-plate-ink); font-size: var(--text-xs); }
+.tape .tick { position: absolute; inset-inline: 0; padding-left: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-plate-muted); color: var(--color-plate-ink); font-size: var(--text-xs); }
 .tape .plane { position: absolute; inset: 0; transition: transform 800ms var(--ease-in-out); }
 .tape .plane svg { position: absolute; right: var(--space-sm); bottom: 0; fill: var(--color-accent-2); }
 .altnum { padding: var(--space-sm); border-top: var(--rule-bar) solid var(--color-plate-ink); color: var(--color-accent-2); font-size: var(--text-xl); font-weight: 800; line-height: 1.1; }
@@ -385,7 +385,7 @@ body:not(.at-home, .air) .why { display: none; }
   .lmr a { grid-column: 2; grid-row: 1; }
   .panel { padding: var(--space-md); }
   .tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .tiers .t { padding: var(--space-sm) var(--space-md); }
+  .tiers .t { padding: var(--space-sm); font-size: var(--text-xs); }
   .tiers .t > span { display: block; }
   .tiers .sw { display: block; margin-bottom: var(--space-2xs); }
   .tiers .t:nth-child(4) { border-left: 0; }
@@ -406,3 +406,12 @@ body:not(.at-home, .air) .why { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .timer i, .tape .fill, .tape .plane, .btn { transition: none; }
 }
+
+/* Rare Air altitude tape: atmosphere layers */
+.tape .band { position: absolute; inset-inline: 0; pointer-events: none; }
+.tape .band span { position: absolute; color: var(--color-plate-muted); font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+.tape .band.tro span { left: var(--space-2xs); bottom: var(--space-xs); writing-mode: vertical-rl; transform: rotate(180deg); }
+.tape .band.str { background: color-mix(in oklch, var(--tier-2) 16%, transparent); }
+.tape .band.str span { left: var(--space-xs); top: var(--space-2xs); }
+.tape .tick.tp { border-bottom: 2px dashed var(--tier-2); color: var(--tier-2); font-size: 10px; font-weight: 700; }
+@media (max-width: 47.5rem) { .tape .band.str span, .tape .tick.tp { font-size: 8.5px; letter-spacing: 0; } .tape .band.str span { left: 3px; } .tape .tick.tp { padding-left: 3px; } }
