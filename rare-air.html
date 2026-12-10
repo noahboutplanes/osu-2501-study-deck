@@ -96,7 +96,7 @@ kbd{font:12px Barlow;border:1px solid var(--line);border-radius:4px;padding:0 5p
 <div class="tiers" id="tierkey"></div>
 <p class="ref">30 seconds per prompt. 100 points max per prompt, 700 per flight. Every point is 50 ft of climb, so a perfect flight tops out at FL350.</p>
 <div class="flights" id="flights"></div>
-<p class="foot">Rarity tiers are editorial estimates of how often a student pilot would think of each answer, not real player data. Answers are checked against a curated list with common spellings and abbreviations; if you gave a correct answer it rejected, check the list shown after the prompt. Aircraft numbers are for the C172S; always confirm against the POH for the aircraft you fly.</p>
+<p class="foot">Rarity tiers are editorial estimates of how often a student pilot would think of each answer, not real player data. Answers are matched leniently: spelling slips, plurals, extra words like "sign" or "chart", and common synonyms (permit/license, solid/steady) all count. If a correct answer still gets rejected, check the list shown after the prompt. Aircraft numbers are for the C172S; always confirm against the POH for the aircraft you fly.</p>
 </div></section>
 
 <section class="view" id="v-play">
@@ -289,11 +289,28 @@ const $=s=>document.querySelector(s);
 const norm=s=>s.toLowerCase().replace(/&/g,"and").replace(/^(the|a|an)\s+/,"").replace(/[^a-z0-9]/g,"");
 function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 function keys(x){const out=[norm(x[1]),norm(x[1].replace(/\s*\(.*?\)\s*/g,""))];(x[2]||"").split(",").forEach(k=>{k=norm(k);if(k)out.push(k)});return [...new Set(out.filter(Boolean))]}
-function match(p,g){g=norm(g);if(!g)return -1;
+function match(p,g){const g0=g;g=norm(g);if(!g)return -1;
  // exact first, then the Part N style numbers, then a small typo allowance on longer words
  for(let i=0;i<p.a.length;i++)if(keys(p.a[i]).includes(g))return i;
  const gp=g.replace(/^(part|far|cfr|14cfr|49cfr)/,"");for(let i=0;i<p.a.length;i++)if(gp!==g&&keys(p.a[i]).includes(gp))return i;
- let best=-1,bd=9;for(let i=0;i<p.a.length;i++)for(const k of keys(p.a[i])){if(k.length<5||/^\d+$/.test(k))continue;const d=lev(g,k),tol=k.length>=9?2:1;if(d<=tol&&d<bd){bd=d;best=i}}
+ let best=-1,bd=9;for(let i=0;i<p.a.length;i++)for(const k of keys(p.a[i])){if(k.length<5||/\d/.test(k))continue;const d=lev(g,k),tol=k.length>=9?2:1;if(d<=tol&&d<bd){bd=d;best=i}}
+ if(best>=0)return best;
+ return tokMatch(p,g0)}
+// Lenient matching: compare the meaningful words, so "radio station permit" finds "radio station license".
+const STOP=new Set("the a an of and or for to on in at by with type types kind sign marking chart area illusion error gauge indicator instrument meter certificate cert document data fog front drag stability hypoxia briefing attitude tab system device".split(" "));
+const SYN={permit:"license",licence:"license",lic:"license",gage:"gauge",temp:"temperature",wx:"weather",rwy:"runway",twy:"taxiway",aeroplane:"airplane",airworthy:"airworthiness",reg:"registration",regs:"registration",harnesse:"harness",colour:"color",grey:"gray",anti:"anti",lites:"light",strobe:"anticollision",beacon:"anticollision",
+ flashing:"flashing",blinking:"flashing",solid:"steady",constant:"steady",info:"information",pax:"passenger",wt:"weight",perf:"performance",nav:"navigation",alt:"altitude",comms:"communication",radar:"radar"};
+function stem(w){if(w.length>4&&w.endsWith("ies"))return w.slice(0,-3)+"y";if(w.length>4&&/(ss|x|sh|ch)es$/.test(w))return w.slice(0,-2);if(w.length>3&&w.endsWith("s")&&!w.endsWith("ss"))return w.slice(0,-1);return w}
+function toks(str){const raw=str.toLowerCase().replace(/\(.*?\)/g," ").replace(/&/g," and ").replace(/[-\/]/g," ").replace(/[^a-z0-9 ]/g,"").split(/\s+/).filter(Boolean).map(stem).map(w=>SYN[w]||w);
+ const c=raw.filter(w=>!STOP.has(w));return c.length?c:raw}
+const GENERIC=new Set("fuel oil runway taxiway flight pressure temperature air aircraft airplane engine light green red white steady flashing radio wing weather wind ground altitude speed airspeed".split(" "));
+function tokEq(a,b){if(a===b)return true;if(/\d/.test(a+b))return false;if(a.length>=5&&b.length>=5&&lev(a,b)<=1)return true;if(a.length>=6&&b.length>=6&&lev(a,b)<=2)return true;return false}
+function tokMatch(p,g){const gt=toks(g);if(!gt.length)return -1;let best=-1,bs=0;
+ p.a.forEach((x,i)=>{const phrases=[x[1],...(x[2]||"").split(",")].filter(t=>t.trim());for(const ph of phrases){const kt=toks(ph);if(!kt.length)continue;
+  if(gt.join("")===kt.join("")){if(bs<2){bs=2;best=i}continue}
+  const used=new Set();let m=0,long=false,spec=false;for(const w of gt){const j=kt.findIndex((k,jj)=>!used.has(jj)&&tokEq(w,k));if(j>=0){used.add(j);m++;if(w.length>=3)long=true;if(!GENERIC.has(kt[j]))spec=true}}
+  if(m<gt.length&&!spec)continue; // an extra word plus only a generic match ("fuel pump") is not enough
+  const sc=m/(gt.length+kt.length-m);if(long&&sc>=.5&&sc>bs){bs=sc;best=i}}});
  return best}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const dayNum=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
