@@ -86,8 +86,8 @@ body.air .card .q { font-family: var(--ra-pixel); font-weight: 600; font-size: c
 body.air .hint { color: var(--ra-muted); font-family: var(--ra-body); }
 body.air .hint b { color: var(--ra-amber); }
 body.air .timer { height: 14px; border: 2px solid var(--ra-edge); background: rgb(8 17 31 / 0.6); }
-body.air .timer i { background: repeating-linear-gradient(to right, var(--ra-cyan) 0 10px, transparent 10px 12px); transition: transform 250ms steps(2); }
-body.air .timer.low i { background: repeating-linear-gradient(to right, #ff6b6b 0 10px, transparent 10px 12px); }
+body.air .timer i { background: var(--ra-cyan); transition: transform 250ms linear; }
+body.air .timer.low i { background: #ff6b6b; }
 body.air .inp input { border: 3px solid var(--ra-edge); border-radius: 0; background: #0a1428; color: #fff; font-family: var(--ra-body); box-shadow: inset 0 0 0 2px rgb(111 214 255 / 0.35); }
 body.air .inp input::placeholder { color: #6f86a8; }
 body.air .inp input:hover { background: #0d1a33; }
@@ -115,9 +115,28 @@ body.air .altnum { font-family: var(--ra-pixel); color: var(--ra-amber); }
 /* ---------- flight complete ---------- */
 body.air .big { background: transparent; color: var(--ra-amber); font-family: var(--ra-pixel); font-weight: 700; font-size: clamp(3rem, 10vw, 5.5rem); text-shadow: 4px 4px 0 var(--ra-edge); }
 body.air .escore { color: var(--ra-ink); font-family: var(--ra-body); }
-body.air .sum div { border-bottom-color: rgb(169 188 214 / 0.2); font-family: var(--ra-body); }
+body.air .sum { gap: 0; }
+.sumhint { margin: 0 0 0.25rem; font-family: var(--ra-label); font-size: 0.7rem; letter-spacing: 0.06em; color: var(--ra-cyan); }
+.srow { border-bottom: 1px solid rgb(169 188 214 / 0.2); font-family: var(--ra-body); font-size: 0.875rem; }
+.srow summary { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0.5rem 0.75rem 1.5rem; cursor: pointer; list-style: none; position: relative; }
+.srow summary::-webkit-details-marker { display: none; }
+.srow summary::before { content: "\25B8"; position: absolute; left: 0.35rem; top: 0.75rem; color: var(--ra-cyan); transition: transform 150ms; }
+.srow[open] summary::before { transform: rotate(90deg); }
+.srow summary:hover { background: rgb(111 214 255 / 0.08); }
+.srow[open] { background: rgb(8 17 31 / 0.35); }
+body.air .sum .allans { display: grid; justify-content: stretch; gap: 0.6rem; padding: 0.25rem 1rem 1rem 1.5rem; border: 0; }
+body.air .sum .allans .tg { display: grid; justify-content: stretch; padding: 0; border: 0; }
+.allans .tg { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.5rem; align-items: start; }
+.allans .tn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--ra-label); font-size: 0.7rem; color: var(--ra-ink); }
+.allans .tn em { font-style: normal; color: var(--ra-muted); }
+.allans .xs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.allans .an { padding: 0.15rem 0.45rem; border: 1px solid rgb(169 188 214 / 0.35); color: var(--ra-ink); font-size: 0.8rem; }
+.allans .an.you { border-color: var(--ra-amber); background: var(--ra-amber); color: var(--ra-navy); font-weight: 800; }
+.allans .why2 { margin: 0.25rem 0 0; color: var(--ra-ink); font-size: 0.8rem; line-height: 1.5; }
+.allans .ref { margin: 0; color: var(--ra-muted); font-size: 0.75rem; }
+@media (max-width: 47.5rem) { body.air .sum .allans { padding-inline: 0.5rem; } body.air .sum .allans .tg { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; } }
 body.air .sum .ref { color: var(--ra-muted); }
-body.air .sum b { font-family: var(--ra-label); font-size: 0.75rem; }
+body.air .sum b, .srow summary b { display: inline-flex; align-items: center; gap: 0.4rem; align-self: start; font-family: var(--ra-label); font-size: 0.75rem; white-space: nowrap; }
 
 @media (max-width: 47.5rem) {
   .hero { padding-top: 2vh; gap: 0.7rem; }

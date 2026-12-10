@@ -602,7 +602,7 @@ $("#cfyes").onclick=()=>{const pd=G.pending;if(!pd)return;G.pending=null;$("#con
 $("#cfno").onclick=()=>{const pd=G.pending;if(!pd)return;G.pending=null;$("#confirm").hidden=true;nope(pd.g,`Okay, not that one. Keep guessing.`)};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&G&&G.pending){e.preventDefault();$("#cfno").click()}});
 function reveal(idx,g,why){clearInterval(T);const p=G.P[G.i];const tier=idx>=0?p.a[idx][0]:0;const pts=tier?TIERS[tier].p:0;
- $("#tried").hidden=true;$("#confirm").hidden=true;G.pending=null;G.score+=pts;G.log.push({q:p.q,g:g==null?(why||"(time)"):g,hit:idx>=0?p.a[idx][1]:null,tier,pts});
+ $("#tried").hidden=true;$("#confirm").hidden=true;G.pending=null;G.score+=pts;G.log.push({q:p.q,g:g==null?(why||"(time)"):g,hit:idx>=0?p.a[idx][1]:null,tier,pts,p,idx});
  $("#form").hidden=true;$("#timer").hidden=true;$("#guess").disabled=true;
  const ft=(G.score*FT_PER_PT).toLocaleString()+" ft";
  const v=$("#verdict");v.className="verdict "+(tier?"t"+tier:"miss");
@@ -614,7 +614,10 @@ $("#pass").onclick=()=>{if(G.pending)return;reveal(-1,G.tried.length?G.tried[G.t
 $("#next").onclick=()=>{G.i++;if(G.i<G.P.length)prompt();else end()};
 function end(){clearInterval(T);const b=best();b[G.id]=Math.max(G.score,b[G.id]||0);localStorage.setItem(BEST,JSON.stringify(b));
  $("#eflight").textContent=G.name;$("#efl").textContent=fl(G.score);$("#escore").textContent=`${G.score} of ${G.P.length*100} points, ${(G.score*FT_PER_PT).toLocaleString()} ft`;
- $("#esum").innerHTML=G.log.map(l=>`<div><span>${esc(l.q)}<br><span class="ref">${l.hit?esc(l.hit):"Miss: "+esc(l.g)}</span></span><b class="t${l.tier}">${l.tier?`<i class="sw" aria-hidden="true"></i>${TIERS[l.tier].n} +${l.pts}`:"0"}</b></div>`).join("");
+ $("#esum").innerHTML=`<p class="sumhint">Tap a prompt to see every accepted answer.</p>`+G.log.map(l=>{const all=l.p.a.map((x,i)=>[x,i]).sort((a,b)=>a[0][0]-b[0][0]||a[1]-b[1]);
+  return `<details class="srow"><summary><span>${esc(l.q)}<br><span class="ref">${l.hit?esc(l.hit):"Miss: "+esc(l.g)}</span></span><b class="t${l.tier}">${l.tier?`<i class="sw" aria-hidden="true"></i>${TIERS[l.tier].n} +${l.pts}`:"0"}</b></summary>
+  <div class="allans">${[1,2,3,4,5].map(t=>{const xs=all.filter(([x])=>x[0]===t);return xs.length?`<div class="tg t${t}"><span class="tn"><i class="sw" aria-hidden="true"></i>${TIERS[t].n} <em>+${TIERS[t].p}</em></span><span class="xs">${xs.map(([x,i])=>`<span class="an${i===l.idx?" you":""}">${esc(x[1])}</span>`).join("")}</span></div>`:""}).join("")}
+  ${l.p.w?`<p class="why2">${esc(l.p.w)}</p>`:""}<p class="ref">Ref: ${esc(l.p.r)}</p></div></details>`}).join("");
  $("#copied").textContent="";show("end")}
 const SQ=["⬛","⬜","🟩","🟦","🟪","🟨"];
 $("#share").onclick=()=>{const t=`Rare Air · ${G.name} · ${fl(G.score)}\n${G.log.map(l=>SQ[l.tier]).join("")}`;navigator.clipboard.writeText(t).then(()=>$("#copied").textContent="Copied",()=>$("#copied").textContent=t)};
