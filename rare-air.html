@@ -5,23 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rare Air, aviation rare-answer trivia</title>
 <meta name="description" content="Aviation trivia: ten name-one prompts per flight drawn from topic banks, where rarer correct answers climb you higher and every prompt shows its FAA reference.">
-<meta name="claude:search" content="Rare Air, an aviation trivia game: ten name-one prompts per flight drawn from topic banks, rarer correct answers score more and climb you higher, with the full answer list and FAA reference shown after each prompt. Departures-board styling: ink plates, amber figures, a pixel-art sky that drifts and moves as you climb.">
+<meta name="claude:search" content="Rare Air, an aviation trivia game: ten name-one prompts per flight drawn from topic banks, rarer correct answers score more and climb you higher, with the tier reached and an FAA reference shown after each prompt. Its own pixel-retro look: a Take off button for a random flight, File a flight plan to pick a themed pack, pixel type, and a pixel-art sky that drifts and moves as you climb.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;800&family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="rare-air.css">
 </head>
 <body class="air">
 <div id="sky" aria-hidden="true"></div>
 <header class="top"><div class="bar"><a class="logo" href="#" id="home">Rare Air</a><nav aria-label="Main"><a class="back" href="index.html">Study deck</a></nav></div></header>
 <main>
-<section class="view on" id="v-start"><div class="panel">
-<h1>Rare Air</h1>
-<p class="lead">Ten prompts per flight, drawn at random from a big bank for each topic. Name one correct answer to each. Common answers keep you in the troposphere; the obscure ones that still hold up on a checkride launch you through the stratosphere and out to the exosphere. After each prompt you see every accepted answer with the FAA reference, so every miss teaches something.</p>
+<section class="view on" id="v-start"><div class="hero">
+<h1 class="title" aria-label="Rare Air"><span>RARE</span><span class="amb">AIR</span></h1>
+<p class="tagline">Name one &middot; rarer answers climb higher</p>
+<p class="subline">Aviation trivia for pilots &middot; 10 prompts &middot; 30 seconds each</p>
+<button type="button" class="go" id="takeoff"><span aria-hidden="true">&#9650;</span> Take off <span aria-hidden="true">&#9650;</span></button>
+<div class="plan-cta"><button type="button" class="plan" id="fileplan">File a flight plan</button><span>Pick a themed pack to study</span></div>
+<p class="bestline" id="bestline"></p>
+<details class="how"><summary>How it works</summary>
+<p>Each flight is ten prompts drawn at random. Name one correct answer to each. Common answers keep you in the troposphere; obscure answers that still hold up on a checkride launch you higher, all the way to the exosphere. A wrong guess doesn&rsquo;t end the prompt: keep guessing until the timer runs out, or pass.</p>
 <div class="tiers" id="tierkey"></div>
-<p class="ref">30 seconds per prompt. 100 points max per prompt, 1,000 per flight. Every point is 35 ft of climb, so a perfect flight tops out at FL350.</p>
-<div class="board flights"><div class="bhead" aria-hidden="true"><span>Flight</span><span>Best</span></div><div id="flights"></div></div>
-<p class="foot">Rarity tiers are editorial estimates of how often a student pilot would think of each answer, not real player data. A wrong guess doesn’t end the prompt: keep guessing until the timer runs out, or press Pass. Answers are matched leniently: misspellings, acronyms (RSL), plurals, extra words like “sign” or “chart”, and common synonyms (permit/license, solid/steady) all count. If a correct answer still gets rejected, check the list shown after the prompt. Aircraft numbers are for the C172S; always confirm against the POH for the aircraft you fly.</p>
+<p>Close spellings, acronyms and synonyms count. If your answer looks like a typo, you&rsquo;ll be asked to confirm what it matched before it&rsquo;s scored. Every point is 35 ft of climb, so a perfect flight tops out at FL350.</p>
+<p class="fine">Rarity tiers are editorial estimates of how often a student pilot would think of each answer, not real player data. Aircraft numbers are for the C172S; always confirm against the POH for the aircraft you fly.</p>
+</details>
+</div></section>
+
+<section class="view" id="v-plan"><div class="planbox">
+<div class="planhead"><div><h2>File a flight plan</h2><p>Pick a themed pack to study. Each flight draws 10 prompts from that pack.</p></div><button type="button" class="btn" id="planback">Back</button></div>
+<div class="board flights"><div class="bhead" aria-hidden="true"><span>Pack</span><span>Best</span></div><div id="flights"></div></div>
 </div></section>
 
 <section class="view" id="v-play">
@@ -32,11 +44,11 @@
 <div class="hint" id="ph"></div>
 <div class="timer" id="timer"><i></i></div>
 <form class="inp" id="form" autocomplete="off"><input id="guess" placeholder="Your answer" aria-label="Your answer" autocapitalize="off" spellcheck="false"><button class="btn pri" type="submit">Submit</button><button class="btn" type="button" id="pass">Pass</button></form>
+<div class="confirm" id="confirm" hidden><span>Did you mean <b id="cfans"></b>?</span><span class="row"><button class="btn pri" type="button" id="cfyes">Yes <kbd>Enter</kbd></button><button class="btn" type="button" id="cfno">No <kbd>Esc</kbd></button></span></div>
 <div class="tried" id="tried" aria-live="polite"></div>
 <div class="res" id="res" hidden>
 <div class="verdict" id="verdict"></div>
-<div class="ans" id="anslist"></div>
-<div class="why" id="why"></div>
+<div class="lvl" id="lvl"></div>
 <div class="ref" id="ref"></div>
 <div class="row"><button class="btn pri" id="next">Next <kbd>Enter</kbd></button></div>
 </div>
@@ -517,15 +529,17 @@ const tol=n=>n>=12?3:n>=8?2:n>=5?1:0;
 function acros(x){const out=new Set();for(const ph of [x[1],...(x[2]||"").split(",")]){const raw=ph.replace(/\(.*?\)/g," ").toLowerCase().replace(/[^a-z0-9 \-\/]/g,"").split(/[\s\-\/]+/).filter(Boolean);if(raw.length<2)continue;
  out.add(raw.map(w=>w[0]).join(""));const c=raw.filter(w=>!STOP.has(w));if(c.length>=2)out.add(c.map(w=>w[0]).join(""))}return out}
 function keys(x){const out=[norm(x[1]),norm(x[1].replace(/\s*\(.*?\)\s*/g,""))];(x[2]||"").split(",").forEach(k=>{k=norm(k);if(k)out.push(k)});return [...new Set(out.filter(Boolean))]}
-function match(p,g){const g0=g;g=norm(g);if(!g)return -1;
+let MATCH_EXACT=true;
+function match(p,g){const g0=g;g=norm(g);MATCH_EXACT=true;if(!g)return -1;
  // exact first, then the Part N style numbers, then a small typo allowance on longer words
  for(let i=0;i<p.a.length;i++)if(keys(p.a[i]).includes(g))return i;
  const gp=g.replace(/^(part|far|cfr|14cfr|49cfr)/,"");for(let i=0;i<p.a.length;i++)if(gp!==g&&keys(p.a[i]).includes(gp))return i;
  if(/^[a-z]{2,6}$/.test(g)){const hits=new Set();p.a.forEach((x,i)=>{if(acros(x).has(g))hits.add(i)});if(hits.size===1)return [...hits][0]}
+ MATCH_EXACT=false;
  let best=-1,bd=9;for(let i=0;i<p.a.length;i++)for(const k of keys(p.a[i])){if(k.length<5||/\d/.test(k))continue;const d=lev(g,k);if(d<=tol(k.length)&&d<bd){bd=d;best=i}
   else if(bd>4&&g.length>=5&&skel(g)===skel(k)&&skel(k).length>=3){bd=4;best=i}}
- if(best>=0)return best;
- return tokMatch(p,g0)}
+ if(best>=0){if(bd<=2&&keys(p.a[best]).some(k=>k===g.replace(/(es|s)$/,"")||g===k.replace(/(es|s)$/,"")||k+"s"===g||g+"s"===k))MATCH_EXACT=true;return best}
+ const t=tokMatch(p,g0);if(t>=0&&TOK_EXACT)MATCH_EXACT=true;return t}
 // Lenient matching: compare the meaningful words, so "radio station permit" finds "radio station license".
 const STOP=new Set("the a an of and or for to on in at by with type types kind sign marking chart area illusion error gauge indicator instrument meter certificate cert document data fog front drag stability hypoxia briefing attitude tab system device".split(" "));
 const SYN={permit:"license",licence:"license",lic:"license",gage:"gauge",temp:"temperature",wx:"weather",rwy:"runway",twy:"taxiway",aeroplane:"airplane",airworthy:"airworthiness",reg:"registration",regs:"registration",harnesse:"harness",colour:"color",grey:"gray",anti:"anti",lites:"light",strobe:"anticollision",beacon:"anticollision",
@@ -535,12 +549,13 @@ function toks(str){const raw=str.toLowerCase().replace(/\(.*?\)/g," ").replace(/
  const c=raw.filter(w=>!STOP.has(w));return c.length?c:raw}
 const GENERIC=new Set("fuel oil runway taxiway flight pressure temperature air aircraft airplane engine light green red white steady flashing radio wing weather wind ground altitude speed airspeed".split(" "));
 function tokEq(a,b){if(a===b)return true;if(/\d/.test(a+b))return false;if(a.length>=5&&b.length>=5){if(lev(a,b)<=tol(Math.min(a.length,b.length)))return true;if(skel(a)===skel(b))return true}return false}
-function tokMatch(p,g){const gt=toks(g);if(!gt.length)return -1;let best=-1,bs=0;
+let TOK_EXACT=false;
+function tokMatch(p,g){TOK_EXACT=false;const gt=toks(g);if(!gt.length)return -1;let best=-1,bs=0;
  p.a.forEach((x,i)=>{const phrases=[x[1],...(x[2]||"").split(",")].filter(t=>t.trim());for(const ph of phrases){const kt=toks(ph);if(!kt.length)continue;
-  if(gt.join("")===kt.join("")){if(bs<2){bs=2;best=i}continue}
+  if(gt.join("")===kt.join("")){if(bs<2){bs=2;best=i;TOK_EXACT=true}continue}
   const used=new Set();let m=0,long=false,spec=false;for(const w of gt){const j=kt.findIndex((k,jj)=>!used.has(jj)&&tokEq(w,k));if(j>=0){used.add(j);m++;if(w.length>=3)long=true;if(!GENERIC.has(kt[j]))spec=true}}
   if(m<gt.length&&!spec)continue; // an extra word plus only a generic match ("fuel pump") is not enough
-  const sc=m/(gt.length+kt.length-m);if(long&&sc>=.5&&sc>bs){bs=sc;best=i}}});
+  const sc=m/(gt.length+kt.length-m);if(long&&sc>=.5&&sc>bs){bs=sc;best=i;TOK_EXACT=false}}});
  return best}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const dayNum=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
@@ -552,8 +567,12 @@ const fl=pts=>{const ft=pts*FT_PER_PT;return ft>=18000?"FL"+String(Math.round(ft
 $("#tierkey").innerHTML=TIERS.slice(1).map((t,i)=>`<span class="t t${i+1}" title="${t.r}"><span><i class="sw" aria-hidden="true"></i> ${t.n}</span><b>${t.p}</b></span>`).join("")+`<span class="t t0"><span>Miss</span><b>0</b></span>`;
 function drawStart(){const b=best();const total=FLIGHTS.reduce((n,f)=>n+f.P.length,0);
  $("#flights").innerHTML=`<button type="button" class="brow ready" data-f="mix"><span><b>Random</b><span class="sub">${PER_FLIGHT} prompts drawn from all ${total}</span></span><span class="state">${b.mix!=null?`<b>${fl(b.mix)}</b>`:"not flown"}</span></button>`+
- FLIGHTS.map(f=>`<button type="button" class="brow" data-f="${f.id}"><span><b>${esc(f.n)}</b><span class="sub">${esc(f.s)} · ${PER_FLIGHT} of ${f.P.length} prompts</span></span><span class="state">${b[f.id]!=null?`<b>${fl(b[f.id])}</b>`:"not flown"}</span></button>`).join("");
- document.querySelectorAll("[data-f]").forEach(el=>el.onclick=()=>start(el.dataset.f))}
+ FLIGHTS.map(f=>`<button type="button" class="brow" data-f="${f.id}"><span><b>${esc(f.n)}</b><span class="sub">${esc(f.s)} · ${f.P.length} prompts</span></span><span class="state">${b[f.id]!=null?`<b>${fl(b[f.id])}</b>`:"not flown"}</span></button>`).join("");
+ document.querySelectorAll("[data-f]").forEach(el=>el.onclick=()=>start(el.dataset.f));
+ const top=Math.max(-1,...Object.values(b));$("#bestline").textContent=top>=0?`Your best climb: ${fl(top)}`:`${total} prompts across ${FLIGHTS.length} packs`}
+$("#takeoff").onclick=()=>start("mix");
+$("#fileplan").onclick=()=>show("plan");
+$("#planback").onclick=()=>show("start");
 function show(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));scrollTo(0,0)}
 
 let G=null,T=null;
@@ -570,24 +589,30 @@ function start(id){let name,P;
  show("play");prompt()}
 function setAlt(){const pts=G.score,frac=Math.min(1,pts*FT_PER_PT/TAPE_TOP);$("#fill").style.transform=`scaleY(${frac})`;$("#plane").style.transform=`translateY(${-frac*100}%)`;$("#altnum").innerHTML=(pts*FT_PER_PT).toLocaleString()+"<small>ft</small>";skyTo_(pts*FT_PER_PT)}
 function prompt(){const p=G.P[G.i];$("#pflight").textContent=G.name;$("#pcount").textContent=`Prompt ${G.i+1} of ${G.P.length}`;$("#pq").textContent=p.q;$("#ph").innerHTML=esc(p.h||"")+` <b>${p.a.length} accepted answers.</b>`;
- G.tried=[];$("#tried").textContent="";$("#tried").hidden=false;$("#res").hidden=true;$("#form").hidden=false;$("#timer").hidden=false;const inp=$("#guess");inp.value="";inp.disabled=false;inp.focus();setAlt();
- let left=30;const bar=$("#timer i");bar.style.transform="scaleX(1)";$("#timer").classList.remove("low");clearInterval(T);
- T=setInterval(()=>{left-=.25;bar.style.transform=`scaleX(${Math.max(0,left/30)})`;$("#timer").classList.toggle("low",left<=8);if(left<=0)reveal(-1,G.tried.length?G.tried[G.tried.length-1]:null,"Out of time")},250)}
-function guess(g){const p=G.P[G.i];const idx=match(p,g);if(idx>=0)return reveal(idx,g);
- const n=norm(g);if(!G.tried.some(t=>norm(t)===n))G.tried.push(g.trim());const inp=$("#guess");inp.value="";inp.focus();
- $("#tried").innerHTML=`“${esc(g.trim())}” isn't on the list, or check your spelling. Keep guessing.`+(G.tried.length>1?` <span>Tried: ${G.tried.map(esc).join(", ")}</span>`:"")}
+ G.tried=[];G.pending=null;$("#confirm").hidden=true;$("#tried").textContent="";$("#tried").hidden=false;$("#res").hidden=true;$("#form").hidden=false;$("#timer").hidden=false;const inp=$("#guess");inp.value="";inp.disabled=false;inp.focus();setAlt();
+ G.left=30;const bar=$("#timer i");bar.style.transform="scaleX(1)";$("#timer").classList.remove("low");clearInterval(T);
+ T=setInterval(()=>{if(G.pending)return;G.left-=.25;bar.style.transform=`scaleX(${Math.max(0,G.left/30)})`;$("#timer").classList.toggle("low",G.left<=8);if(G.left<=0)reveal(-1,G.tried.length?G.tried[G.tried.length-1]:null,"Out of time")},250)}
+function nope(g,msg){const n=norm(g);if(!G.tried.some(t=>norm(t)===n))G.tried.push(g.trim());const inp=$("#guess");inp.value="";inp.disabled=false;inp.focus();
+ $("#tried").innerHTML=msg+(G.tried.length>1?` <span>Tried: ${G.tried.map(esc).join(", ")}</span>`:"")}
+function guess(g){if(G.pending)return;const p=G.P[G.i];const idx=match(p,g);
+ if(idx>=0&&MATCH_EXACT)return reveal(idx,g);
+ if(idx>=0){G.pending={idx,g};$("#cfans").textContent=p.a[idx][1].replace(/\s*\(.*?\)\s*/g," ").trim();$("#confirm").hidden=false;$("#tried").textContent="";$("#guess").disabled=true;$("#cfyes").focus();return}
+ nope(g,`“${esc(g.trim())}” isn't on the list, or check your spelling. Keep guessing.`)}
+$("#cfyes").onclick=()=>{const pd=G.pending;if(!pd)return;G.pending=null;$("#confirm").hidden=true;reveal(pd.idx,pd.g)};
+$("#cfno").onclick=()=>{const pd=G.pending;if(!pd)return;G.pending=null;$("#confirm").hidden=true;nope(pd.g,`Okay, not that one. Keep guessing.`)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&G&&G.pending){e.preventDefault();$("#cfno").click()}});
 function reveal(idx,g,why){clearInterval(T);const p=G.P[G.i];const tier=idx>=0?p.a[idx][0]:0;const pts=tier?TIERS[tier].p:0;
- $("#tried").hidden=true;G.score+=pts;G.log.push({q:p.q,g:g==null?(why||"(time)"):g,hit:idx>=0?p.a[idx][1]:null,tier,pts});
+ $("#tried").hidden=true;$("#confirm").hidden=true;G.pending=null;G.score+=pts;G.log.push({q:p.q,g:g==null?(why||"(time)"):g,hit:idx>=0?p.a[idx][1]:null,tier,pts});
  $("#form").hidden=true;$("#timer").hidden=true;$("#guess").disabled=true;
+ const ft=(G.score*FT_PER_PT).toLocaleString()+" ft";
  const v=$("#verdict");v.className="verdict "+(tier?"t"+tier:"miss");
- v.innerHTML=tier?`<i class="sw" aria-hidden="true"></i><span>${esc(p.a[idx][1])}: ${TIERS[tier].n} +${pts}</span>`:esc(why||"Passed");
- const sorted=p.a.map((x,i)=>[x,i]).sort((a,b)=>b[0][0]-a[0][0]);
- $("#anslist").innerHTML=sorted.map(([x,i])=>`<span class="an t${x[0]}${i===idx?" you":""}" title="${TIERS[x[0]].n}"><i class="sw" aria-hidden="true"></i>${esc(x[1])}</span>`).join("");
- $("#why").textContent=p.w;$("#ref").textContent="Ref: "+p.r;$("#res").hidden=false;setAlt();$("#next").focus()}
+ v.innerHTML=tier?`<i class="sw" aria-hidden="true"></i><span><small>Level ${tier} of 5</small>${TIERS[tier].n}</span><b>+${pts}</b>`:`<span><small>${esc(why||"Not on the list")}</small>No climb</span>`;
+ $("#lvl").innerHTML=tier?`<span>Your answer: <b>${esc(p.a[idx][1])}</b></span><span>Now at <b>${ft}</b> &middot; ${esc(TIERS[tier].n)}: ${esc(TIERS[tier].r)}</span>`:`<span>Holding at <b>${ft}</b></span>`;
+ $("#ref").textContent="Study it: "+p.r;$("#res").hidden=false;setAlt();$("#next").focus()}
 $("#form").onsubmit=e=>{e.preventDefault();const g=$("#guess").value;if(!norm(g))return;guess(g)};
-$("#pass").onclick=()=>reveal(-1,G.tried.length?G.tried[G.tried.length-1]:null,"Passed");
+$("#pass").onclick=()=>{if(G.pending)return;reveal(-1,G.tried.length?G.tried[G.tried.length-1]:null,"Passed")};
 $("#next").onclick=()=>{G.i++;if(G.i<G.P.length)prompt();else end()};
-function end(){const b=best();b[G.id]=Math.max(G.score,b[G.id]||0);localStorage.setItem(BEST,JSON.stringify(b));
+function end(){clearInterval(T);const b=best();b[G.id]=Math.max(G.score,b[G.id]||0);localStorage.setItem(BEST,JSON.stringify(b));
  $("#eflight").textContent=G.name;$("#efl").textContent=fl(G.score);$("#escore").textContent=`${G.score} of ${G.P.length*100} points, ${(G.score*FT_PER_PT).toLocaleString()} ft`;
  $("#esum").innerHTML=G.log.map(l=>`<div><span>${esc(l.q)}<br><span class="ref">${l.hit?esc(l.hit):"Miss: "+esc(l.g)}</span></span><b class="t${l.tier}">${l.tier?`<i class="sw" aria-hidden="true"></i>${TIERS[l.tier].n} +${l.pts}`:"0"}</b></div>`).join("");
  $("#copied").textContent="";show("end")}
@@ -601,7 +626,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!$("#res").hidden&&$
 const SKYC=[[0,"#79c2ec","#e6f5fb"],[8000,"#62b3e8","#cbeaf8"],[18000,"#4797df","#a6d6f4"],[28000,"#2f76cf","#82bcee"],[36000,"#1f5cbd","#67a7e6"]];
 const LAYERS=[{alt:1800,k:"cu",n:5,w:[150,260],dur:160},{alt:4500,k:"cu",n:4,w:[260,420],dur:120},{alt:8000,k:"sc",n:5,w:[320,520],dur:140},
  {alt:13000,k:"ac",n:12,w:[60,110],dur:200},{alt:19000,k:"as",n:3,w:[360,620],dur:260},{alt:27000,k:"ci",n:9,w:[160,340],dur:300},{alt:33000,k:"cs",n:3,w:[420,700],dur:360}];
-const SKY_WIN=7000,SKY_EYE=.4,PX=6;let skyFt=0,skyTo=0,skyRaf=0;
+const SKY_WIN=7000,SKY_EYE=.2,PX=6;let skyFt=0,skyTo=0,skyRaf=0;
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mix=(a,b,t)=>`rgb(${hex(a).map((v,i)=>Math.round(v+(hex(b)[i]-v)*t)).join(",")})`;
 function skyPair(ft){let a=SKYC[0],b=SKYC[SKYC.length-1];for(let i=0;i<SKYC.length-1;i++)if(ft>=SKYC[i][0]&&ft<=SKYC[i+1][0]){a=SKYC[i];b=SKYC[i+1];break}
@@ -650,9 +675,7 @@ function buildSky(){const sky=$("#sky");const r=rnd(7);const vw=innerWidth;
  h+=`<div class="lyr" data-alt="3000"><img class="flyer" alt="" src="${planeSprite()}"></div>`;
  sky.innerHTML=h;drawSky(skyFt)}
 function drawSky(ft){const sky=$("#sky"),vh=innerHeight;const[top,bot]=skyPair(ft);
- // stepped (banded) gradient for the retro look
- const N=10,st=[];for(let i=0;i<N;i++){const c=mix("#"+hex8(top),"#"+hex8(bot),i/(N-1));st.push(`${c} ${i*100/N}%`,`${c} ${(i+1)*100/N}%`)}
- sky.style.background=`linear-gradient(to bottom, ${st.join(",")})`;
+ sky.style.background=`linear-gradient(to bottom, ${top} 0%, ${mix("#"+hex8(top),"#"+hex8(bot),.55)} 55%, ${bot} 100%)`;
  const g=sky.querySelector(".ground");if(g)g.style.transform=`translateY(${-vh*(SKY_EYE-ft/SKY_WIN)}px)`;
  sky.querySelectorAll(".lyr").forEach(l=>{const y=vh*(SKY_EYE+(+l.dataset.alt-ft)/SKY_WIN);l.style.visibility=(y<-400||y>vh+80)?"hidden":"visible";l.style.transform=`translateY(${-y}px)`})}
 const hex8=rgb=>rgb.match(/\d+/g).map(v=>(+v).toString(16).padStart(2,"0")).join("");
