@@ -11,10 +11,10 @@
 /* VOICE everyday study tool, calm and quick
    IDEA a VFR sectional chart: white paper, chart-blue airspace rings, magenta accents, bold condensed chart lettering
    PICTURE the active card itself, large and centred, with a ring of Leitner boxes like airspace rings showing progress
-   COLOUR white ground, ink #13212f, sectional blue #1f5fa8, magenta #a8146f accent, sectional green #5d8a3a for correct only
+   COLOUR taste-skill palette cool-grey-cobalt (light) / blue-black-cornflower (dark): cool grey ground, near-black ink, cobalt #1f2de6 for actions; magenta #a8146f stays the chart accent, green for correct only
    TYPE Barlow Condensed 700 display + Barlow text
    LAYOUT top bar with 4 modes; the working thing opens immediately; phone stacks card then buttons */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1720);--ink:light-dark(#13212f,#e8eef4);--mut:light-dark(#5a6a7a,#9fb0c0);--blue:light-dark(#1f5fa8,#6aa8ee);--mag:light-dark(#a8146f,#f06bbd);--grn:light-dark(#3f7a22,#86c766);--red:light-dark(#b3261e,#ff8a80);--line:light-dark(#d7e1ec,#26384a);--card:light-dark(#f4f8fc,#16222e);--tint:light-dark(#e8f0fa,#1a2d42)}
+:root{color-scheme:light dark;--bg:light-dark(#eef0f3,#0a0d14);--ink:light-dark(#0b0c0e,#e9edf3);--mut:light-dark(#5d6470,#8891a1);--blue:light-dark(#1f2de6,#5ab9fc);--on:light-dark(#ffffff,#0a0d14);--mag:light-dark(#a8146f,#f06bbd);--grn:light-dark(#2f7a3a,#7fcf8f);--red:light-dark(#b3261e,#ff8a80);--line:light-dark(#d3d7de,#232b3a);--card:light-dark(#ffffff,#131824);--tint:light-dark(#dfe1fb,#14263a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -31,7 +31,7 @@ button{cursor:pointer}
 .logo svg{flex:none}
 nav{display:flex;gap:4px;flex-wrap:wrap}
 nav a{padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-nav a.on{background:var(--blue);color:#fff}
+nav a.on{background:var(--blue);color:var(--on)}
 main{max-width:1100px;margin:auto;padding:20px max(16px,4vw) 48px}
 .view{display:none}.view.on{display:block}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
@@ -39,7 +39,7 @@ main{max-width:1100px;margin:auto;padding:20px max(16px,4vw) 48px}
 .chip.on{border-color:var(--blue);background:var(--tint);color:var(--blue)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{border:0;border-radius:10px;padding:12px 18px;min-height:48px;font-weight:600;background:var(--tint);color:var(--ink)}
-.btn.pri{background:var(--blue);color:#fff}
+.btn.pri{background:var(--blue);color:var(--on)}
 .btn.m{background:var(--red);color:#fff}.btn.g{background:var(--grn);color:#fff}.btn.e{background:var(--mag);color:#fff}
 kbd{font:12px Barlow;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px;opacity:.75}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:start}
@@ -70,7 +70,7 @@ textarea{min-height:110px}
 @media(max-width:760px){.mv{grid-template-columns:minmax(0,1fr)}.mlist{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}.mlist button{flex:none}}
 .mlist{display:grid;gap:4px;align-content:start}
 .mlist button{text-align:left;border:0;background:transparent;border-radius:10px;padding:10px 12px;min-height:44px;font-weight:500}
-.mlist button.on{background:var(--blue);color:#fff}
+.mlist button.on{background:var(--blue);color:var(--on)}
 .mlist .grp{font-size:13px;color:var(--mut);padding:10px 12px 2px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0}
 .fact{background:var(--card);border-radius:10px;padding:10px 12px;font-size:15px}.fact b{display:block;font:700 20px "Barlow Condensed";color:var(--blue)}
@@ -100,7 +100,7 @@ a{color:var(--blue)}
 .tile .st{margin-top:auto;font-size:14px;color:var(--mut)}
 .tile.ready{border-color:var(--blue);background:var(--tint)}
 .tile.off{opacity:.62;cursor:default}
-.tile.pa{background:var(--blue);border-color:var(--blue);color:#fff}.tile.pa .st,.tile.pa .num{color:#fff}
+.tile.pa{background:var(--blue);border-color:var(--blue);color:var(--on)}.tile.pa .st,.tile.pa .num{color:var(--on)}
 .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;padding:8px 0 8px}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
 .hero h1{font-size:clamp(34px,5vw,52px)}
@@ -114,7 +114,7 @@ a{color:var(--blue)}
 #lmap{height:min(72vh,640px);width:100%}
 .leaflet-tooltip.wpl{font:600 12px/1.1 Barlow,sans-serif;padding:2px 6px;border-radius:6px;background:rgba(15,23,35,.85);color:#fff;border:0;box-shadow:none}
 .leaflet-tooltip.wpl:before{display:none}
-.leaflet-tooltip.wpl.apt{background:#1f5fa8;color:#fff}
+.leaflet-tooltip.wpl.apt{background:var(--blue);color:var(--on)}
 #lmap.nolbl .wpl.minor{display:none}
 .leaflet-popup-content{font:14px/1.4 Barlow,sans-serif}
 .leaflet-popup-content .ref{margin:4px 0}
@@ -565,7 +565,7 @@ function initLmap(){if(LM){setTimeout(()=>LM.invalidateSize(),50);return}
   window._lm=LM;const g=L.layerGroup().addTo(LM);
   const pop=(n,la,lo,i,extra)=>{const l=i>=0?LMS[i]:null;return `<b>${esc(n)}</b>${l?`<div>${esc(l[1])}</div><div class="ref"><strong>Why it matters:</strong> ${esc(l[2])}</div>`:""}${extra?`<div>${esc(extra)}</div>`:""}<a href="${ge(la,lo)}" target="_blank" rel="noopener">3D view in Google Earth</a>`};
   WPTS.forEach(([n,la,lo,i,d])=>L.circleMarker([la,lo],{radius:6,color:"#fff",weight:2,fillColor:"#d6338a",fillOpacity:1}).bindTooltip(n,{permanent:true,direction:d,className:"wpl"+(MAJOR.includes(n)?"":" minor"),offset:d==="left"?[-6,0]:d==="right"?[6,0]:d==="top"?[0,-6]:[0,6]}).bindPopup(pop(n,la,lo,i)).addTo(g));
-  APTS.forEach(([n,la,lo,i,d,x])=>L.circleMarker([la,lo],{radius:8,color:"#fff",weight:2,fillColor:"#1f5fa8",fillOpacity:1}).bindTooltip(n,{permanent:true,direction:d,className:"wpl apt",offset:[8,0]}).bindPopup(pop(n,la,lo,i,x)).addTo(g));
+  APTS.forEach(([n,la,lo,i,d,x])=>L.circleMarker([la,lo],{radius:8,color:"#fff",weight:2,fillColor:"#1f2de6",fillOpacity:1}).bindTooltip(n,{permanent:true,direction:d,className:"wpl apt",offset:[8,0]}).bindPopup(pop(n,la,lo,i,x)).addTo(g));
   const lbl=()=>$("#lmap").classList.toggle("nolbl",LM.getZoom()<11);LM.on("zoomend",lbl);lbl();
  })}
 let mapk=0;
