@@ -17,7 +17,7 @@
 <main>
 <section class="view on" id="v-start"><div class="panel">
 <h1>Rare Air</h1>
-<p class="lead">Ten prompts per flight, drawn at random from a big bank for each topic. Name one correct answer to each. Common answers keep you in the pattern; the obscure ones that still hold up on a checkride climb you to the flight levels. After each prompt you see every accepted answer with the FAA reference, so every miss teaches something.</p>
+<p class="lead">Ten prompts per flight, drawn at random from a big bank for each topic. Name one correct answer to each. Common answers keep you in the troposphere; the obscure ones that still hold up on a checkride launch you through the stratosphere and out to the exosphere. After each prompt you see every accepted answer with the FAA reference, so every miss teaches something.</p>
 <div class="tiers" id="tierkey"></div>
 <p class="ref">30 seconds per prompt. 100 points max per prompt, 1,000 per flight. Every point is 35 ft of climb, so a perfect flight tops out at FL350.</p>
 <div class="board flights"><div class="bhead" aria-hidden="true"><span>Flight</span><span>Best</span></div><div id="flights"></div></div>
@@ -56,7 +56,10 @@
 </section>
 </main>
 <script>
-const TIERS=[null,{n:"Taxi",p:10},{n:"Pattern",p:25},{n:"Cross-Country",p:50},{n:"Flight Level",p:75},{n:"Rare Air",p:100}];
+// Rarity tiers are named for the layers of the atmosphere, lowest (most common answer) to highest (rarest).
+// r: approximate altitude band (AC 00-6B Ch. 2 / U.S. Standard Atmosphere); the tropopause height varies with latitude and season.
+const TIERS=[null,{n:"Troposphere",p:10,r:"Surface to about 36,000 ft at mid-latitudes; where nearly all weather happens"},{n:"Stratosphere",p:25,r:"Tropopause to about 31 mi (50 km); the ozone layer"},{n:"Mesosphere",p:50,r:"About 31 to 53 mi (50 to 85 km); meteors burn up here"},{n:"Thermosphere",p:75,r:"About 53 mi (85 km) to roughly 300 to 600 mi; aurora and the ISS"},{n:"Exosphere",p:100,r:"The outermost layer, fading into space"}];
+const TAPE_TOP=45000, TROPOPAUSE=36089; // ISA tropopause: 11,000 m = 36,089 ft
 const PER_FLIGHT=10,FT_PER_PT=35; // 10 prompts x 100 pts x 35 ft = FL350
 // a: [tier, display, "alias, alias"]. Aliases are matched after removing case, spaces and punctuation.
 const FLIGHTS=[
@@ -474,7 +477,7 @@ function shuffle(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.flo
 const BEST="rareair.best.v2";const best=()=>{try{return JSON.parse(localStorage.getItem(BEST))||{}}catch(e){return{}}};
 const fl=pts=>{const ft=pts*FT_PER_PT;return ft>=18000?"FL"+String(Math.round(ft/100)).padStart(3,"0"):ft.toLocaleString()+" ft"};
 
-$("#tierkey").innerHTML=TIERS.slice(1).map((t,i)=>`<span class="t t${i+1}"><span><i class="sw" aria-hidden="true"></i> ${t.n}</span><b>${t.p}</b></span>`).join("")+`<span class="t t0"><span>Miss</span><b>0</b></span>`;
+$("#tierkey").innerHTML=TIERS.slice(1).map((t,i)=>`<span class="t t${i+1}" title="${t.r}"><span><i class="sw" aria-hidden="true"></i> ${t.n}</span><b>${t.p}</b></span>`).join("")+`<span class="t t0"><span>Miss</span><b>0</b></span>`;
 function drawStart(){const b=best();const total=FLIGHTS.reduce((n,f)=>n+f.P.length,0);
  $("#flights").innerHTML=`<button type="button" class="brow ready" data-f="mix"><span><b>Random</b><span class="sub">${PER_FLIGHT} prompts drawn from all ${total}</span></span><span class="state">${b.mix!=null?`<b>${fl(b.mix)}</b>`:"not flown"}</span></button>`+
  FLIGHTS.map(f=>`<button type="button" class="brow" data-f="${f.id}"><span><b>${esc(f.n)}</b><span class="sub">${esc(f.s)} · ${PER_FLIGHT} of ${f.P.length} prompts</span></span><span class="state">${b[f.id]!=null?`<b>${fl(b[f.id])}</b>`:"not flown"}</span></button>`).join("");
@@ -487,9 +490,13 @@ function start(id){let name,P;
  else{const f=FLIGHTS.find(x=>x.id===id);name=f.n;P=shuffle(f.P,Math.random).slice(0,PER_FLIGHT)}
  G={id,name,P,i:0,score:0,log:[]};
  const tape=$("#tape");tape.querySelectorAll(".tick").forEach(t=>t.remove());
- [5000,10000,18000,25000,35000].forEach(ft=>{const d=document.createElement("div");d.className="tick";d.style.bottom=(ft/35000*100)+"%";d.textContent=ft>=18000?"FL"+ft/100:ft/1000+"k";tape.appendChild(d)});
+ tape.querySelectorAll(".band").forEach(t=>t.remove());
+ const pc=ft=>(ft/TAPE_TOP*100)+"%";
+ [["Troposphere",0,TROPOPAUSE,"tro"],["Stratosphere",TROPOPAUSE,TAPE_TOP,"str"]].forEach(([n,lo,hi,c])=>{const d=document.createElement("div");d.className="band "+c;d.style.bottom=pc(lo);d.style.height=((hi-lo)/TAPE_TOP*100)+"%";d.innerHTML="<span>"+n+"</span>";tape.appendChild(d)});
+ [[10000,"10k"],[18000,"FL180"],[25000,"FL250"]].forEach(([ft,t])=>{const d=document.createElement("div");d.className="tick";d.style.bottom=pc(ft);d.textContent=t;tape.appendChild(d)});
+ const tp=document.createElement("div");tp.className="tick tp";tp.style.bottom=pc(TROPOPAUSE);tp.title="Tropopause, 36,089 ft in the ISA standard atmosphere; actual height varies with latitude and season";tp.textContent="Tropopause";tape.appendChild(tp);
  show("play");prompt()}
-function setAlt(){const pts=G.score,pct=Math.min(100,pts/(G.P.length*100)*100);$("#fill").style.transform=`scaleY(${pct/100})`;$("#plane").style.transform=`translateY(${-pct*.92}%)`;$("#altnum").innerHTML=(pts*FT_PER_PT).toLocaleString()+"<small>ft</small>";skyTo_(pts*FT_PER_PT)}
+function setAlt(){const pts=G.score,frac=Math.min(1,pts*FT_PER_PT/TAPE_TOP);$("#fill").style.transform=`scaleY(${frac})`;$("#plane").style.transform=`translateY(${-frac*100}%)`;$("#altnum").innerHTML=(pts*FT_PER_PT).toLocaleString()+"<small>ft</small>";skyTo_(pts*FT_PER_PT)}
 function prompt(){const p=G.P[G.i];$("#pflight").textContent=G.name;$("#pcount").textContent=`Prompt ${G.i+1} of ${G.P.length}`;$("#pq").textContent=p.q;$("#ph").innerHTML=esc(p.h||"")+` <b>${p.a.length} accepted answers.</b>`;
  G.tried=[];$("#tried").textContent="";$("#tried").hidden=false;$("#res").hidden=true;$("#form").hidden=false;$("#timer").hidden=false;const inp=$("#guess");inp.value="";inp.disabled=false;inp.focus();setAlt();
  let left=30;const bar=$("#timer i");bar.style.transform="scaleX(1)";$("#timer").classList.remove("low");clearInterval(T);
