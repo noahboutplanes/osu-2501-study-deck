@@ -1,0 +1,130 @@
+/* Rare Air: its own look, separate from the study deck.
+   Pixel display type (Pixelify Sans, Silkscreen), navy cockpit panels over a bright pixel sky, amber and cyan accents.
+   Fixed colours, so it looks the same in light and dark mode. */
+body.air {
+  --ra-navy: #0f1b33; --ra-navy-2: #172a4d; --ra-panel: rgb(12 22 44 / 0.9); --ra-edge: #08111f;
+  --ra-ink: #f3f6fb; --ra-muted: #a9bcd6; --ra-amber: #ffc94a; --ra-amber-dk: #e0a623; --ra-cyan: #6fd6ff; --ra-warn: #ffb070;
+  --ra-pixel: "Pixelify Sans", "Silkscreen", ui-monospace, monospace;
+  --ra-label: "Silkscreen", "Pixelify Sans", ui-monospace, monospace;
+  --ra-body: "Chivo Mono", ui-monospace, monospace;
+  --color-focus: var(--ra-cyan);
+  color: var(--ra-ink); background: #79c2ec;
+}
+body.air main { max-width: 1080px; }
+
+/* header: transparent over the sky */
+body.air .top { background: transparent; color: var(--ra-ink); }
+body.air .logo { font-family: var(--ra-pixel); font-weight: 700; font-size: 1.25rem; letter-spacing: 0.04em; color: #fff; text-shadow: 2px 2px 0 var(--ra-navy); }
+body.air .top nav a { font-family: var(--ra-label); font-size: 0.75rem; color: #fff; text-shadow: 1px 1px 0 var(--ra-navy); }
+body.air .top nav a:hover { color: var(--ra-amber); }
+
+/* shared pixel panel and buttons */
+body.air .card, body.air .planbox, body.air .how[open] {
+  border: 3px solid var(--ra-edge); background: var(--ra-panel); color: var(--ra-ink);
+  box-shadow: inset 0 0 0 2px rgb(111 214 255 / 0.22), 6px 6px 0 rgb(8 17 31 / 0.35);
+}
+body.air .btn { min-height: 46px; border: 3px solid var(--ra-edge); border-radius: 0; background: var(--ra-navy-2); color: var(--ra-ink); font-family: var(--ra-pixel); font-weight: 600; font-size: 1rem; letter-spacing: 0.03em; box-shadow: 0 4px 0 var(--ra-edge); }
+body.air .btn:hover { background: #22396a; }
+body.air .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ra-edge); }
+body.air .btn.pri { background: var(--ra-amber); border-color: var(--ra-edge); color: var(--ra-navy); }
+body.air .btn.pri:hover { background: #ffd56e; }
+body.air kbd { font-family: var(--ra-label); font-size: 0.65rem; opacity: 0.7; border: 0; background: none; padding: 0 0 0 0.35em; color: inherit; }
+
+/* ---------- landing ---------- */
+body.air #v-start.on { display: flex; justify-content: center; }
+.hero { display: grid; justify-items: center; gap: 0.8rem; width: 100%; max-width: 46rem; padding-top: 1vh; text-align: center; }
+.hero .title { display: flex; gap: 0.35em; margin: 0; font-family: var(--ra-pixel); font-weight: 700; font-size: clamp(3.75rem, 13vw, 8.5rem); line-height: 0.95; letter-spacing: 0.04em; color: #fff;
+  text-shadow: 4px 4px 0 var(--ra-navy), 8px 8px 0 rgb(15 27 51 / 0.28); }
+.hero .title .amb { color: var(--ra-amber); }
+.hero .tagline { margin: 0.25rem 0 0; font-family: var(--ra-label); font-size: clamp(0.85rem, 2.2vw, 1.1rem); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ra-navy); }
+.hero .subline { margin: 0; font-family: var(--ra-body); font-size: 0.9rem; color: #24406e; }
+.hero .go { margin-top: 1.25rem; min-width: min(100%, 22rem); padding: 1rem 2rem; border: 4px solid var(--ra-edge); border-radius: 0; background: var(--ra-amber); color: var(--ra-navy);
+  font-family: var(--ra-pixel); font-weight: 700; font-size: clamp(1.35rem, 3.6vw, 1.9rem); letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer;
+  box-shadow: inset 0 -5px 0 var(--ra-amber-dk), 0 7px 0 var(--ra-edge), 0 12px 0 rgb(8 17 31 / 0.25); }
+.hero .go span { display: inline-block; font-size: 0.7em; vertical-align: 0.1em; }
+.hero .go:hover { background: #ffd56e; transform: translateY(-2px); box-shadow: inset 0 -5px 0 var(--ra-amber-dk), 0 9px 0 var(--ra-edge), 0 14px 0 rgb(8 17 31 / 0.25); }
+.hero .go:active { transform: translateY(5px); box-shadow: inset 0 -3px 0 var(--ra-amber-dk), 0 2px 0 var(--ra-edge); }
+.hero .go:focus-visible, .hero .plan:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.plan-cta { display: grid; justify-items: center; gap: 0.35rem; margin-top: 0.75rem; }
+.hero .plan { padding: 0.6rem 1.4rem; border: 3px solid var(--ra-edge); border-radius: 0; background: var(--ra-navy); color: var(--ra-ink); font-family: var(--ra-pixel); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; box-shadow: inset 0 0 0 2px rgb(111 214 255 / 0.45), 0 4px 0 var(--ra-edge); }
+.hero .plan:hover { background: var(--ra-navy-2); color: var(--ra-cyan); }
+.hero .plan:active { transform: translateY(3px); box-shadow: inset 0 0 0 2px rgb(111 214 255 / 0.45), 0 1px 0 var(--ra-edge); }
+.plan-cta > span { font-family: var(--ra-body); font-size: 0.8rem; color: #24406e; }
+.bestline { margin: 0.5rem 0 0; font-family: var(--ra-label); font-size: 0.75rem; letter-spacing: 0.08em; color: var(--ra-navy); }
+.how { width: 100%; margin-top: 0.75rem; text-align: left; font-size: 0.875rem; line-height: 1.55; }
+.how summary { width: max-content; margin-inline: auto; padding: 0.35rem 0.75rem; font-family: var(--ra-label); font-size: 0.75rem; letter-spacing: 0.08em; color: var(--ra-navy); cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 3px; }
+.how summary::-webkit-details-marker { display: none; }
+.how[open] { padding: 0 1.25rem 1.25rem; }
+.how[open] summary { margin-block: 0.75rem; color: var(--ra-cyan); }
+.how p { margin: 0.75rem 0 0; color: var(--ra-ink); font-family: var(--ra-body); }
+.how .fine { color: var(--ra-muted); font-size: 0.8rem; }
+body.air .tiers { margin-block: 1rem 0.25rem; border: 2px solid var(--ra-edge); background: rgb(8 17 31 / 0.35); color: var(--ra-ink); }
+body.air .tiers .t + .t { border-left-color: rgb(169 188 214 / 0.25); }
+body.air .tiers .t > span { font-family: var(--ra-label); font-size: 0.7rem; }
+body.air .tiers .t b { font-family: var(--ra-pixel); color: var(--ra-amber); }
+
+/* ---------- flight plan (pack list) ---------- */
+.planbox { max-width: 52rem; margin-inline: auto; }
+.planhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1.25rem 1.5rem; }
+.planhead h2 { margin: 0; font-family: var(--ra-pixel); font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.25rem); letter-spacing: 0.04em; color: var(--ra-amber); text-shadow: 3px 3px 0 var(--ra-edge); }
+.planhead p { margin: 0.35rem 0 0; font-family: var(--ra-body); font-size: 0.875rem; color: var(--ra-muted); }
+body.air .board { border: 0; border-top: 3px solid var(--ra-edge); background: transparent; color: var(--ra-ink); }
+body.air .bhead { border-bottom: 2px solid rgb(169 188 214 / 0.3); color: var(--ra-muted); font-family: var(--ra-label); font-size: 0.7rem; }
+body.air .brow { color: var(--ra-ink); border-radius: 0; }
+body.air .brow + .brow { border-top-color: rgb(169 188 214 / 0.15); }
+body.air .brow b { font-family: var(--ra-pixel); font-weight: 600; font-size: 1.15rem; letter-spacing: 0.02em; }
+body.air .brow .sub { color: var(--ra-muted); font-family: var(--ra-body); font-size: 0.8rem; }
+body.air .brow .state { color: var(--ra-muted); font-family: var(--ra-label); font-size: 0.7rem; }
+body.air .brow .state b { color: var(--ra-amber); font-family: var(--ra-pixel); font-size: 1rem; }
+body.air a.brow:hover, body.air button.brow:hover { background: rgb(111 214 255 / 0.1); }
+body.air .brow.ready { background: rgb(255 201 74 / 0.12); }
+body.air .brow.ready b { color: var(--ra-amber); font-size: 1.4rem; }
+
+/* ---------- in flight ---------- */
+body.air .card .meta { border-bottom: 2px solid rgb(169 188 214 / 0.2); color: var(--ra-cyan); font-family: var(--ra-label); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; }
+body.air .card .q { font-family: var(--ra-pixel); font-weight: 600; font-size: clamp(1.5rem, 3.2vw, 2.1rem); line-height: 1.15; letter-spacing: 0.01em; color: #fff; }
+body.air .hint { color: var(--ra-muted); font-family: var(--ra-body); }
+body.air .hint b { color: var(--ra-amber); }
+body.air .timer { height: 14px; border: 2px solid var(--ra-edge); background: rgb(8 17 31 / 0.6); }
+body.air .timer i { background: repeating-linear-gradient(to right, var(--ra-cyan) 0 10px, transparent 10px 12px); transition: transform 250ms steps(2); }
+body.air .timer.low i { background: repeating-linear-gradient(to right, #ff6b6b 0 10px, transparent 10px 12px); }
+body.air .inp input { border: 3px solid var(--ra-edge); border-radius: 0; background: #0a1428; color: #fff; font-family: var(--ra-body); box-shadow: inset 0 0 0 2px rgb(111 214 255 / 0.35); }
+body.air .inp input::placeholder { color: #6f86a8; }
+body.air .inp input:hover { background: #0d1a33; }
+body.air .tried { color: var(--ra-warn); font-family: var(--ra-body); }
+body.air .tried span { color: var(--ra-muted); }
+.confirm { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.75rem; padding: 0.75rem 1rem; border: 2px dashed var(--ra-amber); background: rgb(255 201 74 / 0.1); font-family: var(--ra-body); }
+.confirm b { color: var(--ra-amber); font-family: var(--ra-pixel); font-weight: 600; font-size: 1.15rem; }
+body.air .res { gap: 0.75rem; }
+body.air .verdict { display: flex; align-items: center; gap: 1rem; margin-inline: 0; padding: 1rem 1.25rem; border: 3px solid var(--ra-edge); background: var(--tier); color: var(--ra-navy); font-family: var(--ra-pixel); font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.25rem); letter-spacing: 0.03em; }
+body.air .verdict.t1 { color: #fff; }
+body.air .verdict.t3, body.air .verdict.t4 { color: #fff; }
+body.air .verdict span { display: grid; flex: 1; line-height: 1.05; }
+body.air .verdict small { font-family: var(--ra-label); font-size: 0.7rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
+body.air .verdict b { font-size: 1.1em; }
+body.air .verdict .sw { width: 20px; height: 20px; border: 3px solid currentColor; background: transparent; }
+body.air .verdict.miss { background: var(--ra-navy-2); color: var(--ra-muted); }
+.lvl { display: grid; gap: 0.25rem; font-family: var(--ra-body); font-size: 0.9rem; color: var(--ra-muted); }
+.lvl b { color: #fff; }
+body.air .res .ref { color: var(--ra-muted); font-family: var(--ra-body); font-size: 0.8rem; }
+
+/* altitude tape */
+body.air .alt { border: 3px solid var(--ra-edge); box-shadow: 6px 6px 0 rgb(8 17 31 / 0.35); }
+body.air .altnum { font-family: var(--ra-pixel); color: var(--ra-amber); }
+
+/* ---------- flight complete ---------- */
+body.air .big { background: transparent; color: var(--ra-amber); font-family: var(--ra-pixel); font-weight: 700; font-size: clamp(3rem, 10vw, 5.5rem); text-shadow: 4px 4px 0 var(--ra-edge); }
+body.air .escore { color: var(--ra-ink); font-family: var(--ra-body); }
+body.air .sum div { border-bottom-color: rgb(169 188 214 / 0.2); font-family: var(--ra-body); }
+body.air .sum .ref { color: var(--ra-muted); }
+body.air .sum b { font-family: var(--ra-label); font-size: 0.75rem; }
+
+@media (max-width: 47.5rem) {
+  .hero { padding-top: 2vh; gap: 0.7rem; }
+  .hero .go { width: 100%; }
+  .planhead { padding: 1rem; }
+  body.air .verdict { flex-wrap: wrap; gap: 0.5rem 0.75rem; padding: 0.75rem; font-size: 1.3rem; }
+  body.air .verdict span { min-width: 0; }
+  body.air .verdict b { font-size: 1em; }
+  body.air .verdict .sw { display: none; }
+}
