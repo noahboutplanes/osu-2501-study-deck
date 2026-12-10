@@ -129,7 +129,7 @@ a{color:var(--blue)}
 <body>
 <header class="top"><div class="bar">
 <a class="logo" href="#home" style="text-decoration:none"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="15" cy="15" r="6" fill="none" stroke="#a8146f" stroke-width="3" stroke-dasharray="3 2"/></svg>OSU Flight Study Deck</a>
-<nav id="nav"><a href="#home" data-v="home">Courses</a><a href="#practice-area" data-v="practice-area">Practice area</a></nav>
+<nav id="nav"><a href="#home" data-v="home">Courses</a><a href="#practice-area" data-v="practice-area">Practice area</a><a href="rare-air.html">Rare Air</a></nav>
 </div></header>
 <main>
 
@@ -463,7 +463,8 @@ function chips(el,list,val,fn){el.innerHTML=list.map(d=>`<button class="chip${d=
 // home
 function drawHome(){
  $("#courses").innerHTML=COURSES.map(c=>c.ready?`<a class="tile ready" href="#course-${c.id}"><span class="num">AVN ${c.id}</span><b>${esc(c.n)}</b><span class="st">Ready · ${CARDS.length} cards, ${QUIZ.length} questions, ${MAN.length} maneuvers</span></a>`:`<div class="tile off" aria-disabled="true"><span class="num">AVN ${c.id}</span><b>${esc(c.n)}</b><span class="st">In progress</span></div>`).join("")+
- `<a class="tile pa" href="#practice-area"><span class="num">All courses</span><b>Practice area guide</b><span class="st">Map, landmarks, rules and decision drills</span></a>`;
+ `<a class="tile pa" href="#practice-area"><span class="num">All courses</span><b>Practice area guide</b><span class="st">Map, landmarks, rules and decision drills</span></a>`+
+ `<a class="tile pa" href="rare-air.html"><span class="num">All courses</span><b>Rare Air trivia</b><span class="st">Name-one game: rarer correct answers climb higher</span></a>`;
  const l=TARGETS.find(t=>t.id===getLast());
  $("#contbox").innerHTML=l?`<div class="cont"><div style="flex:1 1 180px"><div class="ref">Pick up where you left off</div><b style="font:700 22px 'Barlow Condensed'">2501 · ${esc(l.n)}</b><div class="ref">${tCards(l).filter(due).length} cards due</div></div><a class="btn pri" href="#study-${l.id}">Continue</a></div>`:`<div class="cont"><div style="flex:1 1 180px"><div class="ref">New here?</div><b style="font:700 22px 'Barlow Condensed'">Start with 2501 · Block Test 1</b></div><a class="btn pri" href="#study-bt1">Start</a></div>`}
 
