@@ -23,3 +23,7 @@ All content lives in arrays near the bottom of `index.html`:
 - `COURSES` (set `ready:1` to open a course) and `TARGETS` (the checks you can study for in each course)
 - `CARDS`, `QUIZ`, `MAN`, `EVENTS` (study content). Append new cards to the end of `CARDS` so saved progress stays matched.
 - `MAPS`, `LMS`, `FREQ`, `RULES`, `DRILL` (practice area guide)
+
+## Rare Air
+
+`rare-air.html` is an aviation rare-answer trivia game: 5 flights of 7 "name one" prompts, rarer correct answers score more, and every prompt shows the full answer list with its FAA reference. Edit the `FLIGHTS` array to add prompts.

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rare Air · Aviation rare-answer trivia</title>
+<meta name="claude:search" content="Rare Air, an aviation trivia game: seven name-one prompts per flight, rarer correct answers score more and climb you higher, with the full answer list and FAA reference shown after each prompt. Sectional-chart styling, chart-blue and magenta on white.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1720);--ink:light-dark(#13212f,#e8eef4);--mut:light-dark(#5a6a7a,#9fb0c0);--blue:light-dark(#1f5fa8,#6aa8ee);--mag:light-dark(#a8146f,#f06bbd);--grn:light-dark(#3f7a22,#86c766);--red:light-dark(#b3261e,#ff8a80);--gold:light-dark(#9a6a00,#f2c14e);--line:light-dark(#d7e1ec,#26384a);--card:light-dark(#f4f8fc,#16222e);--tint:light-dark(#e8f0fa,#1a2d42)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--blue)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;max-width:1000px;margin:auto;padding:10px max(16px,4vw)}
+.logo{font:700 24px "Barlow Condensed",sans-serif;color:var(--blue);text-decoration:none;margin-right:auto}
+.logo span{color:var(--mag)}
+.bar a.back{color:var(--ink);font-weight:600;text-decoration:none;padding:10px 14px;border-radius:999px;background:var(--tint)}
+main{max-width:1000px;margin:auto;padding:20px max(16px,4vw) 48px}
+.view{display:none}.view.on{display:block}
+.btn{border:0;border-radius:10px;padding:12px 18px;min-height:48px;font-weight:600;background:var(--tint);color:var(--ink)}
+.btn.pri{background:var(--blue);color:#fff}.btn.e{background:var(--mag);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lead{font-size:18px;color:var(--mut);max-width:62ch}
+.tiers{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.t{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-weight:600;font-size:14px;border:1.5px solid currentColor}
+.t1{color:var(--mut)}.t2{color:var(--grn)}.t3{color:var(--blue)}.t4{color:var(--mag)}.t5{color:var(--gold)}
+.flights{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:18px}
+.tile{display:flex;flex-direction:column;gap:4px;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:16px}
+.tile b{font:700 22px "Barlow Condensed"}
+.tile .s{font-size:14px;color:var(--mut)}
+.tile.daily{border-color:var(--mag);background:color-mix(in srgb,var(--mag) 8%,var(--card))}
+.tile .k{font-size:13px;font-weight:600;color:var(--mag);text-transform:uppercase;letter-spacing:.05em}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:20px;align-items:start}
+@media(max-width:640px){.stage{grid-template-columns:minmax(0,1fr) 64px;gap:12px}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,36px);display:flex;flex-direction:column;gap:14px}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);font-weight:600}
+.q{font:700 clamp(26px,4vw,36px)/1.1 "Barlow Condensed",sans-serif}
+.timer{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.timer i{display:block;height:100%;background:var(--blue);width:100%;transition:width .25s linear}
+.timer.low i{background:var(--red)}
+.inp{display:flex;gap:8px}
+.inp input{flex:1;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:20px;background:var(--bg);min-height:52px}
+.inp input:focus{border-color:var(--blue);outline:none}
+.res{border-top:2px dashed var(--line);padding-top:14px;display:grid;gap:12px}
+.verdict{font:700 26px "Barlow Condensed"}
+.verdict.miss{color:var(--red)}
+.ans{display:flex;flex-wrap:wrap;gap:6px}
+.ans span{border-radius:8px;padding:3px 9px;font-size:15px;background:var(--bg);border:1.5px solid var(--line)}
+.ans span.you{border-color:currentColor;font-weight:700;box-shadow:0 0 0 2px currentColor inset}
+.why{font-size:16px}
+.ref{font-size:14px;color:var(--mut)}
+.alt{position:sticky;top:80px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.tape{position:relative;width:100%;height:340px;border:2px solid var(--ink);border-radius:8px;background:linear-gradient(to top,color-mix(in srgb,var(--grn) 25%,var(--bg)) 0 6%,color-mix(in srgb,var(--blue) 10%,var(--bg)) 6% 60%,color-mix(in srgb,var(--blue) 25%,var(--bg)));overflow:hidden}
+.tape .fill{position:absolute;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--blue) 35%,transparent);transition:height .8s ease}
+.tape .tick{position:absolute;left:0;right:0;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);font-size:11px;padding-left:4px;color:var(--mut)}
+.tape .plane{position:absolute;left:50%;transform:translate(-50%,0);font-size:24px;transition:bottom .8s ease}
+.altnum{font:700 22px "Barlow Condensed";text-align:center}
+.altnum small{display:block;font:500 12px Barlow;color:var(--mut)}
+.sum{display:grid;gap:8px;margin:16px 0}
+.sum div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+.big{font:700 clamp(44px,8vw,72px)/1 "Barlow Condensed";color:var(--blue)}
+.foot{font-size:13px;color:var(--mut);margin-top:28px;max-width:70ch}
+kbd{font:12px Barlow;border:1px solid var(--line);border-radius:4px;padding:0 5px;opacity:.75}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar"><a class="logo" href="#" id="home">Rare <span>Air</span></a><a class="back" href="index.html">← Study deck</a></div></header>
+<main>
+<section class="view on" id="v-start">
+<h1 style="font-size:clamp(38px,6vw,56px)">Rare Air</h1>
+<p class="lead">Seven prompts per flight. Name one correct answer to each. Common answers keep you in the pattern; the obscure ones that still hold up on a checkride climb you to the flight levels. After each prompt you see every accepted answer with the FAA reference, so every miss teaches something.</p>
+<div class="tiers" id="tierkey"></div>
+<p class="ref">30 seconds per prompt. 100 points max per prompt, 700 per flight. Every point is 50 ft of climb, so a perfect flight tops out at FL350.</p>
+<div class="flights" id="flights"></div>
+<p class="foot">Rarity tiers are editorial estimates of how often a student pilot would think of each answer, not real player data. Answers are checked against a curated list with common spellings and abbreviations; if you gave a correct answer it rejected, check the list shown after the prompt. Aircraft numbers are for the C172S; always confirm against the POH for the aircraft you fly.</p>
+</section>
+
+<section class="view" id="v-play">
+<div class="stage">
+<div class="card">
+<div class="meta"><span id="pflight"></span><span id="pcount"></span></div>
+<div class="q" id="pq"></div>
+<div class="timer" id="timer"><i></i></div>
+<form class="inp" id="form" autocomplete="off"><input id="guess" placeholder="Your answer" aria-label="Your answer" autocapitalize="off" spellcheck="false"><button class="btn pri" type="submit">Submit</button></form>
+<div class="res" id="res" hidden>
+<div class="verdict" id="verdict"></div>
+<div class="ans" id="anslist"></div>
+<div class="why" id="why"></div>
+<div class="ref" id="ref"></div>
+<div class="row"><button class="btn pri" id="next">Next <kbd>Enter</kbd></button></div>
+</div>
+</div>
+<div class="alt"><div class="tape" id="tape"><div class="fill" id="fill"></div><div class="plane" id="plane">✈</div></div><div class="altnum" id="altnum">0<small>ft</small></div></div>
+</div>
+</section>
+
+<section class="view" id="v-end">
+<div class="card">
+<div class="meta"><span id="eflight"></span><span>Flight complete</span></div>
+<div class="big" id="efl"></div>
+<div id="escore" style="font-size:18px"></div>
+<div class="sum" id="esum"></div>
+<div class="row"><button class="btn pri" id="again">Fly another</button><button class="btn" id="share">Copy result</button><span class="ref" id="copied"></span></div>
+</div>
+</section>
+</main>
+<script>
+const TIERS=[null,{n:"Taxi",p:10},{n:"Pattern",p:25},{n:"Cross-Country",p:50},{n:"Flight Level",p:75},{n:"Rare Air",p:100}];
+const FT_PER_PT=50;
+// a: [tier, display, "alias, alias"]. Aliases are matched after removing case, spaces and punctuation.
+const FLIGHTS=[
+{id:"regs",n:"Preflight & Regs",s:"91.205, documents, 91.103, V-speeds, endorsements",P:[
+{q:"Name an item required by 91.205(b) for day VFR in a powered aircraft",a:[
+[1,"Airspeed indicator","airspeed, asi"],[1,"Altimeter",""],[1,"Magnetic direction indicator","compass, magnetic compass, whiskey compass"],
+[2,"Fuel gauge","fuel gauges, fuel quantity, fuel quantity indicator, fuel quantity gauge"],[2,"Tachometer","tach, rpm"],[2,"Oil pressure gauge","oil pressure"],[2,"Oil temperature gauge","oil temp, oil temperature"],
+[3,"ELT","emergency locator transmitter"],[3,"Safety belts","seat belts, seatbelt, seat belt, safety belt"],[3,"Anticollision lights","anticollision, anti collision light system, beacon, strobes"],
+[4,"Shoulder harnesses","shoulder harness"],[4,"Manifold pressure gauge (altitude engine)","manifold pressure, map gauge"],[4,"Landing gear position indicator","gear position indicator, gear indicator"],
+[5,"Temperature gauge (liquid-cooled engine)","coolant temp, coolant temperature, temperature gauge, cht"],[5,"Flotation gear (for hire over water)","flotation, life vests, life preservers"],[5,"Pyrotechnic signaling device (for hire over water)","flares, pyrotechnic"]],
+w:"ATOMATOFLAMES. Shoulder harnesses apply to small civil airplanes made after July 18, 1978; anticollision lights to aircraft certificated after March 11, 1996. Flotation gear and a pyrotechnic device are only required for hire over water beyond power-off gliding distance from shore.",r:"14 CFR 91.205(b)"},
+{q:"Name a document that must be on board the airplane (not your pilot documents)",a:[
+[1,"Airworthiness certificate","airworthiness, aw certificate"],[1,"Registration certificate","registration"],[2,"Operating limitations (POH/AFM)","poh, afm, operating limitations, pilots operating handbook, flight manual"],
+[2,"Weight and balance data","weight and balance, w&b, wb"],[4,"Required placards and markings","placards, markings"],[5,"Radio station license (international flight)","radio license, radio station license, station license"]],
+w:"ARROW. Placards and instrument markings count as part of the operating limitations under 91.9. The FCC radio station license is only needed for flights outside the U.S.",r:"14 CFR 91.9, 91.203; FCC 47 CFR 87"},
+{q:"Name something 91.103 requires you to become familiar with before a flight",a:[
+[1,"Weather reports and forecasts","weather, wx, weather reports, forecasts"],[1,"Fuel requirements","fuel"],[2,"Runway lengths at airports of intended use","runway lengths, runway length, runways"],
+[2,"Takeoff and landing distance data","takeoff distance, landing distance, takeoff and landing distances, performance, takeoff and landing performance"],
+[3,"Alternatives if the flight can't be completed","alternates, alternatives, alternate"],[3,"Known ATC traffic delays","delays, traffic delays, atc delays, known traffic delays"],[5,"All available information (e.g. NOTAMs)","notams, notam, all available information"]],
+w:"NWKRAFT. Runway lengths and takeoff/landing data apply to every flight; weather, fuel, alternatives and delays are spelled out for IFR flights and flights not in the vicinity of an airport. The catch-all is 'all available information concerning that flight', which in practice includes NOTAMs.",r:"14 CFR 91.103"},
+{q:"Name a V-speed designation for the C172S",a:[
+[1,"Vy (74 KIAS)","vy"],[1,"Vx (62 KIAS)","vx"],[2,"Vr (55 KIAS)","vr"],[2,"Va (105 / 98 / 90 KIAS by weight)","va"],[2,"Vne (163 KIAS)","vne"],
+[3,"Vno (129 KIAS)","vno"],[3,"Vfe (110 KIAS flaps 10°, 85 KIAS flaps 10° to full)","vfe"],[4,"Vs0 (40 KIAS, bottom of white arc)","vso, vs0, vs zero"],[4,"Vs1 / Vs (48 KIAS, bottom of green arc)","vs1, vs"],[5,"Best glide (68 KIAS)","best glide, vg, vbg, vglide"]],
+w:"Va drops as weight drops: 105 KIAS at 2,550 lb, 98 at 2,200, 90 at 1,900. Best glide isn't a formal 14 CFR Part 1 V-speed, but it's the one you'll use on an engine failure.",r:"C172S POH Sec. 2 and 4; 14 CFR Part 1.2. Confirm in your aircraft's POH."},
+{q:"Name an additional training endorsement under 61.31",a:[
+[1,"Complex","complex airplane"],[1,"High performance","high performance airplane, hp, more than 200 hp"],[2,"Tailwheel","conventional gear, taildragger"],[3,"High altitude (pressurized)","high altitude, pressurized, pressurization"],[4,"Type rating (61.31(a))","type, type rating"]],
+w:"Complex = retractable gear, flaps and controllable-pitch prop. High performance = more than 200 hp. High-altitude training is for pressurized aircraft with a service ceiling or max operating altitude above 25,000 ft MSL.",r:"14 CFR 61.31(a), (e), (f), (g), (i)"},
+{q:"Name a 14 CFR (or 49 CFR) part a pilot should know",a:[
+[1,"Part 91","91"],[1,"Part 61","61"],[2,"Part 141","141"],[2,"Part 135","135"],[2,"Part 121","121"],
+[3,"Part 43 (maintenance)","43"],[3,"Part 67 (medical)","67"],[3,"Part 107 (drones)","107"],[4,"Part 1 (definitions)","1"],[4,"Part 71 (airspace)","71"],[4,"Part 73 (special use airspace)","73"],[4,"49 CFR 830 (NTSB reporting)","830, ntsb 830"],[4,"Part 23 (airworthiness standards)","23"],
+[5,"Part 39 (ADs)","39"],[5,"Part 68 (BasicMed)","68"],[5,"Part 119","119"],[5,"Part 125","125"],[5,"Part 117 (flight duty)","117"],[5,"Part 97 (IAPs)","97"],[5,"Part 65 (mechanics, dispatchers)","65"],[5,"Part 21 (certification)","21"],[5,"Part 91 Subpart K","91k, subpart k"]],
+w:"Parts 1, 43, 61, 67/68, 91 and 49 CFR 830 are the core for a private or commercial checkride. 91K is the fractional ownership subpart.",r:"eCFR Title 14 Chapter I; 49 CFR Part 830"},
+{q:"Name a type of airspeed",a:[
+[1,"Indicated (IAS)","indicated, ias, kias"],[1,"True (TAS)","true, tas, ktas"],[2,"Calibrated (CAS)","calibrated, cas, kcas"],[3,"Equivalent (EAS)","equivalent, eas"],[3,"Groundspeed","ground speed, gs"],[4,"Mach number","mach"]],
+w:"ICE-T: indicated, corrected for instrument and position error = calibrated, corrected for compressibility = equivalent, corrected for density = true. Groundspeed is TAS corrected for wind.",r:"PHAK Ch. 8"}]},
+{id:"wx",n:"Weather",s:"Fog, clouds, fronts, thunderstorms, products, icing",P:[
+{q:"Name a type of fog",a:[
+[1,"Radiation","radiation fog, ground fog"],[1,"Advection","advection fog"],[2,"Upslope","upslope fog"],[3,"Steam","steam fog, sea smoke"],[3,"Precipitation-induced (frontal)","precipitation induced, frontal, frontal fog, precipitation fog"],[4,"Ice fog","ice"]],
+w:"Radiation fog forms on clear, calm nights; advection fog needs wind to move moist air over a cold surface (common on coasts). Steam fog is cold air moving over warmer water.",r:"AC 00-6B Ch. 16; PHAK Ch. 12"},
+{q:"Name a cloud type",a:[
+[1,"Cumulus","cu"],[1,"Cumulonimbus","cb"],[1,"Stratus","st"],[1,"Cirrus","ci"],[2,"Nimbostratus","ns"],[2,"Stratocumulus","sc"],[2,"Towering cumulus (TCU)","tcu, towering cumulus, cumulus congestus"],
+[3,"Altocumulus","ac"],[3,"Altostratus","as"],[4,"Cirrostratus","cs"],[4,"Cirrocumulus","cc"],[5,"Lenticular (ACSL)","lenticular, acsl, altocumulus standing lenticular, standing lenticular"],[5,"Mammatus","mammatus"],[5,"Rotor cloud","rotor"]],
+w:"Only CB and TCU are reported in the METAR cloud group. Lenticular and rotor clouds mark mountain wave and severe turbulence; mammatus under an anvil marks a strong storm.",r:"AC 00-6B Ch. 15; AC 00-45H (METAR)"},
+{q:"Name a thunderstorm hazard",a:[
+[1,"Turbulence",""],[1,"Lightning",""],[1,"Hail",""],[2,"Icing","ice"],[2,"Wind shear / microbursts","windshear, wind shear, microburst, microbursts, downburst, downbursts"],
+[3,"Tornadoes","tornado"],[3,"Heavy rain","rain, heavy rain, precipitation"],[4,"Low ceilings and visibility","low ceilings, low visibility, ceiling and visibility, ifr"],[4,"Altimeter errors","altimeter error, rapid pressure changes, altimeter"],[4,"Gust front","gust front, outflow, outflow boundary"],[4,"Squall lines","squall line"],[5,"Precipitation static","static, p static, static electricity"],[5,"Engine water ingestion","water ingestion, flameout"]],
+w:"Avoid severe storms by at least 20 nm. Hail can fall in clear air under the anvil, and a gust front can carry wind shear miles ahead of the cell.",r:"AIM 7-1-29; AC 00-24C; PHAK Ch. 12"},
+{q:"Name a type of front or frontal boundary",a:[
+[1,"Cold front","cold"],[1,"Warm front","warm"],[2,"Stationary front","stationary"],[2,"Occluded front","occluded, occlusion"],[4,"Cold-type occlusion","cold occlusion"],[4,"Warm-type occlusion","warm occlusion"],[5,"Dry line","dryline"]],
+w:"A cold front moves fast with a steep slope: narrow band of convection, quick clearing. A warm front is shallow with widespread stratus, low ceilings and fog well ahead of it.",r:"AC 00-6B Ch. 10"},
+{q:"Name an aviation weather report, forecast or product",a:[
+[1,"METAR","speci"],[1,"TAF","terminal aerodrome forecast"],[2,"PIREP","pirep, pilot report, pireps, urgent pirep, ua, uua"],[2,"AIRMET","airmets, g airmet, gairmet"],[2,"SIGMET","sigmets"],[2,"ATIS",""],
+[3,"Convective SIGMET","convective sigmet, wst"],[3,"Winds and temperatures aloft (FB)","winds aloft, fb, winds and temps aloft"],[3,"GFA","graphical forecasts for aviation, gfa tool"],[3,"Radar (NEXRAD)","radar, nexrad, radar imagery"],[3,"AWOS",""],[3,"ASOS",""],
+[4,"Center Weather Advisory","cwa"],[4,"Surface analysis chart","surface analysis"],[4,"Prog chart","prog, prog chart, prognostic chart, sigwx, low level sigwx"],[4,"Satellite imagery","satellite"],
+[5,"Convective outlook","convective outlook"],[5,"CIP / FIP icing","cip, fip, current icing product, forecast icing product"],[5,"Graphical Turbulence Guidance","gtg, turbulence guidance"],[5,"Area forecast (FA, retired)","fa, area forecast"]],
+w:"The GFA replaced the textual Area Forecast for the CONUS in 2017. A Convective SIGMET implies severe or greater turbulence, severe icing and low-level wind shear.",r:"AC 00-45H; aviationweather.gov"},
+{q:"Name a type of aircraft icing or ice",a:[
+[1,"Rime","rime ice"],[1,"Clear","clear ice, glaze"],[2,"Mixed","mixed ice"],[3,"Frost",""],[4,"Carburetor / induction icing","carb ice, carburetor ice, carburetor icing, induction icing, induction"],[5,"SLD / freezing drizzle","sld, supercooled large droplets, freezing drizzle, freezing rain"]],
+w:"Clear ice forms from large supercooled drops that flow back before freezing, so it's heavy and hard to shed. Carb ice is most likely from about 20 °F to 70 °F with high humidity, and possible up to about 100 °F, even on a clear day.",r:"AC 00-6B Ch. 18; AC 91-74B; PHAK Ch. 7"},
+{q:"Name a type of preflight weather briefing",a:[
+[1,"Standard","standard briefing"],[2,"Abbreviated","abbreviated briefing"],[2,"Outlook","outlook briefing"],[4,"Inflight","inflight briefing, in flight"]],
+w:"Outlook is for departures 6 or more hours out. Abbreviated is to update a previous briefing or get specific items. Standard is the full briefing when you have no prior info.",r:"AIM 7-1-5"}]},
+{id:"hf",n:"Human Factors & ADM",s:"Attitudes, IMSAFE, hypoxia, illusions",P:[
+{q:"Name a hazardous attitude",a:[
+[1,"Macho",""],[1,"Invulnerability","invulnerable"],[2,"Anti-authority","antiauthority, don't tell me"],[2,"Impulsivity","impulsive, do it quickly"],[3,"Resignation","resigned, what's the use"]],
+w:"Antidotes: anti-authority, follow the rules. Impulsivity, not so fast, think first. Invulnerability, it could happen to me. Macho, taking chances is foolish. Resignation, I'm not helpless.",r:"PHAK Ch. 2; AC 60-22"},
+{q:"Name a letter of IMSAFE",a:[
+[1,"Illness","sick"],[1,"Medication","meds, medicine"],[1,"Alcohol","drinking"],[2,"Stress",""],[2,"Fatigue","tired, rest"],[3,"Emotion","emotions"],[4,"Eating (common variant)","eating, food, nutrition"]],
+w:"The PHAK uses Emotion for the E; many schools teach Eating. Either way, 91.17 is 8 hours bottle to throttle and under 0.04 BAC.",r:"PHAK Ch. 2; 14 CFR 91.17"},
+{q:"Name a type of hypoxia",a:[
+[1,"Hypoxic","hypoxic hypoxia, altitude"],[2,"Hypemic (anemic)","hypemic, anemic, hypemic hypoxia, anemic hypoxia, carbon monoxide"],[3,"Stagnant","stagnant hypoxia"],[4,"Histotoxic","histotoxic hypoxia"]],
+w:"Hypoxic: not enough O2 pressure (altitude). Hypemic: blood can't carry it (CO poisoning, blood loss). Stagnant: blood isn't flowing (high G, cold). Histotoxic: cells can't use it (alcohol, drugs).",r:"PHAK Ch. 17; AIM 8-1-2"},
+{q:"Name a vestibular illusion that can cause spatial disorientation",a:[
+[1,"The leans","leans"],[1,"Graveyard spiral",""],[2,"Coriolis illusion","coriolis"],[2,"Graveyard spin",""],[3,"Somatogravic illusion","somatogravic, false pitch up"],[4,"Inversion illusion","inversion"],[4,"Elevator illusion","elevator"]],
+w:"Somatogravic: rapid acceleration on a go-around feels like a pitch up, so the pilot pushes over. Coriolis is the most overwhelming: moving your head during a prolonged constant-rate turn.",r:"PHAK Ch. 17; AIM 8-1-5"},
+{q:"Name a visual illusion (in flight or on approach)",a:[
+[1,"Black hole approach","black hole, featureless terrain, featureless terrain illusion"],[2,"Autokinesis",""],[2,"False horizon",""],[2,"Runway width illusion","runway width, narrow runway, wide runway"],
+[3,"Runway / terrain slope illusion","runway slope, upslope, downslope, terrain slope, runway and terrain slopes"],[3,"Haze","haze illusion"],[4,"Fog","fog illusion"],[4,"Water refraction","rain on the windscreen, water refraction, rain"],[5,"Ground lighting illusion","ground lighting, lighting"],[5,"Flicker vertigo","flicker"]],
+w:"A narrow runway or an upsloping runway makes you feel high, so you fly a low approach. Haze, fog and rain on the windscreen make you feel farther away or higher than you are.",r:"AIM 8-1-5; PHAK Ch. 17"},
+{q:"Name a risk-management or ADM model, tool or acronym",a:[
+[1,"IMSAFE",""],[1,"PAVE",""],[2,"DECIDE",""],[2,"5P","5ps, five p, five ps"],[3,"3P (Perceive, Process, Perform)","3p, perceive process perform, ppp"],[3,"FRAT / risk assessment","frat, flight risk assessment tool, risk assessment"],
+[4,"CARE","care checklist"],[4,"TEAM","team checklist"],[4,"Risk matrix","risk assessment matrix"],[5,"OODA loop","ooda"]],
+w:"PAVE identifies hazards, CARE evaluates them and TEAM chooses a response (transfer, eliminate, accept, mitigate). 3P and DECIDE are decision loops you rerun all flight.",r:"Risk Management Handbook (FAA-H-8083-2A); PHAK Ch. 2"},
+{q:"Name one of the 5 P's",a:[
+[1,"Pilot",""],[1,"Plane","airplane, aircraft"],[1,"Plan",""],[2,"Passengers","passenger"],[3,"Programming","automation"]],
+w:"Run the 5P check at preflight, before takeoff, cruise, before descent and before the final approach fix. Programming covers your avionics and automation setup.",r:"Risk Management Handbook (FAA-H-8083-2A)"}]},
+{id:"aero",n:"Aero & Systems",s:"Turning tendencies, drag, controls, stability, compass",P:[
+{q:"Name a left-turning tendency",a:[
+[1,"Torque","torque reaction"],[1,"P-factor","pfactor, asymmetric thrust, asymmetric disc loading, asymmetric loading"],[2,"Spiraling slipstream","slipstream, spiralling slipstream, spiral slipstream"],[3,"Gyroscopic precession","precession, gyroscopic"]],
+w:"Gyroscopic precession shows up most when the tail comes up on a tailwheel takeoff. P-factor is strongest at high power and high AOA, like a Vx climb.",r:"PHAK Ch. 5"},
+{q:"Name a type of drag",a:[
+[1,"Parasite","parasitic"],[1,"Induced","induced drag"],[2,"Form","form drag, pressure drag"],[2,"Skin friction","skin, friction"],[3,"Interference","interference drag"],[4,"Profile","profile drag"],[5,"Wave drag","wave, compressibility"]],
+w:"Parasite drag grows with the square of speed; induced drag falls as speed rises. Where the curves cross is L/D max, which is roughly best glide.",r:"PHAK Ch. 5"},
+{q:"Name a secondary flight control or high-lift device",a:[
+[1,"Flaps",""],[1,"Trim tab","trim, trim tabs, elevator trim"],[2,"Spoilers",""],[3,"Slats",""],[3,"Slots",""],[3,"Speed brakes","airbrakes, speedbrakes"],
+[4,"Anti-servo tab","antiservo, antiservo tab"],[4,"Leading-edge flaps","leading edge flap"],[5,"Servo tab",""],[5,"Balance tab",""],[5,"Ground-adjustable tab","ground adjustable"],[5,"Leading-edge cuffs","cuffs, leading edge cuff"],[5,"Adjustable stabilizer","trimmable stabilizer"]],
+w:"An anti-servo tab moves in the same direction as a stabilator's trailing edge to add feel and stop it from overcontrolling; the Piper Archer has one.",r:"PHAK Ch. 6"},
+{q:"Name a type of wing flap",a:[
+[1,"Slotted","single slotted, slotted flap"],[1,"Fowler","fowler flap"],[2,"Plain","plain flap"],[3,"Split","split flap"],[4,"Double-slotted","double slotted"],[5,"Triple-slotted","triple slotted"],[5,"Krueger (leading edge)","krueger"]],
+w:"The Fowler flap moves aft and down, increasing both camber and wing area, which gives the biggest lift increase of the four basic types.",r:"PHAK Ch. 6"},
+{q:"Name a type or axis of stability",a:[
+[1,"Static","static stability"],[1,"Dynamic","dynamic stability"],[2,"Positive","positive stability"],[2,"Longitudinal","pitch"],[3,"Negative","negative stability"],[3,"Neutral","neutral stability"],[3,"Lateral","roll"],[3,"Directional","yaw"],
+[5,"Dutch roll","dutch"],[5,"Spiral instability","spiral"],[5,"Phugoid","phugoid oscillation"]],
+w:"Static stability is the initial tendency to return; dynamic is what happens over time. A forward CG makes the airplane more longitudinally stable but raises stall speed.",r:"PHAK Ch. 5"},
+{q:"Name a factor that affects takeoff distance",a:[
+[1,"Density altitude",""],[1,"Weight","gross weight"],[1,"Wind","headwind, tailwind, wind component"],[2,"Temperature","temp, oat"],[2,"Pressure altitude / elevation","elevation, field elevation, pressure altitude, altitude"],[2,"Runway surface","surface, grass, soft field, contamination, snow"],
+[3,"Runway slope","slope, gradient, upslope, runway gradient"],[3,"Humidity",""],[3,"Flap setting","flaps"],[4,"Pilot technique","technique"],[5,"Engine power / condition","power, engine condition, engine"]],
+w:"Takeoff distance varies with the square of the weight change, roughly. The POH chart assumes paved, level, dry runway and proper technique; add margin for grass and an upslope.",r:"PHAK Ch. 11; C172S POH Sec. 5"},
+{q:"Name a magnetic compass error",a:[
+[1,"Variation","magnetic variation, declination"],[1,"Deviation",""],[2,"Northerly turning error","turning error, northerly turning, unos"],[2,"Acceleration / deceleration error","acceleration, deceleration, ands, acceleration error"],[3,"Magnetic dip","dip, dipping"],[4,"Oscillation error","oscillation"]],
+w:"ANDS: accelerate north, decelerate south (northern hemisphere). UNOS: undershoot north, overshoot south when turning to those headings. Dip is what causes both.",r:"PHAK Ch. 8"}]},
+{id:"aa",n:"Airspace & Airports",s:"SUA, signs, markings, light guns, NAVAIDs, charts",P:[
+{q:"Name a type of special use airspace",a:[
+[1,"Restricted","restricted area"],[1,"Prohibited","prohibited area"],[1,"MOA","military operations area"],[2,"Warning","warning area"],[2,"Alert","alert area"],[3,"Controlled firing area","cfa"],[4,"National security area","nsa"]],
+w:"CFAs aren't charted because activity stops when an aircraft approaches. TFRs, MTRs and parachute areas are 'other airspace areas', not SUA.",r:"AIM 3-4; 14 CFR Part 73"},
+{q:"Name a type of airport sign",a:[
+[1,"Mandatory instruction","mandatory, hold short, runway holding position"],[1,"Location","location sign"],[2,"Direction","direction sign"],[3,"Destination","destination sign"],[3,"Runway distance remaining","distance remaining"],[4,"Information","information sign"]],
+w:"Mandatory signs are red with white letters; location signs are black with yellow letters; direction and destination signs are yellow with black letters and arrows.",r:"AIM 2-3-7 to 2-3-13"},
+{q:"Name a runway marking",a:[
+[1,"Runway designator (numbers)","runway numbers, numbers, designator"],[1,"Centerline",""],[2,"Threshold","threshold markings, piano keys"],[2,"Aiming point","aiming point markings"],[2,"Displaced threshold arrows","displaced threshold, arrows"],[2,"Hold short markings","hold short, holding position, runway holding position markings"],
+[3,"Touchdown zone","touchdown zone markings"],[3,"Side stripes","side stripe, edge stripes"],[3,"Chevrons (blast pad / stopway)","chevrons, blast pad, stopway"],[4,"Threshold bar","threshold bar"],[4,"Demarcation bar","demarcation"],[5,"Shoulder markings","shoulder"]],
+w:"You can taxi and take off on the displaced-threshold arrows but not land on them. Yellow chevrons mean the area is unusable for anything.",r:"AIM 2-3-3 and 2-3-4"},
+{q:"Name an ATC light gun signal",a:[
+[1,"Steady green","solid green"],[1,"Steady red","solid red"],[2,"Flashing green",""],[2,"Flashing red",""],[3,"Flashing white",""],[3,"Alternating red and green","alternating red green, red and green, alternating"]],
+w:"Flashing red: on the ground, taxi clear of the runway; in the air, airport unsafe, do not land. Flashing white is only used on the ground (return to start). Alternating red/green: exercise extreme caution.",r:"14 CFR 91.125; AIM 4-3-13"},
+{q:"Name a navigation aid or system",a:[
+[1,"VOR",""],[1,"GPS","gnss"],[1,"ILS",""],[2,"NDB",""],[2,"DME",""],[2,"VORTAC",""],[3,"Localizer","loc"],[3,"WAAS","sbas"],[3,"VOR/DME","vor dme"],
+[4,"Marker beacon","marker beacons, outer marker, middle marker, inner marker"],[4,"TACAN",""],[4,"LDA","localizer type directional aid"],[5,"SDF","simplified directional facility"],[5,"GBAS / GLS","gbas, gls, laas"],[5,"Compass locator","lom, compass locator"]],
+w:"The VOR MON keeps a network of VORs as GPS backup, so expect fewer VORs over time. An LDA is localizer-like but not aligned with the runway.",r:"AIM 1-1"},
+{q:"Name a type of aeronautical chart",a:[
+[1,"Sectional","sectional chart, vfr sectional"],[2,"Terminal area chart","tac, terminal area"],[2,"IFR enroute low","enroute low, low enroute, ifr low, low altitude enroute"],[2,"Instrument approach chart","iap, approach plate, plate, approach chart"],[2,"Airport diagram",""],
+[3,"IFR enroute high","enroute high, high enroute, ifr high"],[3,"Departure procedure (SID/DP)","sid, dp, departure procedure, odp"],[3,"STAR","standard terminal arrival"],
+[4,"VFR flyway planning chart","flyway, flyway planning"],[4,"Helicopter route chart","helicopter, helicopter route"],[5,"Area chart","area"],[5,"Grand Canyon chart","grand canyon"],[5,"Caribbean VFR chart","caribbean"],[5,"World Aeronautical Chart (retired)","wac, world aeronautical chart"]],
+w:"Sectionals and TACs are updated every 56 days. Flyway charts are on the back of many TACs and show routes for transiting under or around Class B.",r:"FAA Aeronautical Chart User's Guide"},
+{q:"Name a type of altitude",a:[
+[1,"Indicated","indicated altitude"],[1,"Pressure","pressure altitude"],[1,"Density","density altitude"],[2,"True (MSL)","true, msl, true altitude"],[2,"Absolute (AGL)","absolute, agl, absolute altitude"]],
+w:"Pressure altitude is read with 29.92 set. Density altitude is pressure altitude corrected for nonstandard temperature, and it's what the airplane actually performs at.",r:"PHAK Ch. 8"}]}
+];
+
+const $=s=>document.querySelector(s);
+const norm=s=>s.toLowerCase().replace(/&/g,"and").replace(/^(the|a|an)\s+/,"").replace(/[^a-z0-9]/g,"");
+function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function keys(x){const out=[norm(x[1]),norm(x[1].replace(/\s*\(.*?\)\s*/g,""))];(x[2]||"").split(",").forEach(k=>{k=norm(k);if(k)out.push(k)});return [...new Set(out.filter(Boolean))]}
+function match(p,g){g=norm(g);if(!g)return -1;
+ // exact first, then the Part N style numbers, then a small typo allowance on longer words
+ for(let i=0;i<p.a.length;i++)if(keys(p.a[i]).includes(g))return i;
+ const gp=g.replace(/^(part|far|cfr|14cfr|49cfr)/,"");for(let i=0;i<p.a.length;i++)if(gp!==g&&keys(p.a[i]).includes(gp))return i;
+ let best=-1,bd=9;for(let i=0;i<p.a.length;i++)for(const k of keys(p.a[i])){if(k.length<5||/^\d+$/.test(k))continue;const d=lev(g,k),tol=k.length>=9?2:1;if(d<=tol&&d<bd){bd=d;best=i}}
+ return best}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dayNum=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+function rnd(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+function shuffle(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const BEST="rareair.best.v1";const best=()=>{try{return JSON.parse(localStorage.getItem(BEST))||{}}catch(e){return{}}};
+const fl=pts=>{const ft=pts*FT_PER_PT;return ft>=18000?"FL"+String(Math.round(ft/100)).padStart(3,"0"):ft.toLocaleString()+" ft"};
+
+$("#tierkey").innerHTML=TIERS.slice(1).map((t,i)=>`<span class="t t${i+1}">${t.n} · ${t.p}</span>`).join("")+`<span class="t" style="color:var(--red)">Miss · 0</span>`;
+function drawStart(){const b=best();const daily=FLIGHTS[dayNum()%FLIGHTS.length];
+ $("#flights").innerHTML=`<button class="tile daily" data-f="daily"><span class="k">Today's flight</span><b>${esc(daily.n)}</b><span class="s">Same seven prompts for everyone today${b.daily&&b.daily.d===dayNum()?" · flown: "+fl(b.daily.s):""}</span></button>`+
+ FLIGHTS.map(f=>`<button class="tile" data-f="${f.id}"><b>${esc(f.n)}</b><span class="s">${esc(f.s)}</span><span class="s">Best: ${b[f.id]!=null?fl(b[f.id]):"not flown"}</span></button>`).join("")+
+ `<button class="tile" data-f="mix"><b>Mixed climb</b><span class="s">7 random prompts from all ${FLIGHTS.reduce((n,f)=>n+f.P.length,0)}</span><span class="s">Best: ${b.mix!=null?fl(b.mix):"not flown"}</span></button>`;
+ document.querySelectorAll("[data-f]").forEach(el=>el.onclick=()=>start(el.dataset.f))}
+function show(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));scrollTo(0,0)}
+
+let G=null,T=null;
+function start(id){let name,P;
+ if(id==="daily"){const f=FLIGHTS[dayNum()%FLIGHTS.length];name="Today: "+f.n;P=shuffle(f.P,rnd(dayNum()))}
+ else if(id==="mix"){name="Mixed climb";P=shuffle(FLIGHTS.flatMap(f=>f.P),Math.random).slice(0,7)}
+ else{const f=FLIGHTS.find(x=>x.id===id);name=f.n;P=shuffle(f.P,Math.random)}
+ G={id,name,P,i:0,score:0,log:[]};
+ const tape=$("#tape");tape.querySelectorAll(".tick").forEach(t=>t.remove());
+ [5000,10000,18000,25000,35000].forEach(ft=>{const d=document.createElement("div");d.className="tick";d.style.bottom=(ft/35000*100)+"%";d.textContent=ft>=18000?"FL"+ft/100:ft/1000+"k";tape.appendChild(d)});
+ show("play");prompt()}
+function setAlt(){const pts=G.score,pct=Math.min(100,pts/700*100);$("#fill").style.height=pct+"%";$("#plane").style.bottom=pct+"%";$("#altnum").innerHTML=(pts*FT_PER_PT).toLocaleString()+"<small>ft</small>"}
+function prompt(){const p=G.P[G.i];$("#pflight").textContent=G.name;$("#pcount").textContent=`Prompt ${G.i+1} of ${G.P.length}`;$("#pq").textContent=p.q;
+ $("#res").hidden=true;$("#form").hidden=false;$("#timer").hidden=false;const inp=$("#guess");inp.value="";inp.disabled=false;inp.focus();setAlt();
+ let left=30;const bar=$("#timer i");bar.style.width="100%";$("#timer").classList.remove("low");clearInterval(T);
+ T=setInterval(()=>{left-=.25;bar.style.width=(left/30*100)+"%";$("#timer").classList.toggle("low",left<=8);if(left<=0)answer(null)},250)}
+function answer(g){clearInterval(T);const p=G.P[G.i];const idx=g==null?-1:match(p,g);const tier=idx>=0?p.a[idx][0]:0;const pts=tier?TIERS[tier].p:0;
+ G.score+=pts;G.log.push({q:p.q,g:g==null?"(time)":g,hit:idx>=0?p.a[idx][1]:null,tier,pts});
+ $("#form").hidden=true;$("#timer").hidden=true;$("#guess").disabled=true;
+ const v=$("#verdict");v.className="verdict "+(tier?"t"+tier:"miss");
+ v.textContent=tier?`${TIERS[tier].n} +${pts} · ${p.a[idx][1]}`:(g==null||!norm(g)?"Out of time":`Not on the list: “${g}”`);
+ const sorted=p.a.map((x,i)=>[x,i]).sort((a,b)=>b[0][0]-a[0][0]);
+ $("#anslist").innerHTML=sorted.map(([x,i])=>`<span class="t${x[0]}${i===idx?" you":""}" title="${TIERS[x[0]].n}">${esc(x[1])}</span>`).join("");
+ $("#why").textContent=p.w;$("#ref").textContent="Ref: "+p.r;$("#res").hidden=false;setAlt();$("#next").focus()}
+$("#form").onsubmit=e=>{e.preventDefault();const g=$("#guess").value;if(!norm(g))return;answer(g)};
+$("#next").onclick=()=>{G.i++;if(G.i<G.P.length)prompt();else end()};
+function end(){const b=best();if(G.id==="daily")b.daily={d:dayNum(),s:Math.max(G.score,b.daily&&b.daily.d===dayNum()?b.daily.s:0)};else b[G.id]=Math.max(G.score,b[G.id]||0);localStorage.setItem(BEST,JSON.stringify(b));
+ $("#eflight").textContent=G.name;$("#efl").textContent=fl(G.score);$("#escore").textContent=`${G.score} of 700 points · ${(G.score*FT_PER_PT).toLocaleString()} ft`;
+ $("#esum").innerHTML=G.log.map(l=>`<div><span>${esc(l.q)}<br><span class="ref">${l.hit?esc(l.hit):"Miss: "+esc(l.g)}</span></span><b class="${l.tier?"t"+l.tier:""}" style="border:0;white-space:nowrap">${l.tier?TIERS[l.tier].n+" +"+l.pts:"0"}</b></div>`).join("");
+ $("#copied").textContent="";show("end")}
+const SQ=["⬛","⬜","🟩","🟦","🟪","🟨"];
+$("#share").onclick=()=>{const t=`Rare Air · ${G.name} · ${fl(G.score)}\n${G.log.map(l=>SQ[l.tier]).join("")}`;navigator.clipboard.writeText(t).then(()=>$("#copied").textContent="Copied",()=>$("#copied").textContent=t)};
+$("#again").onclick=()=>{drawStart();show("start")};
+$("#home").onclick=e=>{e.preventDefault();clearInterval(T);drawStart();show("start")};
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!$("#res").hidden&&$("#v-play").classList.contains("on")&&document.activeElement!==$("#next")){e.preventDefault();$("#next").click()}});
+drawStart();
+</script>
+</body>
+</html>
