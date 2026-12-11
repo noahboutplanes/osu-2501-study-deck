@@ -22,12 +22,19 @@ This is a study aid only. Your instructor, the current OSU documents, current ch
 
 ## Editing content
 
-- **2501** content lives in arrays near the bottom of `index.html`: `TARGETS`, `CARDS`, `QUIZ`, `MAN`, `EVENTS`.
-- **Every other course** has its own file in `courses/` (for example `courses/3101.js`) with `events`, `targets`, `cards`, `quiz` and `man`. `useMan` borrows maneuvers from the 2501 `MAN` list by name (same C172S procedures) and `manPatch` changes their tolerances, for example to Commercial ACS standards.
-- `COURSES` in `index.html` holds each course's code, short name and official title. A course is "Ready" once a file for it is loaded.
-- Append new cards to the end of a course's card list so saved progress stays matched.
-- `MAPS`, `LMS`, `FREQ`, `RULES`, `DRILL` (practice area guide)
+**Use the site editor:** open `edit.html` on the live site (there's an "Edit site content" link at the bottom of the home page). It has forms for everything: the course list, each course's overview, check events, study targets, flashcards, quiz questions and maneuvers, the practice area guide, and every Rare Air pack, prompt and answer.
+
+One-time setup per device: press **GitHub connection**, follow the link to make a fine-grained token (Repository access: only this repo; Contents: read and write), and paste it in. The token is stored only in that browser. Edits are kept as a draft in the browser until you press **Review and publish**, which commits the changed files to `main`; GitHub Pages updates about a minute later. Without a token you can still edit and download the files to upload on GitHub.
+
+Where the content lives (plain JSON after the first line ending in `=`, so you can also edit it on GitHub):
+
+- `data/courses.js`: the course list. `content: true` loads `courses/<id>.js`.
+- `courses/<id>.js`: one file per course (`events`, `targets`, `cards`, `quiz`, `man`). 2501's maneuvers are shared: other courses borrow them by name with `useMan`, and `manPatch` changes fields such as Commercial ACS tolerances.
+- `data/practice-area.js`: maps, landmarks, waypoints, airports, frequencies, rules and the decision drill.
+- `data/rare-air.js`: Rare Air packs, prompts and answers.
+
+Flashcard progress is matched by position, so add new cards at the end. Deleting a card leaves `null` in its slot (the editor does this for you).
 
 ## Rare Air
 
-`rare-air.html` is an aviation rare-answer trivia game: 5 flights of 7 "name one" prompts, rarer correct answers score more, and every prompt shows the full answer list with its FAA reference. Edit the `FLIGHTS` array to add prompts.
+`rare-air.html` is an aviation rare-answer trivia game: 5 flights of 7 "name one" prompts, rarer correct answers score more, and every prompt shows the full answer list with its FAA reference. Its packs and prompts are in `data/rare-air.js` (or use the editor).

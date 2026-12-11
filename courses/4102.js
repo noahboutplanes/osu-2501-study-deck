@@ -1,12 +1,14 @@
 // AVN 4102 Commercial Stage III (C172S, complex LOFT). Sources: 4102 AU26 syllabus, block study guides 6 and 7 (filed under 4102),
 // 4102 GL 1-9, OSU Procedures Manual Rev. 40 (Sec. 10, 11, 13, 16), C172S POH and OSU data sheet, PA-28R-201 POH Sec. 7,
 // Commercial Pilot ACS (FAA-S-ACS-7B), 14 CFR 1, 61, 91, 119, 49 CFR 830, AC 120-12A, AFH, PHAK, AC 00-6B, AC 00-45H.
-// Append new cards to the END of cards so saved progress stays matched.
-(window.OSU=window.OSU||{})["4102"]={
-sub:"Cessna 172S. Commercial maneuvers, commercial regs and systems, ending in the Commercial ASEL checkride or end-of-course check.",
-mnote:"Say the next step out loud, then tap to check. Procedures from the OSU Procedures Manual (Rev. 40), speeds from the C172S POH and OSU data sheet, standards from the Commercial Pilot ACS (FAA-S-ACS-7B).",
-knote:"Progress checks 20%, block tests 20% (first attempt), checkride / end-of-course 40% (first attempt), lessons complete 20%. Block tests need 80%. Flights are graded to the Commercial Pilot ACS.",
-events:[
+// Edit this file with the site editor (edit.html), or by hand: it must stay valid JSON after the line ending in "=".
+// Cards are matched to saved progress by position: add new cards at the END; a deleted card stays as null.
+(window.OSU=window.OSU||{})["4102"]=
+{
+"sub":"Cessna 172S. Commercial maneuvers, commercial regs and systems, ending in the Commercial ASEL checkride or end-of-course check.",
+"mnote":"Say the next step out loud, then tap to check. Procedures from the OSU Procedures Manual (Rev. 40), speeds from the C172S POH and OSU data sheet, standards from the Commercial Pilot ACS (FAA-S-ACS-7B).",
+"knote":"Progress checks 20%, block tests 20% (first attempt), checkride / end-of-course 40% (first attempt), lessons complete 20%. Block tests need 80%. Flights are graded to the Commercial Pilot ACS.",
+"events":[
 ["FL-54 Progress Check","Block 6","Primary maneuvers and landings sustainment: steep turns, slow flight, stalls, spins awareness, all landings","Commercial ACS","Maneuvers: Air work, Landings"],
 ["FL-65 Progress Check","End of Block 6 flying","Commercial maneuvers (chandelle, lazy eight, eights on pylons, steep spiral, 180° power-off) and landings","Commercial ACS","Maneuvers: Commercial"],
 ["Block Test 6","After GL-5","L/D, steady state, induced drag, load factor, turning flight, stall speed factors, flaps, V-g diagram, CG, washout, rectangular wings, prop washout, automation hazards, eights on pylons and pivotal altitude, steep turn corrections, chandelle procedure and 172S entry speed, lazy eights, VOR checks and service volumes, marker substitutes, GPS over-reliance, 61.57(b), ELT, PIC vs owner airworthiness, seatbelts, night equipment, oxygen, pitot-static errors, taxi instrument check","80%","Flashcards: Aero, Commercial maneuvers, Regs"],
@@ -14,31 +16,48 @@ events:[
 ["FL-79 Progress Check","End of Block 7","Recommendation for the checkride: full Commercial ACS profile","Commercial ACS","Everything"],
 ["FL-80 Checkride / End of Course","End of course","Commercial Pilot ASEL practical test or end-of-course exam: oral plus flight","Commercial ACS (FAA-S-ACS-7B)","Everything"]
 ],
-targets:[
-{id:"fl54",n:"FL-54 Progress Check",k:"Prog check · primary maneuvers, landings",ev:0,d:["Aero","Commercial maneuvers"],m:["Steep turns","Slow flight","Power-off stall","Power-on stall","Accelerated stall","Normal landing","Short-field landing","Soft-field landing","Go-around"]},
-{id:"fl65",n:"FL-65 Progress Check",k:"Prog check · commercial maneuvers",ev:1,d:["Commercial maneuvers","Aero"],m:["Chandelle","Lazy eight","Eights on pylons","Steep spiral","180° power-off","Steep turns","Short-field landing","Soft-field landing"]},
-{id:"bt6",n:"Block Test 6",k:"Block test",ev:2,d:["Aero","Commercial maneuvers","Regs","Systems","Navigation"],m:[]},
-{id:"bt7",n:"Block Test 7",k:"Block test",ev:3,d:["Commercial regs","Regs","Systems","Weather","Aero","Commercial maneuvers"],m:[]},
-{id:"fl79",n:"FL-79 Progress Check",k:"Prog check · checkride recommendation",ev:4,d:"ALL",m:"all"},
-{id:"fl80",n:"FL-80 Checkride / End of Course",k:"Checkride · oral and flight",ev:5,d:"ALL",m:"all"},
-{id:"all",n:"Everything in 4102",k:"All cards, questions and maneuvers",ev:-1,d:"ALL",m:"all"}
+"targets":[
+{"id":"fl54","n":"FL-54 Progress Check","k":"Prog check · primary maneuvers, landings","ev":0,"d":["Aero","Commercial maneuvers"],"m":["Steep turns","Slow flight","Power-off stall","Power-on stall","Accelerated stall","Normal landing","Short-field landing","Soft-field landing","Go-around"]},
+{"id":"fl65","n":"FL-65 Progress Check","k":"Prog check · commercial maneuvers","ev":1,"d":["Commercial maneuvers","Aero"],"m":["Chandelle","Lazy eight","Eights on pylons","Steep spiral","180° power-off","Steep turns","Short-field landing","Soft-field landing"]},
+{"id":"bt6","n":"Block Test 6","k":"Block test","ev":2,"d":["Aero","Commercial maneuvers","Regs","Systems","Navigation"],"m":[]},
+{"id":"bt7","n":"Block Test 7","k":"Block test","ev":3,"d":["Commercial regs","Regs","Systems","Weather","Aero","Commercial maneuvers"],"m":[]},
+{"id":"fl79","n":"FL-79 Progress Check","k":"Prog check · checkride recommendation","ev":4,"d":"ALL","m":"all"},
+{"id":"fl80","n":"FL-80 Checkride / End of Course","k":"Checkride · oral and flight","ev":5,"d":"ALL","m":"all"},
+{"id":"all","n":"Everything in 4102","k":"All cards, questions and maneuvers","ev":-1,"d":"ALL","m":"all"}
 ],
-useMan:["Normal takeoff","Short-field takeoff","Soft-field takeoff","Normal landing","Short-field landing","Soft-field landing","Go-around","180° power-off","Pre-maneuver check","Steep turns","Slow flight","Power-off stall","Power-on stall","Accelerated stall","Emergency descent","Engine failure in flight"],
-manPatch:{
-"Steep turns":{f:[["Entry","95 KIAS"],["Bank","50° commercial"],["Min alt","2,000 AGL"]],acs:"Commercial ACS: 50° ±5°, altitude ±100 ft, airspeed ±10 KIAS, roll out ±10° of entry heading.",s:["Pre-maneuver check, at least 2,000 AGL","Level flight below POH entry speed (95) / VA","Pick an entry heading and outside reference","Roll into 50° bank, add back pressure and a little power","Adjust pitch, bank and power to hold altitude and speed","Altitude off: fix bank first, then pitch (shallow the bank to stop a descent)","Lead rollout by about half the bank angle","Immediately roll into the opposite 360°","Roll out on the entry heading","Recover to cruise, post-maneuver check"]},
-"Normal landing":{acs:"Commercial ACS: approach speed ±5 KIAS (gust factor applied); touch down within 200 ft beyond a specified point, on centerline."},
-"Short-field landing":{acs:"Commercial ACS: approach speed ±5 KIAS; touch down within 100 ft beyond the specified point, minimum float."},
-"Soft-field landing":{acs:"Commercial ACS: approach speed ±5 KIAS; touch down softly at minimum descent rate and groundspeed, keep the nosewheel light."},
-"Accelerated stall":{acs:"Commercial ACS: imminent stall only (OSU), bank 20° to 45°, coordinated, recover promptly with minimum altitude loss."},
-"180° power-off":{acs:"Commercial ACS: touch down 0 to +200 ft past the specified point, no power after the throttle is closed abeam."}
+"useMan":[
+"Normal takeoff",
+"Short-field takeoff",
+"Soft-field takeoff",
+"Normal landing",
+"Short-field landing",
+"Soft-field landing",
+"Go-around",
+"180° power-off",
+"Pre-maneuver check",
+"Steep turns",
+"Slow flight",
+"Power-off stall",
+"Power-on stall",
+"Accelerated stall",
+"Emergency descent",
+"Engine failure in flight"
+],
+"manPatch":{
+"Steep turns":{"f":[["Entry","95 KIAS"],["Bank","50° commercial"],["Min alt","2,000 AGL"]],"acs":"Commercial ACS: 50° ±5°, altitude ±100 ft, airspeed ±10 KIAS, roll out ±10° of entry heading.","s":["Pre-maneuver check, at least 2,000 AGL","Level flight below POH entry speed (95) / VA","Pick an entry heading and outside reference","Roll into 50° bank, add back pressure and a little power","Adjust pitch, bank and power to hold altitude and speed","Altitude off: fix bank first, then pitch (shallow the bank to stop a descent)","Lead rollout by about half the bank angle","Immediately roll into the opposite 360°","Roll out on the entry heading","Recover to cruise, post-maneuver check"]},
+"Normal landing":{"acs":"Commercial ACS: approach speed ±5 KIAS (gust factor applied); touch down within 200 ft beyond a specified point, on centerline."},
+"Short-field landing":{"acs":"Commercial ACS: approach speed ±5 KIAS; touch down within 100 ft beyond the specified point, minimum float."},
+"Soft-field landing":{"acs":"Commercial ACS: approach speed ±5 KIAS; touch down softly at minimum descent rate and groundspeed, keep the nosewheel light."},
+"Accelerated stall":{"acs":"Commercial ACS: imminent stall only (OSU), bank 20° to 45°, coordinated, recover promptly with minimum altitude loss."},
+"180° power-off":{"acs":"Commercial ACS: touch down 0 to +200 ft past the specified point, no power after the throttle is closed abeam."}
 },
-man:[
-{g:"Commercial",n:"Chandelle",f:[["Entry","105 KIAS"],["Bank","About 30°"],["End","MCA, wings level"]],acs:"Commercial ACS: 180° ±10°, wings level at the 180° point at airspeed just above stall warning, coordinated throughout.",s:["Pre-maneuver check, at least 2,000 AGL","Cruise, entry speed 105 KIAS (or VA), pick a reference off the wingtip","Roll into about 30° bank, coordinated","Smoothly add full power and start a steady pitch-up","PH:First 90°","Bank constant, pitch increasing to the highest pitch at the 90° point","PH:Second 90°","Pitch constant, slowly roll out at a constant rate","Wings level at 180° with airspeed at MCA (just above stall warning)","Hold the nose-high attitude momentarily","PH:Recovery","Lower the nose, maintain heading and altitude","Cruise power as airspeed builds, post-maneuver check"]},
-{g:"Commercial",n:"Lazy eight",f:[["Entry","105 KIAS"],["Max bank","About 30°"],["Ref points","45°, 90°, 135°"]],acs:"Commercial ACS: altitude ±100 ft, airspeed ±10 KIAS, heading ±10° at each 180° point; constantly changing pitch, bank and speed, coordinated.",s:["Pre-maneuver check, at least 2,000 AGL","Normal cruise, perpendicular to the wind; entry 105 KIAS","Pick reference points at 45°, 90° and 135°, into the wind","0° to 45°: raise pitch and bank; highest pitch at 45° with about 15° bank","45° to 90°: lower pitch, keep increasing bank; level pitch at 90° with about 30° bank","90° to 135°: keep lowering pitch, start reducing bank; lowest pitch at 135° with about 15° bank","135° to 180°: raise pitch, reduce bank; wings level, entry speed and altitude at 180°","Repeat in the opposite direction without pausing","Post-maneuver check"]},
-{g:"Commercial",n:"Eights on pylons",f:[["Altitude","Pivotal (GS² ÷ 11.3)"],["Bank","≤ 30° (OSU)"],["Entry","45° to downwind"]],acs:"Commercial ACS: hold the wing reference on the pylon by adjusting pivotal altitude; no power or configuration changes.",s:["Pick two pylons perpendicular to the wind, clear of obstructions and traffic, with a field for an engine failure","Compute pivotal altitude: AGL ≈ groundspeed² ÷ 11.3 (knots)","Pre-maneuver check, cruise configuration; no power or config changes","Enter 45° to the downwind at pivotal altitude","Abeam the first pylon, bank toward it, not over 30°","Keep the wing reference line on the pylon","Pylon moves forward: descend (lower pivotal altitude)","Pylon moves back: climb","Highest groundspeed = highest pivotal altitude (downwind)","Roll out, cross between the pylons, re-establish pivotal altitude and enter the second pylon","Complete a figure eight, post-maneuver check"]},
-{g:"Commercial",n:"Steep spiral",f:[["Speed","VG + 5 (73)"],["Turns","At least 3 × 360°"],["Recover","≥ 1,500 AGL"]],acs:"Commercial ACS: constant radius, airspeed ±10 KIAS, bank not over 60°, roll out ±10° of a specified heading.",s:["Pre-maneuver check and before landing / descent check","Pick a ground reference and enough altitude for three 360° turns","Flaps up, carb heat on if applicable","Power idle","Glide at VG + 5 (73 KIAS)","Constant-radius turn around the point, adjusting bank for wind (max 60°)","Clear the engine with about ¼ power for a few seconds on each upwind pass","Recover at or above 1,500 AGL (solo may not go lower)","Carb heat off, recover to cruise or climb","Post-maneuver check"]}
+"man":[
+{"g":"Commercial","n":"Chandelle","f":[["Entry","105 KIAS"],["Bank","About 30°"],["End","MCA, wings level"]],"acs":"Commercial ACS: 180° ±10°, wings level at the 180° point at airspeed just above stall warning, coordinated throughout.","s":["Pre-maneuver check, at least 2,000 AGL","Cruise, entry speed 105 KIAS (or VA), pick a reference off the wingtip","Roll into about 30° bank, coordinated","Smoothly add full power and start a steady pitch-up","PH:First 90°","Bank constant, pitch increasing to the highest pitch at the 90° point","PH:Second 90°","Pitch constant, slowly roll out at a constant rate","Wings level at 180° with airspeed at MCA (just above stall warning)","Hold the nose-high attitude momentarily","PH:Recovery","Lower the nose, maintain heading and altitude","Cruise power as airspeed builds, post-maneuver check"]},
+{"g":"Commercial","n":"Lazy eight","f":[["Entry","105 KIAS"],["Max bank","About 30°"],["Ref points","45°, 90°, 135°"]],"acs":"Commercial ACS: altitude ±100 ft, airspeed ±10 KIAS, heading ±10° at each 180° point; constantly changing pitch, bank and speed, coordinated.","s":["Pre-maneuver check, at least 2,000 AGL","Normal cruise, perpendicular to the wind; entry 105 KIAS","Pick reference points at 45°, 90° and 135°, into the wind","0° to 45°: raise pitch and bank; highest pitch at 45° with about 15° bank","45° to 90°: lower pitch, keep increasing bank; level pitch at 90° with about 30° bank","90° to 135°: keep lowering pitch, start reducing bank; lowest pitch at 135° with about 15° bank","135° to 180°: raise pitch, reduce bank; wings level, entry speed and altitude at 180°","Repeat in the opposite direction without pausing","Post-maneuver check"]},
+{"g":"Commercial","n":"Eights on pylons","f":[["Altitude","Pivotal (GS² ÷ 11.3)"],["Bank","≤ 30° (OSU)"],["Entry","45° to downwind"]],"acs":"Commercial ACS: hold the wing reference on the pylon by adjusting pivotal altitude; no power or configuration changes.","s":["Pick two pylons perpendicular to the wind, clear of obstructions and traffic, with a field for an engine failure","Compute pivotal altitude: AGL ≈ groundspeed² ÷ 11.3 (knots)","Pre-maneuver check, cruise configuration; no power or config changes","Enter 45° to the downwind at pivotal altitude","Abeam the first pylon, bank toward it, not over 30°","Keep the wing reference line on the pylon","Pylon moves forward: descend (lower pivotal altitude)","Pylon moves back: climb","Highest groundspeed = highest pivotal altitude (downwind)","Roll out, cross between the pylons, re-establish pivotal altitude and enter the second pylon","Complete a figure eight, post-maneuver check"]},
+{"g":"Commercial","n":"Steep spiral","f":[["Speed","VG + 5 (73)"],["Turns","At least 3 × 360°"],["Recover","≥ 1,500 AGL"]],"acs":"Commercial ACS: constant radius, airspeed ±10 KIAS, bank not over 60°, roll out ±10° of a specified heading.","s":["Pre-maneuver check and before landing / descent check","Pick a ground reference and enough altitude for three 360° turns","Flaps up, carb heat on if applicable","Power idle","Glide at VG + 5 (73 KIAS)","Constant-radius turn around the point, adjusting bank for wind (max 60°)","Clear the engine with about ¼ power for a few seconds on each upwind pass","Recover at or above 1,500 AGL (solo may not go lower)","Carb heat off, recover to cruise or climb","Post-maneuver check"]}
 ],
-cards:[
+"cards":[
 ["Commercial maneuvers","Pivotal altitude formula?","<b>AGL ≈ (groundspeed in knots)² ÷ 11.3</b>. 100 kt ≈ 885 ft AGL.","AFH 6; OSU PM Sec. 11"],
 ["Commercial maneuvers","Does pivotal altitude change with bank angle?","<b>No</b>. It depends only on <b>groundspeed</b>; distance from the pylon sets the bank.","AFH 6"],
 ["Commercial maneuvers","Eights on pylons: pylon moves ahead of the wing reference?","You’re <b>above</b> pivotal altitude: <b>descend</b> (decrease pivotal altitude)","OSU PM Sec. 11"],
@@ -97,26 +116,26 @@ cards:[
 ["Navigation","VOR check intervals and tolerances?","Every <b>30 days</b> for IFR: VOT/ground ±4°, airborne ±6°, dual 4°","91.171"],
 ["Navigation","GPS over-reliance risk?","Losing <b>situational awareness</b> and the big picture; programming errors go unnoticed","FAA-H-8083-2 7-6"]
 ],
-quiz:[
-{t:"mc",d:"Commercial maneuvers",q:"Groundspeed 110 kt on the downwind side of an eight. Approximate pivotal altitude?",o:["710 ft AGL","1,070 ft AGL","1,250 ft AGL","1,560 ft AGL"],a:1,e:"110² ÷ 11.3 ≈ 1,071 ft AGL."},
-{t:"mc",d:"Commercial maneuvers",q:"In an eight on pylons the pylon starts moving ahead of the wing. You should:",o:["Increase bank","Climb","Descend","Add power"],a:2,e:"Pylon moving forward means you’re above pivotal altitude (OSU PM: pylon forward, decrease pivotal altitude)."},
-{t:"mc",d:"Commercial maneuvers",q:"In a chandelle, the second 90° is flown with:",o:["Constant bank, increasing pitch","Constant pitch, decreasing bank","Constant airspeed","Decreasing pitch and bank"],a:1,e:"First 90° bank constant; second 90° pitch constant."},
-{t:"mc",d:"Commercial maneuvers",q:"Steep spiral airspeed in the 172S per OSU?",o:["VG (68)","VG + 5 (73)","VY (74)","VA"],a:1,e:"Power-off glide at VG + 5."},
-{t:"fill",d:"Commercial maneuvers",q:"OSU minimum recovery altitude from a steep spiral (ft AGL)?",a:["1500","1,500"],e:"Solo may not continue below 1,500 AGL."},
-{t:"mc",d:"Commercial maneuvers",q:"Commercial ACS short-field landing touchdown zone?",o:["0 to +100 ft","0 to +200 ft","±200 ft","0 to +400 ft"],a:0,e:"Private is +200, commercial +100."},
-{t:"mc",d:"Commercial regs",q:"Which is an element of common carriage?",o:["Flying friends for shared expenses","Holding out to the public","Owning the aircraft","Flying under Part 91"],a:1,e:"Holding out, persons or property, place to place, compensation."},
-{t:"mc",d:"Commercial regs",q:"Which needs no Part 119 operating certificate?",o:["A 40-mile sightseeing flight landing elsewhere","Banner towing","On-demand charter","Scheduled passenger service"],a:1,e:"119.1(e) lists banner towing; sightseeing must be nonstop and within 25 SM."},
-{t:"mc",d:"Commercial regs",q:"A second-class medical for commercial privileges lasts:",o:["6 months","12 months","24 months","60 months"],a:1,e:"Then it reverts to third-class privileges."},
-{t:"mc",d:"Commercial regs",q:"You may log SIC time when:",o:["Sitting right seat in a 172","Qualified and the aircraft or operation requires two pilots","A CFI is aboard","Flying under IFR"],a:1,e:"61.51(f)."},
-{t:"mc",d:"Systems",q:"Reducing power with a constant-speed prop, the order is:",o:["Prop, throttle, mixture","Throttle, prop, mixture","Mixture, prop, throttle","Throttle, mixture, prop"],a:1,e:"Reverse of increasing (mixture, prop, throttle)."},
-{t:"mc",d:"Systems",q:"If engine RPM rises above the set RPM, the governor:",o:["Moves blades to lower pitch","Moves blades to higher pitch","Reduces fuel flow","Does nothing"],a:1,e:"Higher pitch loads the engine and brings RPM down."},
-{t:"mc",d:"Weather",q:"Standing lenticular clouds downwind of ridges suggest:",o:["Stable smooth air","Mountain wave turbulence","Radiation fog","Warm front"],a:1,e:"AC 00-6B."},
-{t:"mc",d:"Weather",q:"Freezing rain at the surface usually means:",o:["Temperatures above freezing at all levels","A warmer layer aloft over subfreezing surface air","A cold front passed","Clear ice is impossible"],a:1,e:"Rain falls from warm air into a cold layer."},
-{t:"mc",d:"Aero",q:"Dutch roll occurs when:",o:["Directional stability is much stronger than lateral","Lateral (dihedral) stability is strong relative to directional","CG is too far forward","Flaps are extended"],a:1,e:"Yaw dampers are the usual fix."},
-{t:"mc",d:"Regs",q:"Who is primarily responsible for maintaining an aircraft airworthy?",o:["PIC","Owner or operator","A&P","FAA"],a:1,e:"91.403; PIC decides if it’s safe for flight (91.7)."},
-{t:"mc",d:"W&B",q:"Total weight 2,400 lb, CG 40.0 in. You move 60 lb from 73 in. to 95 in. New CG?",o:["40.0","40.6","41.1","42.2"],a:1,e:"ΔCG = 60 × 22 ÷ 2,400 = 0.55 in; 40.55 ≈ 40.6."},
-{t:"frq",d:"Commercial regs",q:"You’re a new commercial pilot. A friend offers to pay you to fly them and a coworker to Chicago in a rented 172. Is it legal?",k:["It’s carriage of persons for compensation (common or private carriage)","Needs a Part 119 / 135 certificate unless a 119.1(e) exception applies","61.133 privileges don’t override Part 119","Holding out / who provides the aircraft matters (no wet lease without a certificate)"],e:"AC 120-12A and 119.1."},
-{t:"frq",d:"Commercial maneuvers",q:"Explain the aerodynamics of the chandelle.",k:["Max-performance 180° climbing turn","Constant bank first 90° while pitch increases","Constant pitch second 90° while bank comes out","Ends wings level at MCA; standard is control, not altitude gained"],e:"OSU PM Sec. 10, AFH 10."},
-{t:"frq",d:"Systems",q:"Walk through a gear-unsafe indication on short final in the Arrow.",k:["Go around, don’t land","Fly the airplane to a safe altitude and position","Troubleshoot with the written checklist (breakers, lights, emergency extension)","Contact the flight school before landing if unresolved"],e:"OSU PM Sec. 16."}
+"quiz":[
+{"t":"mc","d":"Commercial maneuvers","q":"Groundspeed 110 kt on the downwind side of an eight. Approximate pivotal altitude?","o":["710 ft AGL","1,070 ft AGL","1,250 ft AGL","1,560 ft AGL"],"a":1,"e":"110² ÷ 11.3 ≈ 1,071 ft AGL."},
+{"t":"mc","d":"Commercial maneuvers","q":"In an eight on pylons the pylon starts moving ahead of the wing. You should:","o":["Increase bank","Climb","Descend","Add power"],"a":2,"e":"Pylon moving forward means you’re above pivotal altitude (OSU PM: pylon forward, decrease pivotal altitude)."},
+{"t":"mc","d":"Commercial maneuvers","q":"In a chandelle, the second 90° is flown with:","o":["Constant bank, increasing pitch","Constant pitch, decreasing bank","Constant airspeed","Decreasing pitch and bank"],"a":1,"e":"First 90° bank constant; second 90° pitch constant."},
+{"t":"mc","d":"Commercial maneuvers","q":"Steep spiral airspeed in the 172S per OSU?","o":["VG (68)","VG + 5 (73)","VY (74)","VA"],"a":1,"e":"Power-off glide at VG + 5."},
+{"t":"fill","d":"Commercial maneuvers","q":"OSU minimum recovery altitude from a steep spiral (ft AGL)?","a":["1500","1,500"],"e":"Solo may not continue below 1,500 AGL."},
+{"t":"mc","d":"Commercial maneuvers","q":"Commercial ACS short-field landing touchdown zone?","o":["0 to +100 ft","0 to +200 ft","±200 ft","0 to +400 ft"],"a":0,"e":"Private is +200, commercial +100."},
+{"t":"mc","d":"Commercial regs","q":"Which is an element of common carriage?","o":["Flying friends for shared expenses","Holding out to the public","Owning the aircraft","Flying under Part 91"],"a":1,"e":"Holding out, persons or property, place to place, compensation."},
+{"t":"mc","d":"Commercial regs","q":"Which needs no Part 119 operating certificate?","o":["A 40-mile sightseeing flight landing elsewhere","Banner towing","On-demand charter","Scheduled passenger service"],"a":1,"e":"119.1(e) lists banner towing; sightseeing must be nonstop and within 25 SM."},
+{"t":"mc","d":"Commercial regs","q":"A second-class medical for commercial privileges lasts:","o":["6 months","12 months","24 months","60 months"],"a":1,"e":"Then it reverts to third-class privileges."},
+{"t":"mc","d":"Commercial regs","q":"You may log SIC time when:","o":["Sitting right seat in a 172","Qualified and the aircraft or operation requires two pilots","A CFI is aboard","Flying under IFR"],"a":1,"e":"61.51(f)."},
+{"t":"mc","d":"Systems","q":"Reducing power with a constant-speed prop, the order is:","o":["Prop, throttle, mixture","Throttle, prop, mixture","Mixture, prop, throttle","Throttle, mixture, prop"],"a":1,"e":"Reverse of increasing (mixture, prop, throttle)."},
+{"t":"mc","d":"Systems","q":"If engine RPM rises above the set RPM, the governor:","o":["Moves blades to lower pitch","Moves blades to higher pitch","Reduces fuel flow","Does nothing"],"a":1,"e":"Higher pitch loads the engine and brings RPM down."},
+{"t":"mc","d":"Weather","q":"Standing lenticular clouds downwind of ridges suggest:","o":["Stable smooth air","Mountain wave turbulence","Radiation fog","Warm front"],"a":1,"e":"AC 00-6B."},
+{"t":"mc","d":"Weather","q":"Freezing rain at the surface usually means:","o":["Temperatures above freezing at all levels","A warmer layer aloft over subfreezing surface air","A cold front passed","Clear ice is impossible"],"a":1,"e":"Rain falls from warm air into a cold layer."},
+{"t":"mc","d":"Aero","q":"Dutch roll occurs when:","o":["Directional stability is much stronger than lateral","Lateral (dihedral) stability is strong relative to directional","CG is too far forward","Flaps are extended"],"a":1,"e":"Yaw dampers are the usual fix."},
+{"t":"mc","d":"Regs","q":"Who is primarily responsible for maintaining an aircraft airworthy?","o":["PIC","Owner or operator","A&P","FAA"],"a":1,"e":"91.403; PIC decides if it’s safe for flight (91.7)."},
+{"t":"mc","d":"W&B","q":"Total weight 2,400 lb, CG 40.0 in. You move 60 lb from 73 in. to 95 in. New CG?","o":["40.0","40.6","41.1","42.2"],"a":1,"e":"ΔCG = 60 × 22 ÷ 2,400 = 0.55 in; 40.55 ≈ 40.6."},
+{"t":"frq","d":"Commercial regs","q":"You’re a new commercial pilot. A friend offers to pay you to fly them and a coworker to Chicago in a rented 172. Is it legal?","k":["It’s carriage of persons for compensation (common or private carriage)","Needs a Part 119 / 135 certificate unless a 119.1(e) exception applies","61.133 privileges don’t override Part 119","Holding out / who provides the aircraft matters (no wet lease without a certificate)"],"e":"AC 120-12A and 119.1."},
+{"t":"frq","d":"Commercial maneuvers","q":"Explain the aerodynamics of the chandelle.","k":["Max-performance 180° climbing turn","Constant bank first 90° while pitch increases","Constant pitch second 90° while bank comes out","Ends wings level at MCA; standard is control, not altitude gained"],"e":"OSU PM Sec. 10, AFH 10."},
+{"t":"frq","d":"Systems","q":"Walk through a gear-unsafe indication on short final in the Arrow.","k":["Go around, don’t land","Fly the airplane to a safe altitude and position","Troubleshoot with the written checklist (breakers, lights, emergency extension)","Contact the flight school before landing if unresolved"],"e":"OSU PM Sec. 16."}
 ]
 };
