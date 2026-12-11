@@ -1,4 +1,4 @@
-/* Site editor. Colours and fonts come from tokens.css, so it matches the site in light and dark mode. */
+/* Site editor. Colours and fonts come from tokens.css, so it matches the site. */
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 15px/1.45 var(--font-body); }
 a { color: var(--color-accent); }
@@ -80,8 +80,3 @@ dialog::backdrop { background: rgb(0 0 0 / .45); }
   .ans { grid-template-columns: 1fr 1fr; }
   .tools { top: 0; position: static; }
 }
-.themetog { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--color-rule); background: transparent; color: var(--color-ink-2); cursor: pointer; }
-.themetog:hover { color: var(--color-accent); border-color: var(--color-accent); }
-.themetog .ic-sun { display: none; }
-[data-theme="dark"] .themetog .ic-sun { display: block; } [data-theme="dark"] .themetog .ic-moon { display: none; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) .themetog .ic-sun { display: block; } :root:not([data-theme]) .themetog .ic-moon { display: none; } }

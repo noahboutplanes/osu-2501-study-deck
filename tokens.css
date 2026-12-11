@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem; --text-4xl: 2.488rem;
   --text-display-s: 1.728rem; --text-display: 2.074rem; --text-section: 1.44rem; --text-title: 1.2rem; --text-lead: 1rem;
@@ -8,28 +8,7 @@
   --container: 1240px; --gutter: 40px; --gap-columns: 32px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 1100; --z-modal: 1200; --z-toast: 1300; --z-tooltip: 1400;
 
-  /* Scarlet and gray, by day. Brand colours: scarlet #BA0C2F, gray #A7B1B7, dark grays #3F4443 and #212325. */
-  --color-paper: #ffffff; --color-paper-2: #f2f3f4; --color-paper-3: #ffffff;
-  --color-ink: #212325; --color-ink-2: #3f4443; --color-muted: #5d6366;
-  --color-rule: #d9dcde; --color-edge: #b9c0c4;
-  --color-accent: #ba0c2f; --color-accent-ink: #ffffff; --color-accent-press: #8f0a25; --color-focus: #ba0c2f;
-  --color-error: #a3122b; --color-success: #2e7d32;
-  --color-mark: #ba0c2f;
-  /* the plate: the dark gray panel, same role in both modes */
-  --color-plate: #3f4443; --color-plate-2: #4a504f; --color-plate-ink: #ffffff; --color-plate-muted: #c9ced1; --color-plate-rule: #5b6261;
-  --color-accent-2: #ffffff; --color-accent-2-ink: #212325;
-  --tier-1: #a7b1b7; --tier-2: #4f8a3a; --tier-3: #3f4443; --tier-4: #ba0c2f; --tier-5: #ff8597;
-  --color-cloud: #f7f8f8; --color-ground: #7a9a62; --color-field: #5e7a4a;
-
-  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif; --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --font-outlier: var(--font-body);
-  --radius-card: 0; --radius-pill: 999px; --rule-hair: 1px; --rule-bar: 2px;
-  --tracking-display: -0.012em; --display-weight: 700;
-}
-
-/* Dark: osu.edu-style charcoal. Follows the device, or data-theme when set. */
-[data-theme="light"] { color-scheme: light; }
-[data-theme="dark"] {
-  color-scheme: dark;
+  /* Scarlet and gray on osu.edu-style charcoal. Dark only. Brand colours: scarlet #BA0C2F, gray #A7B1B7, dark grays #3F4443 and #212325. */
   --color-paper: #212325; --color-paper-2: #2c2f31; --color-paper-3: #282b2d;
   --color-ink: #f3f4f5; --color-ink-2: #d5d9db; --color-muted: #a7b1b7;
   --color-rule: #3a3f41; --color-edge: #5d6366;
@@ -37,17 +16,11 @@
   --color-error: #ff8a99; --color-success: #8fd18f;
   --color-mark: #ff6b81;
   --color-plate: #3f4443; --color-plate-2: #4a504f; --color-plate-rule: #5b6261; --color-plate-muted: #c9ced1;
+  --color-plate-ink: #ffffff; --color-accent-2: #ffffff; --color-accent-2-ink: #212325;
+  --tier-1: #a7b1b7; --tier-2: #4f8a3a; --tier-3: #3f4443; --tier-4: #ba0c2f; --tier-5: #ff8597;
   --color-cloud: #4a504f; --color-ground: #33402b; --color-field: #283322;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --color-paper: #212325; --color-paper-2: #2c2f31; --color-paper-3: #282b2d;
-    --color-ink: #f3f4f5; --color-ink-2: #d5d9db; --color-muted: #a7b1b7;
-    --color-rule: #3a3f41; --color-edge: #5d6366;
-    --color-accent: #c8102e; --color-accent-ink: #ffffff; --color-accent-press: #e0314d; --color-focus: #ff6b81;
-    --color-error: #ff8a99; --color-success: #8fd18f;
-    --color-mark: #ff6b81;
-    --color-plate: #3f4443; --color-plate-2: #4a504f; --color-plate-rule: #5b6261; --color-plate-muted: #c9ced1;
-    --color-cloud: #4a504f; --color-ground: #33402b; --color-field: #283322;
-  }
+
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif; --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --font-outlier: var(--font-body);
+  --radius-card: 0; --radius-pill: 999px; --rule-hair: 1px; --rule-bar: 2px;
+  --tracking-display: -0.012em; --display-weight: 700;
 }
