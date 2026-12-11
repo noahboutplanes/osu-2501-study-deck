@@ -4,8 +4,10 @@
 (() => {
   const cfg = () => ((window.SITE || {}).report || {});
   const ready = () => /docs\.google\.com\/forms\/.+entry\.\d+=ITEM/.test(cfg().form || "") && /entry\.\d+=NOTE/.test(cfg().form || "");
-  const css = `.repbtn{all:unset;cursor:pointer;font:inherit;font-size:.78rem;opacity:.7;text-decoration:underline;text-underline-offset:3px;margin:10px 24px 14px;display:inline-block}
-.repbtn:hover,.repbtn:focus-visible{opacity:1}
+  const css = `button.repbtn{all:unset;box-sizing:border-box;cursor:pointer;font:inherit;font-size:.8rem;color:inherit;opacity:.7;text-decoration:underline;text-underline-offset:3px;margin:12px 0 0;display:inline-block}
+button.repbtn:hover,button.repbtn:focus-visible{opacity:1}
+button.repbtn:focus-visible{outline:2px solid var(--color-focus,currentColor);outline-offset:2px}
+.card > button.repbtn{margin:12px 24px 16px}
 #repdlg{max-width:520px;width:calc(100% - 32px);border:2px solid var(--color-edge,#222);background:var(--color-paper-3,#fff);color:var(--color-ink,#111);padding:20px;font:inherit}
 #repdlg::backdrop{background:rgb(0 0 0/.5)}
 #repdlg h2{margin:0 0 8px;font-size:1.1rem}
@@ -14,8 +16,9 @@
 #repdlg .rrow{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
 #repdlg .rmsg{font-size:.85rem;margin-top:8px}`;
   let dlg = null, cur = null;
+  // style the links as soon as the page loads (not on first click)
+  const st = document.createElement("style"); st.textContent = css; document.head.append(st);
   function build() {
-    const st = document.createElement("style"); st.textContent = css; document.head.append(st);
     dlg = document.createElement("dialog"); dlg.id = "repdlg";
     dlg.innerHTML = `<h2>Report an issue</h2><p class="what" id="repwhat"></p><label for="reptxt" style="font-size:.85rem">What's wrong or missing?</label><textarea id="reptxt" placeholder="e.g. The POH says 62 KIAS, not 63"></textarea><div class="rmsg" id="repmsg" aria-live="polite"></div><div class="rrow"><button type="button" class="btn" id="repx">Cancel</button><button type="button" class="btn pri" id="repgo">Send</button></div>`;
     document.body.append(dlg);
