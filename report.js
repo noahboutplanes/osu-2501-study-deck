@@ -4,10 +4,10 @@
 (() => {
   const cfg = () => ((window.SITE || {}).report || {});
   const ready = () => /docs\.google\.com\/forms\/.+entry\.\d+=ITEM/.test(cfg().form || "") && /entry\.\d+=NOTE/.test(cfg().form || "");
-  const css = `button.repbtn{all:unset;box-sizing:border-box;cursor:pointer;font:inherit;font-size:.8rem;color:inherit;opacity:.7;text-decoration:underline;text-underline-offset:3px;margin:12px 0 0;display:inline-block}
-button.repbtn:hover,button.repbtn:focus-visible{opacity:1}
+  const css = `button.repbtn{all:unset;box-sizing:border-box;cursor:pointer;font:inherit;font-size:.72rem;color:var(--color-muted,inherit);opacity:.55;margin:8px 0 0;display:block;margin-left:auto;width:max-content}
+button.repbtn:hover,button.repbtn:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:3px}
 button.repbtn:focus-visible{outline:2px solid var(--color-focus,currentColor);outline-offset:2px}
-.card > button.repbtn{margin:12px 24px 16px}
+.card > button.repbtn{margin:0 16px 10px auto}
 #repdlg{max-width:520px;width:calc(100% - 32px);border:2px solid var(--color-edge,#222);background:var(--color-paper-3,#fff);color:var(--color-ink,#111);padding:20px;font:inherit}
 #repdlg::backdrop{background:rgb(0 0 0/.5)}
 #repdlg h2{margin:0 0 8px;font-size:1.1rem}
