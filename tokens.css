@@ -8,47 +8,46 @@
   --container: 1240px; --gutter: 40px; --gap-columns: 32px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 1100; --z-modal: 1200; --z-toast: 1300; --z-tooltip: 1400;
 
-  /* Wayfind, platform: the day board */
-  --color-paper: oklch(95.5% 0.006 250); --color-paper-2: oklch(91% 0.009 250); --color-paper-3: oklch(99.5% 0.005 250);
-  --color-ink: oklch(16% 0.014 262); --color-ink-2: oklch(29% 0.014 262); --color-muted: oklch(45% 0.016 260);
-  --color-rule: oklch(80% 0.011 250); --color-edge: oklch(16% 0.014 262);
-  --color-accent: oklch(51% 0.22 264); --color-accent-ink: oklch(99.5% 0.003 250); --color-accent-press: oklch(43% 0.2 264); --color-focus: oklch(51% 0.22 264);
-  --color-error: oklch(50% 0.19 27); --color-success: oklch(46% 0.12 150);
-  --color-mark: oklch(50% 0.2 345);
-  /* the plate: the dark sign face, same role in both modes */
-  --color-plate: oklch(16% 0.014 262); --color-plate-2: oklch(25% 0.016 262); --color-plate-ink: oklch(96% 0.005 250); --color-plate-muted: oklch(73% 0.012 255); --color-plate-rule: oklch(34% 0.014 262);
-  --color-accent-2: oklch(81% 0.16 82); --color-accent-2-ink: oklch(16% 0.014 262);
-  /* Rare Air: tier swatches and the sky */
-  --tier-1: oklch(60% 0.015 260); --tier-2: oklch(60% 0.14 150); --tier-3: oklch(58% 0.2 264); --tier-4: oklch(58% 0.21 345); --tier-5: oklch(81% 0.16 82);
-  --color-cloud: oklch(98% 0.006 240); --color-ground: oklch(62% 0.07 140); --color-field: oklch(52% 0.06 140);
+  /* Scarlet and gray, by day. Brand colours: scarlet #BA0C2F, gray #A7B1B7, dark grays #3F4443 and #212325. */
+  --color-paper: #ffffff; --color-paper-2: #f2f3f4; --color-paper-3: #ffffff;
+  --color-ink: #212325; --color-ink-2: #3f4443; --color-muted: #5d6366;
+  --color-rule: #d9dcde; --color-edge: #b9c0c4;
+  --color-accent: #ba0c2f; --color-accent-ink: #ffffff; --color-accent-press: #8f0a25; --color-focus: #ba0c2f;
+  --color-error: #a3122b; --color-success: #2e7d32;
+  --color-mark: #ba0c2f;
+  /* the plate: the dark gray panel, same role in both modes */
+  --color-plate: #3f4443; --color-plate-2: #4a504f; --color-plate-ink: #ffffff; --color-plate-muted: #c9ced1; --color-plate-rule: #5b6261;
+  --color-accent-2: #ffffff; --color-accent-2-ink: #212325;
+  --tier-1: #a7b1b7; --tier-2: #4f8a3a; --tier-3: #3f4443; --tier-4: #ba0c2f; --tier-5: #ff8597;
+  --color-cloud: #f7f8f8; --color-ground: #7a9a62; --color-field: #5e7a4a;
 
-  --font-display: "Chivo Mono", ui-monospace, monospace; --font-body: var(--font-display); --font-outlier: var(--font-body);
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif; --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --font-outlier: var(--font-body);
   --radius-card: 0; --radius-pill: 999px; --rule-hair: 1px; --rule-bar: 2px;
-  --tracking-display: -0.03em; --display-weight: 800;
+  --tracking-display: -0.012em; --display-weight: 700;
 }
 
-/* Wayfind, night: the same board after dark. Follows the device, or data-theme when set. */
+/* Dark: osu.edu-style charcoal. Follows the device, or data-theme when set. */
 [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-paper: oklch(15% 0.012 262); --color-paper-2: oklch(22% 0.014 262); --color-paper-3: oklch(18.5% 0.013 262);
-  --color-ink: oklch(96% 0.005 250); --color-ink-2: oklch(86% 0.008 250); --color-muted: oklch(73% 0.012 255);
-  --color-rule: oklch(34% 0.014 262); --color-edge: oklch(66% 0.014 258);
-  --color-accent: oklch(66% 0.17 264); --color-accent-ink: oklch(15% 0.012 262); --color-accent-press: oklch(74% 0.14 264); --color-focus: oklch(70% 0.17 264);
-  --color-error: oklch(74% 0.15 27); --color-success: oklch(78% 0.13 150);
-  --color-mark: oklch(72% 0.17 345);
-  --color-plate: oklch(24.5% 0.017 262); --color-plate-2: oklch(31% 0.018 262); --color-plate-rule: oklch(40% 0.018 262); --color-plate-muted: oklch(78% 0.012 255);
-  --color-cloud: oklch(42% 0.03 260); --color-ground: oklch(30% 0.04 150); --color-field: oklch(24% 0.03 150);
+  --color-paper: #212325; --color-paper-2: #2c2f31; --color-paper-3: #282b2d;
+  --color-ink: #f3f4f5; --color-ink-2: #d5d9db; --color-muted: #a7b1b7;
+  --color-rule: #3a3f41; --color-edge: #5d6366;
+  --color-accent: #c8102e; --color-accent-ink: #ffffff; --color-accent-press: #e0314d; --color-focus: #ff6b81;
+  --color-error: #ff8a99; --color-success: #8fd18f;
+  --color-mark: #ff6b81;
+  --color-plate: #3f4443; --color-plate-2: #4a504f; --color-plate-rule: #5b6261; --color-plate-muted: #c9ced1;
+  --color-cloud: #4a504f; --color-ground: #33402b; --color-field: #283322;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --color-paper: oklch(15% 0.012 262); --color-paper-2: oklch(22% 0.014 262); --color-paper-3: oklch(18.5% 0.013 262);
-    --color-ink: oklch(96% 0.005 250); --color-ink-2: oklch(86% 0.008 250); --color-muted: oklch(73% 0.012 255);
-    --color-rule: oklch(34% 0.014 262); --color-edge: oklch(66% 0.014 258);
-    --color-accent: oklch(66% 0.17 264); --color-accent-ink: oklch(15% 0.012 262); --color-accent-press: oklch(74% 0.14 264); --color-focus: oklch(70% 0.17 264);
-    --color-error: oklch(74% 0.15 27); --color-success: oklch(78% 0.13 150);
-    --color-mark: oklch(72% 0.17 345);
-    --color-plate: oklch(24.5% 0.017 262); --color-plate-2: oklch(31% 0.018 262); --color-plate-rule: oklch(40% 0.018 262); --color-plate-muted: oklch(78% 0.012 255);
-    --color-cloud: oklch(42% 0.03 260); --color-ground: oklch(30% 0.04 150); --color-field: oklch(24% 0.03 150);
+    --color-paper: #212325; --color-paper-2: #2c2f31; --color-paper-3: #282b2d;
+    --color-ink: #f3f4f5; --color-ink-2: #d5d9db; --color-muted: #a7b1b7;
+    --color-rule: #3a3f41; --color-edge: #5d6366;
+    --color-accent: #c8102e; --color-accent-ink: #ffffff; --color-accent-press: #e0314d; --color-focus: #ff6b81;
+    --color-error: #ff8a99; --color-success: #8fd18f;
+    --color-mark: #ff6b81;
+    --color-plate: #3f4443; --color-plate-2: #4a504f; --color-plate-rule: #5b6261; --color-plate-muted: #c9ced1;
+    --color-cloud: #4a504f; --color-ground: #33402b; --color-field: #283322;
   }
 }
