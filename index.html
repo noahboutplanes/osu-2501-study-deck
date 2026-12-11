@@ -115,11 +115,9 @@
 <p class="note unofficial">An unofficial study site made by a student. Not affiliated with, sponsored by or endorsed by The Ohio State University.</p>
 </main>
 
-<script src="data/site.js"></script>
+<script>window.CV="?v="+Math.floor(Date.now()/6e4);["data/site.js","data/courses.js","data/practice-area.js"].forEach(f=>document.write('<script src="'+f+CV+'"><\/script>'))</script>
 <script src="report.js"></script>
-<script src="data/courses.js"></script>
-<script src="data/practice-area.js"></script>
-<script>(window.COURSE_LIST||[]).forEach(c=>{if(c.content)document.write('<script src="courses/'+c.id+'.js"><\/script>')})</script>
+<script>(window.COURSE_LIST||[]).forEach(c=>{if(c.content)document.write('<script src="courses/'+c.id+'.js'+CV+'"><\/script>')})</script>
 <script>
 {
 // Content lives in data/ and courses/ (edit them with edit.html). Course files add themselves to window.OSU.
