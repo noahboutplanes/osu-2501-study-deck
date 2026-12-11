@@ -51,6 +51,7 @@
 <div class="lvl" id="lvl"></div>
 <div class="ref" id="ref"></div>
 <div class="row"><button class="btn pri" id="next">Next <kbd>Enter</kbd></button></div>
+<div id="repslot"></div>
 </div>
 </div>
 <div class="alt"><div class="tape" id="tape"><div class="fill" id="fill"></div><div class="plane" id="plane"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13l8-1V5.5a2 2 0 0 1 4 0V12l8 1v2.5l-8-1V19l2.5 1.5V22L12 21l-4.500 1v-1.500L10 19v-4.500l-8 1z"/></svg></div></div><div class="altnum" id="altnum">0<small>ft</small></div></div>
@@ -67,6 +68,8 @@
 </div>
 </section>
 </main>
+<script src="data/site.js"></script>
+<script src="report.js"></script>
 <script src="data/rare-air.js"></script>
 <script>
 // Rarity tiers are named for the layers of the atmosphere, lowest (most common answer) to highest (rarest).
@@ -166,7 +169,7 @@ function reveal(idx,g,why){clearInterval(T);const p=G.P[G.i];const tier=idx>=0?p
  const v=$("#verdict");v.className="verdict "+(tier?"t"+tier:"miss");
  v.innerHTML=tier?`<i class="sw" aria-hidden="true"></i><span><small>Level ${tier} of 5</small>${TIERS[tier].n}</span><b>+${pts}</b>`:`<span><small>${esc(why||"Not on the list")}</small>No climb</span>`;
  $("#lvl").innerHTML=tier?`<span>Your answer: <b>${esc(p.a[idx][1])}</b></span><span>Now at <b>${ft}</b> &middot; ${esc(TIERS[tier].n)}: ${esc(TIERS[tier].r)}</span>`:`<span>Holding at <b>${ft}</b></span>`;
- $("#ref").textContent="Study it: "+p.r;$("#res").hidden=false;setAlt();$("#next").focus()}
+ $("#ref").textContent="Study it: "+p.r;$("#repslot").innerHTML=reportBtn();$("#repslot").onclick=e=>{if(e.target.closest("[data-report]")){const pk=FLIGHTS.find(f=>f.P.includes(p));reportIssue(`Rare Air · ${pk?pk.n:"?"} pack · prompt ${pk?pk.P.indexOf(p)+1:"?"}`,`Prompt: ${p.q}\nAnswers: ${p.a.map(x=>x[1]).join(", ")}`)}};$("#res").hidden=false;setAlt();$("#next").focus()}
 $("#form").onsubmit=e=>{e.preventDefault();const g=$("#guess").value;if(!norm(g))return;guess(g)};
 $("#pass").onclick=()=>{if(G.pending)return;reveal(-1,G.tried.length?G.tried[G.tried.length-1]:null,"Passed")};
 $("#next").onclick=()=>{G.i++;if(G.i<G.P.length)prompt();else end()};

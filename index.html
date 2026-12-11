@@ -109,9 +109,11 @@
 <div><h2>Mixed topics</h2><p>Quizzes shuffle regs, weather, systems and performance together. Interleaving makes you pick the right rule, which is what an oral does. FRQs ask why, not just what, to build the correlation level the FAA’s <a href="https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/aviation_instructors_handbook/05_aih_chapter_3.pdf">Aviation Instructor’s Handbook</a> describes.</p></div>
 <div><h2>Chair flying</h2><p>Maneuvers are drilled as recall: say the next step, then check. Mental rehearsal is standard practice in flight training; formal research on it for pilots is still in progress (<a href="https://www.flyingmag.com/chair-flying-in-aviation-is-mental-practice-an-effective-tool/">Flying, on UND’s study</a>).</p></div>
 </section>
-<p class="note">Study aid only. Your instructor, the current OSU Procedures Manual, the airplane’s POH and the FAA documents are the authority. Progress saves in this browser only. <a href="edit.html">Edit site content</a>.</p>
+<p class="note">Study aid only. Your instructor, the current OSU Procedures Manual, the airplane’s POH and the FAA documents are the authority. Progress saves in this browser only.</p>
 </main>
 
+<script src="data/site.js"></script>
+<script src="report.js"></script>
 <script src="data/courses.js"></script>
 <script src="data/practice-area.js"></script>
 <script>(window.COURSE_LIST||[]).forEach(c=>{if(c.content)document.write('<script src="courses/'+c.id+'.js"><\/script>')})</script>
@@ -192,8 +194,8 @@ function drawCard(){rings();const b=$("#cardbox");
   $("#toquiz").onclick=()=>{tab="quiz";showTab()};
   $("#cram").onclick=()=>{pool().forEach(c=>{if(S[c.id])S[c.id].n=now()});save();next();drawCard()};return}
  b.innerHTML=`<div class="card"><div class="tag"><span>${esc(cur.d)}</span><span>Box ${box(cur)+1} of 6</span></div><div class="q${cur.q.length>70?" long":""}">${esc(cur.q)}</div>${shown?`<div class="a"><div>${cur.a}</div><div class="ref">${esc(cur.r)}</div></div>`:`<p class="ref hintline">Say or write your answer first.</p>`}
- <div class="row${shown?" rate":""}">${shown?`<button class="btn m" data-r="0">Missed<kbd>1</kbd></button><button class="btn pri" data-r="1">Got it<kbd>2</kbd></button><button class="btn e" data-r="2">Easy<kbd>3</kbd></button>`:`<button class="btn pri" id="show">Show answer<kbd>Space</kbd></button>`}</div></div>`;
- b.onclick=e=>{if(e.target.closest("#show")){shown=true;drawCard()}const r=e.target.closest("[data-r]");if(r)rate(+r.dataset.r)}}
+ <div class="row${shown?" rate":""}">${shown?`<button class="btn m" data-r="0">Missed<kbd>1</kbd></button><button class="btn pri" data-r="1">Got it<kbd>2</kbd></button><button class="btn e" data-r="2">Easy<kbd>3</kbd></button>`:`<button class="btn pri" id="show">Show answer<kbd>Space</kbd></button>`}</div>${reportBtn()}</div>`;
+ b.onclick=e=>{if(e.target.closest("[data-report]")){reportIssue(`Course ${T.c} · flashcard ${cur.id} · deck ${cur.d}`,`Q: ${cur.q}\nA: ${cur.a}\nRef: ${cur.r}`);return}if(e.target.closest("#show")){shown=true;drawCard()}const r=e.target.closest("[data-r]");if(r)rate(+r.dataset.r)}}
 function rate(r){const o=S[cur.id]||{b:0};const nb=r===0?0:Math.min(5,o.b+(r===2?2:1));
  S[cur.id]={b:nb,n:r===0?now():now()+GAP[nb]*DAY-36e5};save();next();drawCard()}
 $("#resetDeck").onclick=()=>{pool().forEach(c=>delete S[c.id]);save();next();drawCard()};
@@ -209,8 +211,8 @@ function drawQ(){const b=$("#quizbox");
  if(q.t==="mc")body=`<div class="qz">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
  if(q.t==="fill")body=`<form id="ff" class="row"><input type="text" id="fin" name="answer" autocomplete="off" aria-label="Your answer"><button class="btn pri">Check</button></form>`;
  if(q.t==="frq")body=`<textarea id="frt" name="response" aria-label="Your answer" placeholder="Answer like you would in the oral"></textarea><div class="row"><button class="btn pri" id="frb">Compare with key points</button></div>`;
- b.innerHTML=`<div class="prog" aria-hidden="true"><i style="--p:${qi/Q.length}"></i></div><div class="card"><div class="tag"><span>${esc(q.d)}, ${q.t==="mc"?"multiple choice":q.t==="fill"?"fill in the blank":"free response"}</span><span>${qi+1} of ${Q.length}</span></div><div class="q${q.q.length>70?" long":""}">${esc(q.q)}</div>${body}<div id="fbk"></div></div>`;
- ans=false;
+ b.innerHTML=`<div class="prog" aria-hidden="true"><i style="--p:${qi/Q.length}"></i></div><div class="card"><div class="tag"><span>${esc(q.d)}, ${q.t==="mc"?"multiple choice":q.t==="fill"?"fill in the blank":"free response"}</span><span>${qi+1} of ${Q.length}</span></div><div class="q${q.q.length>70?" long":""}">${esc(q.q)}</div>${body}<div id="fbk"></div>${reportBtn()}</div>`;
+ ans=false;b.onclick=e=>{if(e.target.closest("[data-report]"))reportIssue(`Course ${T.c} · quiz question ${K.quiz.indexOf(q)+1} · deck ${q.d}`,`Q: ${q.q}`+(q.o?`\nOptions: ${q.o.join(" | ")}\nMarked correct: ${q.o[q.a]}`:"")+(q.t==="fill"?`\nAccepted: ${q.a.join(", ")}`:"")+(q.k?`\nKey points: ${q.k.join(" | ")}`:""))};
  if(q.t==="mc")b.querySelector(".qz").onclick=e=>{const o=e.target.closest(".opt");if(!o||ans)return;ans=true;const i=+o.dataset.i,ok=i===q.a;if(ok)score++;
   b.querySelectorAll(".opt").forEach((x,k)=>{if(k===q.a)x.classList.add("right");else if(k===i)x.classList.add("wrong")});fb(ok,q.e)};
  if(q.t==="fill")$("#ff").onsubmit=e=>{e.preventDefault();if(ans)return;ans=true;const ok=q.a.some(x=>norm(x)===norm($("#fin").value));if(ok)score++;fb(ok,(ok?"":"Answer: "+q.a[0]+". ")+q.e)};
@@ -226,7 +228,8 @@ function drawM(){const L=tMan(T);if(!L.length)return;if(mi>=L.length)mi=0;const 
  const lis=steps.map(s=>{if(s.startsWith("PH:"))return`<li class="ph">${esc(s.slice(3))}</li>`;k++;return k<=rev?`<li${k===rev?' class="now"':""}>${esc(s)}</li>`:`<li class="hid">${k===rev+1?"What’s next?":""}</li>`}).join("");
  const total=steps.filter(s=>!s.startsWith("PH:")).length;
  $("#mbox").innerHTML=`<div class="mhead"><h2>${esc(m.n)}</h2><p class="ref">${esc(m.acs)}</p></div><div class="facts">${m.f.map(([a,b])=>`<div class="fact"><b>${esc(b)}</b>${esc(a)}</div>`).join("")}</div>
- <div class="row"><button class="btn pri" id="nx"${rev>=total?" disabled":""}>Reveal next step<kbd>Space</kbd></button><button class="btn" id="all">Show all</button><button class="btn" id="rs">Start over</button><span class="ref">${rev} of ${total}</span></div><ol class="steps">${lis}</ol>`;
+ <div class="row"><button class="btn pri" id="nx"${rev>=total?" disabled":""}>Reveal next step<kbd>Space</kbd></button><button class="btn" id="all">Show all</button><button class="btn" id="rs">Start over</button><span class="ref">${rev} of ${total}</span></div><ol class="steps">${lis}</ol>${reportBtn()}`;
+ $("#mbox").onclick=e=>{if(e.target.closest("[data-report]"))reportIssue(`Course ${T.c} · maneuver "${m.n}"`,`Standards: ${m.acs}\nSteps: ${m.s.join(" / ")}`)};
  $("#nx").onclick=()=>{if(rev<total){rev++;drawM()}};$("#all").onclick=()=>{rev=total;drawM()};$("#rs").onclick=()=>{rev=0;drawM()}}
 $("#mlist").onclick=e=>{const b=e.target.closest("button[data-i]");if(b){mi=+b.dataset.i;rev=0;drawM()}};
 

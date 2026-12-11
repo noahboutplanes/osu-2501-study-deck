@@ -33,8 +33,8 @@ const encPath = p => p.split("/").map(encodeURIComponent).join("/");
 
 // ---------- files ----------
 const FILES = {};
-const DEPTH = p => p === "data/rare-air.js" ? 3 : p === "data/courses.js" ? 1 : 2;
-const LIST = "data/courses.js", PA = "data/practice-area.js", RA = "data/rare-air.js";
+const DEPTH = p => p === "data/rare-air.js" ? 3 : (p === "data/courses.js" || p === "data/site.js") ? 1 : 2;
+const SITE = "data/site.js", LIST = "data/courses.js", PA = "data/practice-area.js", RA = "data/rare-air.js";
 const cpath = id => `courses/${id}.js`;
 const DRAFT = "osuedit.draft.";
 const conflicts = [];
@@ -118,6 +118,10 @@ function views() {
       { k: "content", label: "Study content", type: "custom", render: courseContentField }
     ] });
 
+  if (FILES[SITE]) out.push({ group: "Site", id: "settings", label: "Report an issue", path: SITE, kind: "form", obj: () => FILES[SITE].data.report,
+    note: "Friends can press \"Report an issue\" on any flashcard, quiz question, maneuver or Rare Air prompt. Reports go to your Google Form, so your email stays private and nobody needs an account. The buttons stay hidden until a form link is set.",
+    fields: [{ k: "form", label: "Google Form pre-filled link", type: "text", help: "Setup (about 2 minutes): 1. At forms.google.com make a blank form with two Paragraph questions: \"Item\" and \"What's wrong\". 2. Open the ⋮ menu > Get pre-filled link. 3. Type ITEM in the first answer and NOTE in the second, press Get link, then Copy link. 4. Paste it here and publish. Responses show up in the form's Responses tab (or link a Google Sheet, and turn on email notifications there)." },
+      { k: "form", label: "Status", type: "custom", render: (r, box) => { box.innerHTML = /docs\.google\.com\/forms\/.+entry\.\d+=ITEM/.test(r.form || "") && /entry\.\d+=NOTE/.test(r.form || "") ? `<div class="help" style="color:var(--color-success)">Link looks right. The buttons will show once you publish.</div>` : `<div class="help">${r.form ? "This doesn't look like a pre-filled link with ITEM and NOTE in it yet." : "No form set, so the buttons are hidden."}</div>`; } }] });
   for (const c of courseList()) {
     const p = cpath(c.id), d = course(c.id);
     if (!c.content || !d) continue;
@@ -494,7 +498,10 @@ function validate(f) {
     else { if (!(q.a >= 0 && q.a < q.o.length)) E.push(`${where}: pick the correct option.`); if (q.o.some(o => !String(o).trim())) W.push(`${where}: has an empty option.`); }
   };
   const short = s => `"${String(s || "").slice(0, 50)}${String(s || "").length > 50 ? "…" : ""}"`;
-  if (f.path === LIST) {
+  if (f.path === SITE) {
+    const u = (d.report || {}).form || "";
+    if (u && !(/docs\.google\.com\/forms\/.+entry\.\d+=ITEM/.test(u) && /entry\.\d+=NOTE/.test(u))) W.push("The report form link needs ITEM and NOTE typed as the pre-filled answers; until then the Report buttons stay hidden.");
+  } else if (f.path === LIST) {
     const ids = d.map(c => String(c.id).trim());
     ids.forEach((id, i) => { if (!id) E.push(`Course ${i + 1} has no code.`); else if (ids.indexOf(id) !== i) E.push(`Course code ${id} is used twice.`); });
   } else if (f.path.startsWith("courses/")) {
@@ -533,7 +540,7 @@ function validate(f) {
 
 // ---------- publish ----------
 function dialog(html) { $("#dlgbody").innerHTML = html; const d = $("#dlg"); if (!d.open) d.showModal(); }
-const label = p => p === LIST ? "Course list" : p === PA ? "Practice area" : p === RA ? "Rare Air" : p.startsWith("courses/") ? `${p.slice(8, -3)} course content` : p;
+const label = p => p === SITE ? "Site settings" : p === LIST ? "Course list" : p === PA ? "Practice area" : p === RA ? "Rare Air" : p.startsWith("courses/") ? `${p.slice(8, -3)} course content` : p;
 function download(f) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([textOf(f)], { type: "text/javascript" }));
   a.download = f.path.split("/").pop(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -642,7 +649,7 @@ window.addEventListener("beforeunload", () => flushTouches());
   showConn();
   try {
     if (!await loadFile(LIST)) throw new Error("Couldn't load data/courses.js.");
-    await Promise.all([...courseList().filter(c => c.content).map(c => loadFile(cpath(c.id))), loadFile(PA), loadFile(RA)]);
+    await Promise.all([...courseList().filter(c => c.content).map(c => loadFile(cpath(c.id))), loadFile(PA), loadFile(RA), loadFile(SITE)]);
     // drafts for brand-new course files whose course isn't marked yet
     await Promise.all(LS.keys(DRAFT + "courses/").map(k => k.slice(DRAFT.length)).filter(p => !FILES[p]).map(loadFile));
     for (const p of [PA, RA]) if (!FILES[p]) throw new Error(`Couldn't load ${p}.`);
