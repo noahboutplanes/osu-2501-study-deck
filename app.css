@@ -1,19 +1,11 @@
-/* Hallmark · shape: app screen · genre: modern-minimal · theme: Wayfind (deal 3/3, seed study-tool-collegiate-flight-ab70·fb9ddbee·2026-12-10·r0) · redesign: full
- * nav: kept, a top bar on the plate with three destinations · signature: the departures board of courses and checks · states: caught up, in progress, correct, wrong, finished · wayfind: platform by day, night after dark
- * axes: light/mono/cool · posture: committed · modes: light+dark · contrast: pass · finish-review: in-thread · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: R, the review rings and the cloud drift were cut for a plain count per box and a still sky */
-/* Hallmark · waive 64 · the theme's material is mono, one Chivo Mono family sets every word · the board's face is the whole deck */
-/* Hallmark · waive 39b · the flight rows are button.brow, 71 to 102px · each row of the flights board is one button holding a name, its topics and the best climb */
-/* Hallmark · dismissed F4 · .btn.pri is the one filled action; the chosen cell and the chosen maneuver fill ink as selection, not as a button */
-/* Hallmark · dropped leaflet-base-layers_87 · Leaflet numbers its layer radio afresh on every load, the control itself is still there */
-/* Hallmark · reworded "2501 · Block Test 1" to "2501 Block Test 1" · 63 names the middle dot */
-/* Hallmark · reworded "2501 · FL-21 Progress Check" to "2501 FL-21 Progress Check" · 63 names the middle dot */
-/* Hallmark · reworded "The boundary, in OSU's words" to "The boundary, in OSU’s words" · F1 names the straight quote */
+/* OSU Flight Study Deck: scarlet and gray, after the osu.edu look (Dec 2026). Serif display headings (Source Serif 4), clean sans body (Source Sans 3), sharp minimal chrome, light and dark modes.
+ * Colours live in tokens.css. Rare Air does not use this file: it has its own frozen copy in rare-air-base.css.
+ * Unofficial: no OSU logos, Block O or wordmarks. */
 @import url("./tokens.css");
 @import url("./base.css");
 
-body { font-variant-numeric: tabular-nums; font-variant-ligatures: none; }
-h1, h2, h3 { font-weight: 800; line-height: 1.05; }
+body { font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-weight: 700; line-height: 1.1; }
 h1 { max-width: 28ch; }
 button { color: inherit; cursor: pointer; }
 main { width: 100%; max-width: var(--container); margin-inline: auto; padding: var(--space-xl) var(--gutter) var(--space-2xl); }
@@ -425,3 +417,77 @@ body:not(.at-home, .air) .why { display: none; }
 .tape .band.str span { left: var(--space-xs); top: var(--space-2xs); }
 .tape .tick.tp { border-bottom: 2px dashed var(--tier-2); color: var(--tier-2); font-size: 10px; font-weight: 700; }
 @media (max-width: 47.5rem) { .tape .band.str span, .tape .tick.tp { font-size: 8.5px; letter-spacing: 0; } .tape .band.str span { left: 3px; } .tape .tick.tp { padding-left: 3px; } }
+
+/* ---------- OSU look: scarlet and gray ---------- */
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn, .tabs button, .cells button { font-weight: 600; }
+.btn { font-size: var(--text-sm); letter-spacing: 0.01em; border-width: var(--rule-hair); }
+.btn.pri { font-weight: 700; }
+.cells button { border-width: var(--rule-hair); }
+.cells { padding: 0 0 var(--rule-hair) var(--rule-hair); }
+.cells button { margin: 0 0 calc(var(--rule-hair) * -1) calc(var(--rule-hair) * -1); }
+.cells button.on { background: var(--color-ink); color: var(--color-paper); box-shadow: inset 0 -3px 0 var(--color-accent); }
+.tabs button { font-weight: 700; }
+.chip.on { border-bottom-color: var(--color-accent); font-weight: 600; }
+input[type="text"], .inp input, textarea { border-width: var(--rule-hair); }
+input[type="text"]:focus-visible, .inp input:focus-visible, textarea:focus-visible { outline-width: var(--rule-bar); }
+main a:not([class]) { text-decoration-color: var(--color-accent); text-decoration-thickness: 1px; }
+main a:not([class]):hover { color: var(--color-ink); text-decoration-thickness: 2px; }
+
+/* top bar: page-coloured, a scarlet stripe on top and a hairline under it, like osu.edu */
+.top { background: var(--color-paper-3); color: var(--color-ink); border-top: 4px solid var(--color-accent); border-bottom: var(--rule-hair) solid var(--color-rule); --color-focus: var(--color-mark); }
+.logo { color: var(--color-ink); font-family: var(--font-display); font-weight: 700; font-size: var(--text-xl); letter-spacing: var(--tracking-display); }
+.logo .ring { stroke: var(--color-accent); }
+.logo .core { stroke: var(--color-muted); }
+.top nav a { color: var(--color-ink-2); font-size: var(--text-sm); font-weight: 600; border-block-width: 3px; }
+.top nav a:hover { color: var(--color-ink); }
+.top nav a:active { color: var(--color-accent); }
+.top nav a.on { color: var(--color-ink); border-bottom-color: var(--color-accent); }
+.themetog { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: var(--rule-hair) solid var(--color-rule); border-radius: 0; background: transparent; color: var(--color-ink-2); cursor: pointer; }
+.themetog:hover { color: var(--color-accent); border-color: var(--color-accent); }
+.themetog .ic-sun { display: none; }
+[data-theme="dark"] .themetog .ic-sun { display: block; } [data-theme="dark"] .themetog .ic-moon { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .themetog .ic-sun { display: block; } :root:not([data-theme]) .themetog .ic-moon { display: none; } }
+
+/* serif where the board used heavy mono */
+.intro h1 { font-size: clamp(2.2rem, 4.2vw, 3.2rem); line-height: 1.04; }
+.card .q { font-family: var(--font-display); font-weight: 600; letter-spacing: var(--tracking-display); }
+.card .q.long { font-weight: 600; }
+.stat b, .sign b, .brow.ready b, .fact b, .freq .fact b, .brow .fig, .cont h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: var(--tracking-display); }
+.brow b { font-weight: 700; }
+.card h2, .mhead h2 { font-weight: 700; }
+
+/* the course board: dark gray panel, scarlet marks */
+.board, .card, .cont, .sign, .facts, .freq, .mapw, .prog, .lmp img { border-width: var(--rule-hair); }
+.board { border-color: var(--color-plate); }
+.bhead { border-bottom: var(--rule-bar) solid var(--color-accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--text-xs); }
+.brow.ready { box-shadow: inset 4px 0 0 var(--color-accent); }
+.brow.ready .no { color: var(--color-plate-ink); }
+.brow.ready .state { background: transparent; box-shadow: inset 0 0 0 1px var(--color-plate-muted); color: var(--color-plate-ink); font-weight: 600; }
+.brow.ready:hover .state { background: var(--color-accent); box-shadow: none; }
+.brow .fig { color: var(--color-plate-ink); }
+.sign { border-top: 4px solid var(--color-accent); }
+.sign:hover b { color: var(--color-accent); }
+[data-theme="dark"] .sign:hover b { color: var(--color-ink); }
+.card .tag { text-transform: uppercase; letter-spacing: 0.05em; font-size: var(--text-xs); font-weight: 600; }
+.card .a { border-top: 3px solid var(--color-accent); }
+.boxes { border-top: var(--rule-bar) solid var(--color-accent); }
+th { border-bottom: var(--rule-bar) solid var(--color-accent); font-weight: 600; }
+td:first-child { font-weight: 700; }
+.prog i { background: var(--color-accent); }
+.opt { border-width: var(--rule-hair); margin-top: calc(var(--rule-hair) * -1); }
+.opt.right { background: var(--color-success); color: #fff; border-color: var(--color-success); font-weight: 700; }
+[data-theme="dark"] .opt.right { color: #102010; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .opt.right { color: #102010; } }
+.mlist button.on { background: var(--color-ink); color: var(--color-paper); box-shadow: inset 3px 0 0 var(--color-accent); }
+ol.steps li::before { border-width: var(--rule-hair); border-color: var(--color-ink); font-weight: 700; }
+ol.steps li.now::before { border-color: var(--color-accent); }
+ol.steps li.hid::before { border-color: var(--color-edge); }
+.why { border-top: var(--rule-bar) solid var(--color-accent); }
+.note.unofficial { margin-top: var(--space-sm); }
+@media (max-width: 47.5rem) {
+  .bar { flex-wrap: wrap; column-gap: var(--space-md); }
+  .themetog { width: 36px; height: 36px; order: 1; }
+  .top nav { order: 2; }
+  .mlist button { border-width: var(--rule-hair); }
+}

@@ -1,19 +1,20 @@
-/* Site editor. Colours come from tokens.css so it follows light and dark mode like the site. */
+/* Site editor. Colours and fonts come from tokens.css, so it matches the site in light and dark mode. */
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 15px/1.45 var(--font-body); }
 a { color: var(--color-accent); }
-h1 { font: 800 1.5rem/1.2 "Chivo Mono", ui-monospace, monospace; margin: 0 0 4px; letter-spacing: -0.02em; }
+h1, #dlgbody h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; }
+h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 4px; }
 .muted, .help { color: var(--color-muted); }
 .help { font-size: .82rem; margin-top: 3px; }
-.top { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 16px; background: var(--color-plate); color: var(--color-plate-ink); }
-.brand { font: 800 1.05rem "Chivo Mono", ui-monospace, monospace; margin-right: 6px; }
+.top { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 16px; background: var(--color-paper-3); color: var(--color-ink); border-top: 4px solid var(--color-accent); border-bottom: 1px solid var(--color-rule); }
+.brand { font: 700 1.15rem var(--font-display); margin-right: 6px; }
 .grow { flex: 1; }
-.pill { font-size: .8rem; padding: 3px 10px; border-radius: 999px; background: var(--color-plate-2); color: var(--color-plate-muted); }
+.pill { font-size: .8rem; padding: 3px 10px; border: 1px solid var(--color-rule); background: var(--color-paper-2); color: var(--color-muted); }
 .pill.ok { color: var(--color-success); }
-.btn { font: inherit; font-size: .88rem; padding: 6px 12px; border: 1px solid var(--color-rule); background: var(--color-paper-3); color: var(--color-ink); border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-block; }
-.top .btn { background: var(--color-plate-2); color: var(--color-plate-ink); border-color: var(--color-plate-rule); }
+.btn { font: inherit; font-size: .88rem; font-weight: 600; padding: 6px 12px; border: 1px solid var(--color-edge); background: var(--color-paper-3); color: var(--color-ink); border-radius: 0; cursor: pointer; text-decoration: none; display: inline-block; }
 .btn:hover { border-color: var(--color-accent); }
-.btn.pri, .top .btn.pri { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
+.btn.pri { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
+.btn.pri:hover { background: var(--color-accent-press); border-color: var(--color-accent-press); }
 .btn.warn { color: var(--color-error); }
 .btn.sm { padding: 3px 9px; font-size: .8rem; }
 .btn[disabled] { opacity: .45; cursor: default; }
@@ -21,23 +22,23 @@ h1 { font: 800 1.5rem/1.2 "Chivo Mono", ui-monospace, monospace; margin: 0 0 4px
 .wrap { display: grid; grid-template-columns: 250px 1fr; min-height: calc(100vh - 52px); }
 #nav { border-right: 1px solid var(--color-rule); padding: 12px 0; background: var(--color-paper-3); position: sticky; top: 52px; align-self: start; max-height: calc(100vh - 52px); overflow: auto; }
 #nav details { padding: 0 8px; }
-#nav summary { font-weight: 700; font-size: .85rem; padding: 8px 8px 4px; cursor: pointer; color: var(--color-ink-2); }
-#nav a { display: flex; justify-content: space-between; gap: 6px; padding: 5px 10px 5px 20px; border-radius: 6px; color: var(--color-ink); text-decoration: none; font-size: .9rem; }
+#nav summary { font-weight: 700; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; padding: 8px 8px 4px; cursor: pointer; color: var(--color-ink-2); }
+#nav a { display: flex; justify-content: space-between; gap: 6px; padding: 5px 10px 5px 20px; border-radius: 0; color: var(--color-ink); text-decoration: none; font-size: .9rem; }
 #nav a:hover { background: var(--color-paper-2); }
-#nav a.on { background: var(--color-accent); color: var(--color-accent-ink); }
+#nav a.on { background: var(--color-paper-2); color: var(--color-ink); box-shadow: inset 3px 0 0 var(--color-accent); font-weight: 600; }
 #nav a .ct { opacity: .7; font-size: .78rem; }
 #nav .dot { color: var(--color-mark); }
 #main { padding: 20px 24px 80px; max-width: 1000px; }
 .note { margin: 0 0 14px; color: var(--color-muted); max-width: 70ch; }
 .tools { display: flex; gap: 8px; align-items: center; margin: 12px 0; flex-wrap: wrap; position: sticky; top: 52px; background: var(--color-paper); padding: 8px 0; z-index: 5; }
 .tools input { flex: 1; min-width: 180px; }
-input, textarea, select { font: inherit; font-size: .92rem; color: var(--color-ink); background: var(--color-paper-3); border: 1px solid var(--color-rule); border-radius: 6px; padding: 6px 8px; width: 100%; }
+input, textarea, select { font: inherit; font-size: .92rem; color: var(--color-ink); background: var(--color-paper-3); border: 1px solid var(--color-rule); border-radius: 0; padding: 6px 8px; width: 100%; }
 input:focus, textarea:focus, select:focus { outline: 2px solid var(--color-focus); outline-offset: -1px; }
 textarea { resize: vertical; min-height: 2.4em; }
 input[type=checkbox], input[type=radio] { width: auto; }
 .items { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
-.items > li { border: 1px solid var(--color-rule); border-radius: 8px; background: var(--color-paper-3); }
-.items > li.open { border-color: var(--color-accent); }
+.items > li { border: 1px solid var(--color-rule); border-radius: 0; background: var(--color-paper-3); }
+.items > li.open { border-color: var(--color-accent); box-shadow: inset 3px 0 0 var(--color-accent); }
 .row { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 3.2em 1fr auto; gap: 10px; width: 100%; padding: 9px 12px; cursor: pointer; align-items: baseline; }
 .row:focus-visible { outline: 2px solid var(--color-focus); }
 .row .n { color: var(--color-muted); font-size: .8rem; }
@@ -57,14 +58,14 @@ input[type=checkbox], input[type=radio] { width: auto; }
 .checks label { font-weight: 400; display: inline-flex; gap: 5px; align-items: center; font-size: .9rem; }
 .checks .stale { color: var(--color-error); }
 .bad { border-color: var(--color-error) !important; }
-dialog { border: 1px solid var(--color-rule); border-radius: 10px; background: var(--color-paper-3); color: var(--color-ink); max-width: 640px; width: calc(100% - 32px); padding: 0; }
+dialog { border: 1px solid var(--color-rule); border-radius: 0; background: var(--color-paper-3); color: var(--color-ink); max-width: 640px; width: calc(100% - 32px); padding: 0; }
 dialog::backdrop { background: rgb(0 0 0 / .45); }
 #dlgbody { padding: 20px 22px; }
 #dlgbody h2 { margin: 0 0 10px; font-size: 1.15rem; }
 #dlgbody ol { padding-left: 20px; }
 #dlgbody li { margin: 4px 0; }
 .frow { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
-.filecard { border: 1px solid var(--color-rule); border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
+.filecard { border: 1px solid var(--color-rule); border-radius: 0; padding: 10px 12px; margin: 8px 0; }
 .filecard .e { color: var(--color-error); font-size: .88rem; }
 .filecard .w { color: var(--color-muted); font-size: .85rem; }
 .msg { margin-top: 10px; font-size: .9rem; }
@@ -79,3 +80,8 @@ dialog::backdrop { background: rgb(0 0 0 / .45); }
   .ans { grid-template-columns: 1fr 1fr; }
   .tools { top: 0; position: static; }
 }
+.themetog { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--color-rule); background: transparent; color: var(--color-ink-2); cursor: pointer; }
+.themetog:hover { color: var(--color-accent); border-color: var(--color-accent); }
+.themetog .ic-sun { display: none; }
+[data-theme="dark"] .themetog .ic-sun { display: block; } [data-theme="dark"] .themetog .ic-moon { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .themetog .ic-sun { display: block; } :root:not([data-theme]) .themetog .ic-moon { display: none; } }

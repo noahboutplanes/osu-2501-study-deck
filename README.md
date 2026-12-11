@@ -18,7 +18,12 @@ This is a study aid only. Your instructor, the current OSU documents, current ch
 
 ## Editing the look
 
-`app.css` styles both pages. Colours, type sizes and spacing are named in `tokens.css`, with the dark-mode values at the bottom; `base.css` holds the shared defaults.
+The study deck and the editor follow an Ohio State-inspired look: scarlet (#BA0C2F) and gray, serif headings (Source Serif 4) and a clean sans for body text (Source Sans 3). This is an unofficial student site, so it uses no OSU logos, Block O or wordmarks.
+
+- `tokens.css`: colours, type and spacing. The light-mode values are at the top and the dark-mode values are at the bottom.
+- `base.css`: shared defaults. `app.css`: the study deck. `edit/editor.css`: the editor.
+- `theme.js`: the light/dark switch in the top bar. It follows the device's setting until someone presses it, then remembers their choice in the browser (`osu.theme` in localStorage).
+- **Rare Air keeps its own pixel look.** It loads `rare-air-base.css` (a frozen copy of the older deck styles) plus `rare-air.css`, so changes to the files above don't touch it.
 
 ## Editing content
 
