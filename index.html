@@ -112,249 +112,20 @@
 <p class="note">Study aid only. Your instructor, the current OSU Procedures Manual, the airplane’s POH and the FAA documents are the authority. Progress saves in this browser only.</p>
 </main>
 
-<script src="courses/2101.js"></script>
-<script src="courses/2102.js"></script>
-<script src="courses/3101.js"></script>
-<script src="courses/4101.js"></script>
-<script src="courses/4102.js"></script>
-<script src="courses/4301.js"></script>
+<script src="data/site.js"></script>
+<script src="report.js"></script>
+<script src="data/courses.js"></script>
+<script src="data/practice-area.js"></script>
+<script>(window.COURSE_LIST||[]).forEach(c=>{if(c.content)document.write('<script src="courses/'+c.id+'.js"><\/script>')})</script>
 <script>
 {
-const CARDS=[
-// d: deck, q: prompt, a: answer, r: reference
-["Speeds","VX in the C172S?","<b>62 KIAS</b>","POH / OSU data sheet"],
-["Speeds","VY in the C172S?","<b>74 KIAS</b>","POH"],
-["Speeds","VR (rotation) in the C172S?","<b>55 KIAS</b>","OSU data sheet"],
-["Speeds","Best glide (VG)?","<b>68 KIAS</b>","POH Sec. 3"],
-["Speeds","VA at 2,550 / 2,200 / 1,900 lb?","<b>105 / 98 / 90 KIAS</b>. It drops as weight drops.","POH Sec. 2"],
-["Speeds","VNO and VNE?","VNO <b>129</b>, VNE <b>163</b> KIAS","POH Sec. 2"],
-["Speeds","VFE flaps 10° and flaps 10° to full?","<b>110</b> and <b>85</b> KIAS","POH Sec. 2"],
-["Speeds","White arc range and what each end means?","<b>40 to 85</b>. Bottom = VSO at max weight, landing config. Top = VFE full flaps.","POH Fig. 2-2"],
-["Speeds","Green arc range and what each end means?","<b>48 to 129</b>. Bottom = VS1 at max weight, forward CG, flaps up. Top = VNO.","POH Fig. 2-2"],
-["Speeds","OSU VREF for the C172S, and its tolerance?","<b>61 KIAS</b>, +10 / −0. Below VREF is an unstabilized approach.","OSU PM Sec. 13"],
-["Speeds","OSU no-flap final approach speed?","<b>No less than VREF + 5 = 66 KIAS</b>. POH: add 9 KIAS, expect 35% longer landing.","OSU PM Sec. 13; POH Fig. 5-11"],
-["Speeds","OSU max airspeed in the 172?","<b>140 KIAS</b> unless an emergency or maneuver exemption","OSU PM Sec. 5"],
-["Speeds","Recommended steep turn entry speed (OSU)?","<b>95 KIAS</b>","OSU data sheet"],
-["Speeds","Engine failure after takeoff speed, flaps up / down?","<b>70 / 65 KIAS</b>","OSU data sheet"],
-["Speeds","Downwind, base and final speeds in the OSU normal pattern?","Downwind after abeam: <b>VREF+20 (81)</b>. Base: <b>VREF+10 (71)</b>. Final: <b>VREF +10/−0 (61 to 71)</b>.","OSU PM Sec. 13"],
-["Aircraft","Max takeoff weight, normal and utility?","<b>2,550 lb</b> normal, <b>2,200 lb</b> utility (rear seat and baggage empty)","POH Sec. 2"],
-["Aircraft","Max ramp weight (normal)?","<b>2,558 lb</b>","POH Sec. 2"],
-["Aircraft","Fuel total and usable?","<b>56 gal total, 53 usable</b>","POH Sec. 1"],
-["Aircraft","Oil capacity and OSU minimum for flight?","<b>8 qt</b> capacity, OSU minimum <b>6 qt</b> indicated","OSU data sheet"],
-["Aircraft","Engine?","Lycoming <b>IO-360-L2A</b>, 180 hp at 2,700 RPM, fuel-injected, fixed-pitch prop","POH Sec. 1"],
-["Aircraft","Load factor limits, normal category?","<b>+3.8 / −1.52 g</b> flaps up, <b>+3.0 g</b> flaps full","POH Sec. 2"],
-["Aircraft","Load factor limits, utility category?","<b>+4.4 / −1.76 g</b> flaps up, <b>+3.0 g</b> flaps full","POH Sec. 2"],
-["Aircraft","Max demonstrated crosswind? Is it limiting?","<b>15 kt</b>. Demonstrated, not a limitation.","POH Sec. 4"],
-["Aircraft","Baggage limits?","Area 1 <b>120 lb</b>, Area 2 <b>50 lb</b>, combined <b>120 lb</b>","POH / OSU data sheet"],
-["Aircraft","Electrical system basics?","<b>28 V</b> system, <b>60 A</b> alternator, 24 V main battery, 24 V standby battery for the essential bus","POH Sec. 7"],
-["Aircraft","What powers the standby attitude indicator in the G1000 172S? Normal reading?","Engine-driven <b>vacuum pump</b>, <b>4.5 to 5.5 in. Hg</b>","POH Fig. 2-3"],
-["Aircraft","Service ceiling?","<b>14,000 ft</b>","POH Sec. 1"],
-["Aircraft","Standard vs basic empty weight?","Standard: airplane + unusable fuel + full operating fluids + full oil. <b>Basic = standard + optional equipment.</b>","POH Sec. 1"],
-["Regs","Documents a private pilot must carry?","<b>Pilot certificate, medical (or BasicMed docs + license), government photo ID</b>","61.3"],
-["Regs","Third-class medical duration?","<b>60 calendar months</b> under 40, <b>24</b> at 40 and over","61.23(d)"],
-["Regs","First-class medical, age 40+: how long for each privilege level?","1st class <b>6 mo</b>, 2nd class <b>12 mo</b>, 3rd class <b>24 mo</b>","61.23(d)"],
-["Regs","BasicMed aircraft and operating limits?","<b>7 occupants, 12,500 lb MTOW, ≤18,000 MSL, ≤250 KIAS</b>, not for hire. CMEC every 48 mo, course every 24 mo.","61.113(i); FAA 2024"],
-["Regs","Flight review interval and content?","Every <b>24 calendar months</b>: 1 hr ground + 1 hr flight","61.56"],
-["Regs","Passenger currency, day and night?","<b>3 takeoffs and landings in 90 days</b>; night: 3 to a <b>full stop</b> between 1 hr after sunset and 1 hr before sunrise","61.57"],
-["Regs","Three definitions of night?","Logging: <b>end to start of civil twilight</b>. Position lights: <b>sunset to sunrise</b>. Passenger currency: <b>1 hr after sunset to 1 hr before sunrise</b>.","1.1; 91.209; 61.57"],
-["Regs","Alcohol rule?","<b>8 hours</b> bottle to throttle, <b>BAC under 0.04</b>, not under the influence","91.17"],
-["Regs","Change of address deadline?","<b>30 days</b>","61.60"],
-["Regs","Preflight action memory aid?","<b>NWKRAFT</b>: NOTAMs, Weather, Known delays, Runway lengths, Alternatives, Fuel, Takeoff and landing data","91.103"],
-["Regs","Required documents on board?","<b>ARROW</b>: Airworthiness cert, Registration, Radio license (international only), Operating limitations, Weight and balance","91.203; 91.9"],
-["Regs","How long is aircraft registration valid?","<b>7 years</b>","47.40"],
-["Regs","Required inspections memory aid?","<b>AV1ATE</b>: Annual, VOR (30 days, IFR), 100-hour, Altimeter/static (24 mo), Transponder (24 mo), ELT (12 mo)","91.409–91.413; 91.171; 91.207"],
-["Regs","When can a 100-hour be exceeded?","By up to <b>10 hours</b> to reach a place to do it; the excess counts toward the next one","91.409(b)"],
-["Regs","ELT battery replacement rule?","After <b>1 cumulative hour</b> of use or <b>50% of useful life</b>","91.207(c)"],
-["Regs","When is an ELT not required for training?","Training flights entirely <b>within 50 nm</b> of the departure airport","91.207(f)(3)"],
-["Regs","VFR day equipment memory aid?","<b>ATOMATOFLAMES</b>","91.205(b)"],
-["Regs","VFR night equipment add-on?","<b>FLAPS</b>: Fuses, Landing light (for hire), Anticollision, Position lights, Source of power","91.205(c)"],
-["Regs","Inop equipment with no MEL: what makes it OK?","Not required by <b>type cert/equipment list/KOEL, 91.205 or other rule, or an AD</b>; then <b>removed or deactivated and placarded</b>, and judged not a hazard","91.213(d)"],
-["Regs","FAR fuel reserves, VFR day and night?","<b>30 min</b> day, <b>45 min</b> night at normal cruise","91.151"],
-["Regs","Supplemental oxygen rule?","Crew: above <b>12,500 for over 30 min</b>; above <b>14,000 always</b>. Passengers offered above <b>15,000</b>.","91.211"],
-["Regs","VFR cruising altitudes above 3,000 AGL?","Magnetic course <b>0–179: odd thousands + 500</b>; <b>180–359: even + 500</b>","91.159"],
-["Airspace","Class C and D VFR minimums?","<b>3 SM, 500 below, 1,000 above, 2,000 horizontal</b>","91.155"],
-["Airspace","Class B VFR minimums?","<b>3 SM, clear of clouds</b>","91.155"],
-["Airspace","Class E at or above 10,000 MSL?","<b>5 SM, 1,000 below, 1,000 above, 1 SM horizontal</b>","91.155"],
-["Airspace","Class G at or below 1,200 AGL, day?","<b>1 SM, clear of clouds</b>","91.155"],
-["Airspace","Special VFR minimums?","<b>1 SM, clear of clouds</b>; at night needs an instrument rating and IFR airplane","91.157"],
-["Airspace","Class C dimensions?","Core <b>5 nm, surface to 4,000 AGL</b>; shelf <b>10 nm, 1,200 to 4,000 AGL</b>","AIM 3-2-4"],
-["Airspace","Class C and D entry requirement?","<b>Two-way radio communication established</b>: ATC responds with your callsign","91.129; 91.130"],
-["Airspace","Class B entry requirement?","An explicit <b>\"cleared into the Class Bravo\"</b>","91.131"],
-["Airspace","Speed limits under 10,000 and near C/D airports?","<b>250 KIAS</b> below 10,000 MSL; <b>200 KIAS</b> at or below 2,500 AGL within 4 nm of a C or D primary airport, and under a B shelf","91.117"],
-["Airspace","MOA: can you fly through VFR?","<b>Yes</b>, with caution. Request traffic advisories.","AIM 3-4-5"],
-["Weather","AIRMET Sierra, Tango, Zulu?","Sierra: <b>IFR and mountain obscuration</b>. Tango: <b>mod turbulence, sfc winds 30 kt+, LLWS</b>. Zulu: <b>mod icing, freezing levels</b>.","AC 00-45H"],
-["Weather","Convective SIGMET criteria?","Severe or embedded TS, lines, <b>40%+ of 3,000 sq mi</b>, tornadoes, <b>hail ¾ in.+</b>, <b>gusts 50 kt+</b>","AC 00-45H"],
-["Weather","Base vs composite reflectivity?","Base = <b>lowest tilt only</b>. Composite = <b>strongest return from all tilts</b>.","AC 00-45H"],
-["Weather","Standard lapse rate?","<b>2 °C (3.5 °F) per 1,000 ft</b>","PHAK 12"],
-["Weather","Estimate cloud base from temp and dew point?","Spread °C ÷ 2.5 × 1,000 = <b>base in ft AGL</b>","PHAK 12"],
-["Weather","Air flow around a high and a low (N. Hemisphere)?","High: <b>clockwise, outward, sinking</b>, fair. Low: <b>counterclockwise, inward, rising</b>, clouds.","PHAK 12"],
-["Weather","TAF coverage?","<b>5 SM</b> around the airport, 24 or 30 hr, issued 4×/day","AC 00-45H"],
-["Weather","Observation, analysis or forecast: METAR, surface analysis, TAF?","METAR = <b>observation</b>; surface analysis = <b>analysis</b>; TAF = <b>forecast</b>","AC 00-45H"],
-["OSU","OSU VFR minimums, dual vs solo?","Vis <b>3 / 5 SM</b>. Ceiling local <b>1,500</b>, XC <b>2,500 AGL</b> (forecast 2 hr past ETA). Max wind <b>30 / 20 kt</b>.","OSU PM Sec. 5"],
-["OSU","2501 solo max crosswind?","<b>10 kt</b>","OSU PM Sec. 5"],
-["OSU","OSU fuel reserves?","Local: <b>1 hr</b> cruise reserve at all times. XC: <b>2 hr</b> at every landing point.","OSU PM Sec. 5"],
-["OSU","OSU max cruise power on XC?","<b>70% or 2,650 RPM</b>, whichever is lower","OSU PM Sec. 5"],
-["OSU","OSU minimum runway length?","Takeoff or landing <b>2,900 ft</b>; stop-and-go <b>4,000 ft</b>","OSU PM Sec. 5"],
-["OSU","OSU training limits for pitch, bank, altitude?","Pitch <b>+30° / −20°</b>, bank <b>60°</b>, max training altitude <b>10,500 MSL</b>","OSU PM Sec. 5"],
-["OSU","XC more than 100 nm from KOSU needs?","Approval from the <b>Director, Chief or Assistant Chief Instructor</b>","OSU PM Sec. 5"],
-["OSU","Positive exchange of controls?","\"You have the controls.\" / \"I have the controls.\" / \"<b>Your controls.</b>\"","OSU PM Sec. 5"],
-["OSU","Minimum altitude for slow flight, power-on and power-off stalls? Accelerated stalls?","<b>2,000 ft AGL</b>; accelerated stalls <b>3,000 ft AGL</b>","OSU PM Sec. 9"],
-["Aero","Stall speed multiplier at 45° and 60° of bank?","<b>1.19× at 45°</b> (1.41 g), <b>1.41× at 60°</b> (2 g)","PHAK 5"],
-["Aero","Effect of forward vs aft CG?","Forward: <b>higher stall speed, more stable</b>, harder flare. Aft: <b>less stable, harder stall/spin recovery</b>.","PHAK 5, 10"],
-["Aero","Detonation: cause and fix?","Too-low fuel grade, lean at high power, high CHT. <b>Enrich, reduce power, lower the nose</b>.","PHAK 7"],
-["Aero","Collision course cue?","<b>No relative motion</b> in the windscreen; it only grows larger","AC 90-48"],
-["Aero","Flaps do what?","Increase <b>lift and drag</b>, lower stall speed, allow steeper approach without more speed","AFH 9"],
-["Aero","Short-field takeoff chart wind corrections?","<b>−10% per 9 kt headwind</b>; tailwind up to 10 kt <b>+10% per 2 kt</b>; dry grass <b>+15% of ground roll</b>","POH Fig. 5-5"],
-["Aero","High-DA run-up for a short-field takeoff?","Above <b>3,000 ft PA</b>, lean for <b>max RPM</b> at a full-throttle static run-up","POH Fig. 5-5"],
-["Human","IMSAFE?","<b>Illness, Medication, Stress, Alcohol, Fatigue, Emotion/Eating</b>","AIM 8-1-1"],
-["Human","Five hazardous attitudes and antidotes?","Anti-authority: <b>follow the rules</b>. Impulsivity: <b>not so fast</b>. Invulnerability: <b>it could happen to me</b>. Macho: <b>taking chances is foolish</b>. Resignation: <b>I'm not helpless</b>.","PHAK 2"],
-["Human","Four types of hypoxia?","<b>Hypoxic</b> (altitude), <b>hypemic</b> (CO), <b>stagnant</b> (circulation), <b>histotoxic</b> (alcohol, drugs)","PHAK 17"],
-["Human","Scuba before flying?","Up to 8,000 ft: <b>12 hr</b> after a no-decompression dive. Above 8,000 or after a controlled-ascent dive: <b>24 hr</b>.","AIM 8-1-2"],
-["Human","Lost procedures, the 5 Cs?","<b>Climb, Communicate, Confess, Comply, Conserve</b>","AFH 16"],
-// Block 2
-["Block 2","Latitude vs longitude lines?","Latitude: <b>parallels, N/S of the equator, 0–90°</b>. Longitude: <b>meridians, E/W of Greenwich, 0–180°</b>, converge at the poles. 1° = 60′; 1′ of latitude = <b>1 nm</b>.","PHAK 16; Chart User's Guide"],
-["Block 2","Signs of an alternator failure in the G1000 172S?","<b>LOW VOLTS</b> annunciator, <b>negative (discharge) battery amps</b>, bus voltage falling. Overvoltage shows <b>HIGH VOLTS</b>.","POH Sec. 3"],
-["Block 2","Effects of applying carb heat (carbureted engines)?","Warmer, less dense air <b>enriches the mixture</b> and <b>drops RPM</b>. If ice was present, RPM drops then <b>rises</b> as it melts. The 172S is fuel-injected: no carb heat.","PHAK 7"],
-["Block 2","Priority order in an in-flight engine failure?","<b>Aviate</b> (best glide 68), <b>navigate</b> (pick a field), <b>communicate</b>. Then the restart checklist if altitude allows.","POH Sec. 3"],
-["Block 2","C172S engine restart flow?","Airspeed <b>68</b>, fuel shutoff <b>ON</b>, selector <b>BOTH</b>, fuel pump <b>ON</b>, mixture <b>RICH</b>, mags <b>BOTH</b> (START if prop stopped)","POH Sec. 3"],
-["Block 2","Temperature profile that produces freezing rain?","A <b>warm layer (above 0 °C) aloft over a below-freezing layer</b> near the surface. Ice pellets mean freezing rain above you.","PHAK 12"],
-["Block 2","DECIDE model?","<b>Detect, Estimate, Choose, Identify, Do, Evaluate</b>","PHAK 2"],
-["Block 2","Name common operational pitfalls.","Peer pressure, mindset, <b>get-there-itis</b>, duck-under, <b>scud running</b>, VFR into IMC, getting behind the airplane, low fuel reserves, skipping checklists","PHAK 2"],
-["Block 2","Define situational awareness.","Accurate perception and understanding of <b>all factors affecting the flight</b> (pilot, aircraft, environment, operation) before, during and after it. Lost to fatigue, stress, overload, complacency.","PHAK 2"],
-["Block 2","Position lights: when required and colors?","<b>Sunset to sunrise</b>. <b>Red left</b> wingtip, <b>green right</b>, <b>white tail</b>.","91.209"],
-["Block 2","At night you see a red light on your right. What is it doing?","It's <b>crossing from right to left</b> ahead of you. It's on your right, so <b>it has right-of-way</b>. Red and green together = head-on. White only = moving away.","AFH 10"],
-["Block 2","Pilot-controlled lighting clicks?","<b>7 clicks in 5 sec = high</b>, <b>5 = medium</b>, <b>3 = low</b>. Start with 7 to reset.","AIM 2-1"],
-["Block 2","FAA recommendation for oxygen at night?","Use supplemental O2 above <b>5,000 ft at night</b> (10,000 ft by day) for best vision","AIM 8-1-2"],
-["Block 2","Dark adaptation time?","About <b>30 min</b> for rods; red light helps keep it","AIM 8-1-6"],
-["Block 2","Hyperventilation cause, symptoms, fix?","Breathing too fast from <b>stress or anxiety</b>. Tingling, lightheadedness, vision changes. <b>Slow breathing, talk aloud, breathe into a bag</b>.","PHAK 17"],
-["Block 2","Physiological effects of alcohol?","Impairs judgment and coordination, causes <b>histotoxic hypoxia</b>, worse at altitude. One drink is detectable for <b>at least 3 hours</b>.","PHAK 17"],
-["Block 2","Minimum safe altitudes, congested area?","<b>1,000 ft above the highest obstacle within 2,000 ft</b> horizontally","91.119(b)"],
-["Block 2","Minimum safe altitudes, other than congested?","<b>500 ft above the surface</b>. Over open water or sparse areas: no closer than <b>500 ft to any person, vessel, vehicle or structure</b>. Anywhere: high enough for an <b>emergency landing without undue hazard</b>.","91.119(a),(c)"],
-// Block 3
-["Block 3","Two conditions needed for a spin?","The wing is <b>stalled</b> and the airplane is <b>yawing</b> (uncoordinated)","AFH 5"],
-["Block 3","Phases of a spin?","<b>Entry, incipient, developed, recovery</b>","AFH 5"],
-["Block 3","Spin recovery (PARE)?","<b>Power idle, Ailerons neutral, Rudder full opposite, Elevator briskly forward</b>; neutralize rudder when rotation stops, recover from the dive","AFH 5; POH Sec. 4"],
-["Block 3","Effect of aft CG on spin recovery?","Flatter spin, <b>harder or impossible recovery</b>. Spins in the 172S only in <b>utility category</b>.","AFH 5; POH Sec. 2"],
-["Block 3","What is ground effect?","Within about <b>one wingspan</b> of the ground, wingtip vortices and downwash shrink, so <b>induced drag drops</b>. The airplane floats on landing and can lift off below its climb speed.","PHAK 5"],
-["Block 3","Wake turbulence is strongest when the generating airplane is?","<b>Heavy, clean and slow</b>","PHAK 5"],
-["Block 3","How do vortices move?","Sink about <b>300–500 fpm</b>, level off <b>500–900 ft below</b> the flight path. A light quartering tailwind keeps them in the touchdown zone.","AIM 7-4"],
-["Block 3","Wake avoidance behind a landing heavy?","Stay <b>above its flight path</b> and <b>land beyond its touchdown point</b>. Departing behind one: <b>rotate before its rotation point</b> and climb above its path.","AIM 7-4"],
-["Block 3","C172S towing limit?","Nose gear no more than <b>30° either side</b> of center; remove the rudder lock","POH Sec. 8"],
-["Block 3","C172S recommended leaning?","Lean to <b>peak EGT on the first-peaking cylinder</b>, then enrich to <b>50 °F rich of peak</b> (Recommended Lean). <b>Full rich above 75%</b> power.","POH Sec. 4"],
-["Block 3","Vacuum pump failure in a steam-gauge 172 (R)?","<b>Attitude and heading indicators</b> slowly fail; turn coordinator (electric) still works. In the G1000 172S only the <b>standby attitude</b> is affected.","172R POH Sec. 7"],
-["Block 3","Reading a three-pointer altimeter?","Short hand <b>10,000s</b>, medium <b>1,000s</b>, long <b>100s</b>","PHAK 8"],
-["Block 3","Nose-high unusual attitude recovery?","<b>Add power, lower the nose, level the wings</b>","AFH 18"],
-["Block 3","Nose-low unusual attitude recovery?","<b>Reduce power, level the wings, gently raise the nose</b>","AFH 18"],
-["Block 3","Climb gradient to rate of climb?","ROC (fpm) = <b>gradient (ft/nm) × GS (kt) ÷ 60</b>","Instrument Procedures Handbook App. B"],
-["Block 3","Range on the E6-B?","<b>Endurance (fuel ÷ burn) × groundspeed</b>","E6-B manual"],
-["Block 3","Normal and utility load factors under the old Part 23 (23.337)?","Normal <b>+3.8 / −1.52</b>; utility <b>+4.4 / −1.76</b>; acrobatic <b>+6.0 / −3.0</b>. Negative = 0.4× (0.5× acrobatic). Part 23 was rewritten in 2017; the 172S was certified to these.","Former 23.337"],
-["Block 3","What time must be logged?","Time used to meet requirements for a <b>certificate, rating, flight review or recency</b>","61.51(a)"],
-["Block 3","When can a private pilot log PIC time?","As <b>sole manipulator</b> of an aircraft they're rated for, or as <b>sole occupant</b>","61.51(e)"],
-["Block 3","Tailwheel PIC requirement?","Endorsement after training in <b>normal and crosswind takeoffs and landings, wheel landings, go-arounds</b>","61.31(i)"],
-["Block 3","Cloud base from °F spread?","Spread °F <b>÷ 4.4 × 1,000</b> = base AGL","PHAK 12"],
-["Block 3","Pressure altitude formula?","<b>(29.92 − altimeter setting) × 1,000 + field elevation</b>","PHAK 8"]
-].map(([d,q,a,r],i)=>({id:"c"+i,d,q,a,r}));
-
-const QUIZ=[
-{t:"mc",d:"Regs",q:"You are 42 with a third-class medical issued March 10, 2025. When does it expire for private pilot privileges?",o:["March 31, 2027","March 10, 2027","March 31, 2030","March 31, 2026"],a:0,e:"Age 40+ gets 24 calendar months, ending the last day of the month."},
-{t:"mc",d:"Regs",q:"An OSU 172S has 96.0 hr since its last 100-hour. You plan a 5-hr XC. What's true?",o:["You can go; 10-hr overflight is fine for any flight","You cannot complete the trip; the 10-hr allowance is only to reach a place to do the inspection","No problem, 100-hour only applies to charter","Only the annual matters"],a:1,e:"91.409(b): the 10 hr may only be used to reach a place where the inspection can be done."},
-{t:"mc",d:"Airspace",q:"Day VFR at 3,500 MSL in Class E. Required visibility and cloud clearance?",o:["1 SM, clear of clouds","3 SM; 500 below, 1,000 above, 2,000 horizontal","5 SM; 1,000 / 1,000 / 1 SM","3 SM, clear of clouds"],a:1,e:"Class E below 10,000 MSL: 3 SM, 500/1,000/2,000."},
-{t:"mc",d:"Weather",q:"Which product would warn you of moderate icing?",o:["AIRMET Sierra","AIRMET Tango","AIRMET Zulu","Convective SIGMET"],a:2,e:"Zulu = icing and freezing levels. Severe icing would be a SIGMET."},
-{t:"mc",d:"Aero",q:"In a level 60° bank turn, the C172S (VS1 48 KIAS) stalls at about:",o:["48 KIAS","57 KIAS","68 KIAS","96 KIAS"],a:2,e:"2 g; stall speed × √2 ≈ 1.41 × 48 ≈ 68."},
-{t:"mc",d:"Aircraft",q:"Why does VA decrease as weight decreases?",o:["The engine makes less power","A lighter airplane reaches critical AOA at a lower speed for the same load, so it can be overstressed at lower speeds","The CG moves aft","The POH is conservative"],a:1,e:"At lower weight, a full control deflection produces more g before stalling, so VA drops."},
-{t:"mc",d:"OSU",q:"You're solo on an XC. Destination TAF shows ceilings 2,200 BKN an hour after your ETA. OSU go/no-go?",o:["Go, VFR is 1,000 and 3","Go, solo XC minimum is 1,500","No-go: OSU XC minimum is 2,500 AGL forecast for 2 hr after ETA","Go if you file a flight plan"],a:2,e:"OSU PM: XC ceiling 2,500 AGL forecast to remain 2 hr after ETA at all route stations."},
-{t:"mc",d:"Regs",q:"A required ELT was removed for repair. How long can you fly without it?",o:["Not at all","Up to 90 days, with a placard and a logbook entry","30 days","Only within 25 nm"],a:1,e:"91.207(f)(10)."},
-{t:"mc",d:"Weather",q:"Which is an observation, not a forecast?",o:["TAF","GFA forecast panel","PIREP","Low-level prog chart"],a:2,e:"PIREPs, METARs and radar are observations."},
-{t:"mc",d:"Airspace",q:"Approaching Class C, the controller says \"Aircraft calling Columbus Approach, stand by.\" Can you enter?",o:["Yes, two-way contact is established","No, your callsign wasn't used","Yes, if below 2,500 AGL","Only with flight following"],a:1,e:"Entry needs ATC to respond with your callsign."},
-{t:"fill",d:"Speeds",q:"VY in the C172S is ___ KIAS.",a:["74"],e:"POH: VY 74 KIAS at sea level."},
-{t:"fill",d:"Speeds",q:"OSU VREF for the C172S is ___ KIAS.",a:["61"],e:"OSU PM Sec. 13."},
-{t:"fill",d:"Aircraft",q:"Usable fuel in the C172S is ___ gallons.",a:["53"],e:"56 total, 53 usable."},
-{t:"fill",d:"Regs",q:"Flight review: every ___ calendar months.",a:["24"],e:"61.56."},
-{t:"fill",d:"OSU",q:"OSU cross-country flights need ___ hours of cruise reserve at every landing point.",a:["2","two"],e:"OSU PM Sec. 5. Local flights: 1 hr."},
-{t:"fill",d:"Weather",q:"Standard lapse rate is ___ °C per 1,000 ft.",a:["2","2.0","two"],e:"3.5 °F per 1,000 ft."},
-{t:"fill",d:"Aero",q:"Short-field takeoff distances decrease 10% for each ___ knots of headwind.",a:["9","nine"],e:"POH Fig. 5-5 note."},
-{t:"fill",d:"Airspace",q:"Below 10,000 MSL the speed limit is ___ KIAS.",a:["250"],e:"91.117(a)."},
-{t:"frq",d:"Regs",q:"The fuel gauge for the left tank reads zero on preflight. Walk through whether you can fly.",k:["Fuel gauge is required equipment under 91.205(b) (the F in ATOMATOFLAMES)","So 91.213(d) does not allow deferring it","Airplane is unairworthy until repaired, or a special flight permit","At OSU: squawk it through dispatch; only maintenance and the chief instructors handle it"],e:"Required equipment can't be placarded inop."},
-{t:"frq",d:"Weather",q:"Brief me on how you'd make a go/no-go decision for an XC tomorrow afternoon.",k:["Formal briefing from Flight Service with the tail number (OSU)","METARs, TAFs, GFA, AIRMET/SIGMETs, PIREPs, winds aloft, NOTAMs/TFRs","Compare to OSU minimums: 2,500 ceiling, 3 or 5 SM, wind and crosswind limits, 2 hr past ETA","Personal minimums and PAVE; plan an alternate"],e:"Tie every product back to a decision."},
-{t:"frq",d:"Aero",q:"Explain why stall speed increases in a steep turn.",k:["Lift must support weight and provide the turning force","Load factor = 1 ÷ cos(bank), 2 g at 60°","Higher AOA needed at a given speed, so critical AOA comes at a higher speed","Stall speed rises with √load factor (1.41× at 60°)"],e:"The wing stalls at the same AOA, just at a higher airspeed."},
-{t:"frq",d:"Human",q:"You feel tingly and lightheaded at 5,500 ft on a stressful XC. What's happening and what do you do?",k:["Likely hyperventilation (stress), not hypoxia at that altitude","Slow the breathing rate, talk out loud, breathe into a bag","Consider CO: heat off, vents open if any doubt","Land if it doesn't resolve"],e:"Symptoms overlap with hypoxia. Altitude and context point to hyperventilation."},
-{t:"mc",d:"Block 2",q:"At night you see a steady green light at your 10 o'clock that stays fixed on the windscreen. What's happening?",o:["It's moving away from you","It's converging from your left on a collision course; you have right-of-way but must still avoid","It's head-on","It's crossing right to left behind you"],a:1,e:"Green is its right wingtip, so it's crossing left to right. No relative motion means collision course. It's on your left, so it should give way (91.113), but see and avoid still applies."},
-{t:"mc",d:"Block 2",q:"Which comes first when the engine quits at 3,000 AGL?",o:["Mayday on 121.5","Pitch for 68 KIAS","Fuel selector BOTH","Squawk 7700"],a:1,e:"Aviate first: best glide."},
-{t:"mc",d:"Block 3",q:"Departing behind a heavy that just took off. Where should you rotate?",o:["After its rotation point","Before its rotation point, and climb above its path","Wait 1 minute, then anywhere","Same point, but faster"],a:1,e:"AIM 7-4: lift off before its rotation point and stay above its path."},
-{t:"mc",d:"Block 3",q:"Field elevation 900 ft, altimeter 30.12. Pressure altitude?",o:["700 ft","1,100 ft","900 ft","1,200 ft"],a:0,e:"(29.92 − 30.12) × 1,000 = −200; 900 − 200 = 700 ft."},
-{t:"fill",d:"Block 3",q:"Temp 68 °F, dew point 46 °F. Estimated cloud base is ___ ft AGL.",a:["5000","5,000"],e:"Spread 22 °F ÷ 4.4 = 5 → 5,000 ft."},
-{t:"fill",d:"Block 3",q:"Required climb gradient 400 ft/nm at 90 kt GS. Rate of climb = ___ fpm.",a:["600"],e:"400 × 90 ÷ 60 = 600 fpm."},
-{t:"fill",d:"Block 2",q:"In a congested area you must stay ___ ft above the highest obstacle within 2,000 ft.",a:["1000","1,000"],e:"91.119(b)."},
-{t:"frq",d:"Block 3",q:"Explain the aerodynamics of a spin and how you recover in the 172S.",k:["Needs a stall plus yaw; one wing more stalled than the other","Phases: entry, incipient, developed, recovery","PARE: power idle, ailerons neutral, full opposite rudder, brisk forward elevator","Aft CG makes recovery harder; 172S spins only in utility category"],e:"Stage check spin awareness is a knowledge task."},
-{t:"frq",d:"OSU",q:"You're asked to divert mid-XC. Talk me through it.",k:["Decide early and turn toward the alternate right away","Heading from chart or GPS Nearest; estimate distance, GS, time, fuel","Check fuel against reserve (OSU XC: 2 hr at landing)","Tell ATC or Flight Service and amend the flight plan"],e:"FL-7 and FL-14 both evaluate diversion."}
-];
-
-const MAN=[
-{g:"Takeoffs",n:"Normal takeoff",f:[["VR","55 KIAS"],["Climb","VY 74"],["Track","Centerline to 500 AGL"]],acs:"Private ACS: VY +10/−5 KIAS; maintain centerline and directional control.",s:["Before takeoff checklist and briefing","Taxi onto the runway centerline","Smoothly apply full power","Maintain centerline with rudder","Call out engine instruments","Call out airspeed alive","Rotate at VR (55)","Maintain coordination, accelerate to VY (74)","Track extended centerline to 500 AGL","Climb check at 500 AGL"]},
-{g:"Takeoffs",n:"Short-field takeoff",f:[["Flaps","10° per POH"],["Climb","VX 62 until clear"],["Then","VY 74"]],acs:"Private ACS: VX +10/−5 until obstacle cleared, then VY +10/−5.",s:["Before takeoff checklist and briefing","Configure flaps per POH for short field","Mixture rich (above 3,000 DA: lean for max RPM)","Taxi onto centerline, use all available runway","Hold the brakes","Apply full power","Call out engine instruments","Release brakes","Call out airspeed alive","Rotate at VR","Climb at VX (62) until clear of obstacles","Accelerate to VY (74)","Positive rate, flap retraction procedure","Centerline to 500 AGL, climb check"]},
-{g:"Takeoffs",n:"Soft-field takeoff",f:[["Flaps","Per POH"],["Elevator","Full aft on taxi"],["Lift-off","Stay in ground effect"]],acs:"Private ACS: lift off at the lowest possible airspeed, stay in ground effect to VX or VY.",s:["Before takeoff checklist and briefing","Configure flaps per POH for soft field","Mixture rich (lean above 3,000 DA)","Taxi onto centerline with full aft elevator","Apply full throttle without stopping","Keep weight off the nosewheel without striking the tail","As it lifts off, lower pitch to stay in ground effect","Accelerate in ground effect to VX (obstacle) or VY","Pitch for the climb speed","Positive rate, flap retraction procedure","Climb check at 500 AGL"]},
-{g:"Takeoffs",n:"Crosswind takeoff",f:[["Start","Full aileron into wind"],["Rotate","VR, aileron held"],["Climb","Crab on centerline"]],acs:"Private ACS: wind drift correction, maintain centerline, VY +10/−5.",s:["Before takeoff checklist and briefing","Taxi onto centerline","Full aileron into the wind","Smoothly apply full power","Call out engine instruments and airspeed","Ease aileron out as speed builds","Rudder for centerline","Rotate at VR with some aileron still held","VY (or VX for short field)","Level the wings and crab into the wind","Track extended centerline to 500 AGL, climb check"]},
-{g:"Landings",n:"Crosswind landing",f:[["Long final","Crab"],["By ½ mile","Sideslip"],["Touchdown","Upwind main first"]],acs:"Private ACS: wind drift correction, no side load at touchdown, longitudinal axis aligned with centerline.",s:["Set up the approach (normal, short or soft)","Long final: crab to hold centerline","No closer than ½ mile: change to a sideslip","Rudder aligns the nose with the centerline","Bank (aileron) controls drift","Short final check","Flare, keeping the cross-controls in","Touch down upwind main first, then downwind main, then nose","More aileron into the wind as you slow","Rudder for direction, finish the landing procedure"]},
-{g:"Landings",n:"180° power-off",f:[["Abeam","Idle, glide 68"],["Threshold","VREF 61"],["Touchdown","0 to +200 ft"]],acs:"Commercial accuracy task, flown in 2501 at OSU. Touch down within 200 ft beyond the mark.",s:["Approach briefing before downwind","Before landing check before midfield","Pick the landing point and aiming point","Abeam the landing point: power idle, best glide (68)","Flaps as needed for more descent","Turn base when altitude and wind say so","Turn final when you judge it","Use flaps and pitch to reach the aiming point","Short final: cross the threshold at VREF (61)","Flare to touch down 0 to +200 ft past the point","Full stop or touch and go"]},
-{g:"Landings",n:"Normal landing",f:[["Downwind","VREF+20 (81), flaps 10°"],["Base","VREF+10 (71), flaps 20°"],["Final","61 to 71, flaps 30°"]],acs:"Private ACS: approach speed +10/−5; touch down within 400 ft beyond a specified point, on centerline.",s:["Approach briefing before downwind","Before landing check before midfield downwind","PH:Downwind","Cruise about 2,200 RPM","Abeam the landing point: power 1,500 RPM","Verify flap speed, set flaps 10°","Descend at VREF+20 (81)","At 45° to the threshold, turn base","PH:Base","Descend at VREF+10 (71)","Flaps 20° as appropriate","Turn final to roll out on centerline","PH:Final","Slow to VREF +10/−0","Flaps 30° as appropriate","Pitch and power for a 3–4° stabilized glide path","PH:Flare and rollout","Power idle, raise the nose","Hold off in ground effect as speed decays","Touch down mains first, slightly nose up","Rudder for direction, lower nosewheel before braking","Clear the runway, after landing check"]},
-{g:"Landings",n:"Short-field landing",f:[["Final","VREF 61"],["Obstacle","Verbalize 50 ft"],["Rollout","Flaps up, braking"]],acs:"Private ACS: approach speed +10/−5; touch down within 200 ft beyond the specified point, minimum float.",s:["Normal landing procedure, with these changes:","Identify and call out the actual or simulated 50 ft obstacle","On short final, hold VREF (61)","Touch down on the point with minimum float","On touchdown, retract flaps to 0°","Maintain directional control","On all three wheels, increase up elevator","Progressively increase braking as speed drops","Moderately strong braking to a stop, don't lock a wheel"]},
-{g:"Landings",n:"Soft-field landing",f:[["Final","VREF 61"],["Touchdown","+50–100 RPM"],["Rollout","Full aft, minimal brakes"]],acs:"Private ACS: touch down softly at minimum descent rate and groundspeed; keep the nosewheel light.",s:["Normal landing procedure, with these changes:","On short final, hold VREF (61)","Just before touchdown, add about 50–100 RPM","Touch down softly, nose high","Keep the elevator up during all ground ops","Hold full aft until the nose settles","Brakes minimal; friction slows you","Don't stop until at the destination, add power if needed","Leave flaps down until parked"]},
-{g:"Landings",n:"No-flap landing",f:[["Final","≥ VREF+5 (66)"],["Pattern","Extend downwind"],["Expect","Long float"]],acs:"Private ACS: forward slip and partial/no-flap ops are evaluated on stabilized approach and touchdown point.",s:["Normal landing procedure, with these changes:","Extend downwind to allow a no-flap glide","Final no slower than VREF + 5 (66)","Expect a flatter attitude and longer float","Avoid a high pitch attitude that risks a tail strike"]},
-{g:"Landings",n:"Go-around",f:[["Power","Full"],["Climb","VX or VY"],["Flaps","Retract in steps"]],acs:"Private ACS: make a timely decision, apply power, attain VY +10/−5.",s:["Decide: any variable unsatisfactory = go around","Smoothly apply full power, stay coordinated","Pitch for VX or VY as needed","Flap retraction procedure","Accelerate to VY","Tell Tower or CTAF"]},
-{g:"Air work",n:"Pre-maneuver check",f:[["Altitude","Per maneuver"],["Turns","Two 90° clearing"],["Speed","At or below VA"]],acs:"OSU PM Sec. 7. Done before every maneuver.",s:["Altitude per maneuver; pick an emergency landing spot","Two 90° clearing turns","Gas: proper tank (BOTH)","Undercarriage: fixed, verify","Mixture: full rich","Seats and belts: locked and secure","Switches: landing light ON","Airspeed: POH entry speed or at/below VA","Keep scanning for traffic"]},
-{g:"Air work",n:"Steep turns",f:[["Entry","95 KIAS"],["Bank","45° private"],["Min alt","2,000 AGL"]],acs:"Private ACS: 45° ±5°, altitude ±100 ft, airspeed ±10 KIAS, roll out ±10° of entry heading.",s:["Pre-maneuver check, at least 2,000 AGL","Level flight below POH entry speed (95) / VA","Pick an entry heading and outside reference","Roll into 45° bank, add back pressure","Adjust pitch, bank and power to hold altitude and speed","Lead rollout by about half the bank angle","Immediately roll into the opposite 360°","Roll out on the entry heading","Recover to cruise, post-maneuver check"]},
-{g:"Ground reference",n:"Rectangular course",f:[["Altitude","1,000 AGL"],["Offset","¼ to ½ mile"],["Power","Constant"]],acs:"Private ACS: altitude ±100 ft, airspeed ±10 KIAS, correct for wind.",s:["1,000 AGL, clear of obstructions, field picked for an engine failure","Pre-maneuver check","Cruise configuration; no power or config changes","Pick a rectangular field","Enter 45° to the downwind leg at 1,000 AGL","Fly ¼ to ½ mile outside the boundaries","Crab into the wind on each leg to hold the track","Steepest turn where groundspeed is highest (downwind to base)","At least one full circuit","Recover to cruise, post-maneuver check"]},
-{g:"Ground reference",n:"Turns around a point",f:[["Altitude","1,000 AGL"],["Entry","Downwind"],["Bank","Max 30°"]],acs:"Private ACS: altitude ±100 ft, airspeed ±10 KIAS, constant radius.",s:["1,000 AGL, clear area, emergency field picked","Pre-maneuver check","Cruise configuration; no power or config changes","Pick a ground reference point","Enter on the downwind at 1,000 AGL","Steepest bank on downwind (highest groundspeed)","Shallowest bank on upwind","Hold constant radius and altitude, never over 30°","Two 360° turns, exit on entry heading","Recover to cruise, post-maneuver check"]},
-{g:"Ground reference",n:"S-turns",f:[["Altitude","1,000 AGL"],["Reference","Road ⟂ to wind"],["Bank","Max 30°"]],acs:"Private ACS: altitude ±100 ft, airspeed ±10 KIAS, wings level over the road.",s:["1,000 AGL, clear area, emergency field picked","Pre-maneuver check","Cruise configuration; no power or config changes","Pick a straight road perpendicular to the wind","Enter on the downwind","After crossing the road, bank for a constant-radius half circle (steepest first)","Shallow the bank as groundspeed drops","Cross the road wings level, then reverse into an equal arc","Exit after the second 180°","Recover to cruise, post-maneuver check"]},
-{g:"Air work",n:"Slow flight",f:[["Power","1,500 RPM entry"],["Speed","5–10 kt above stall, no horn"],["Min alt","2,000 AGL"]],acs:"Private ACS: altitude ±100 ft, heading ±10°, airspeed +10/−0, bank ±10°.",s:["Pre-maneuver check, at least 2,000 AGL","Power to 1,500 RPM","Set target configuration (clean or landing)","Raise pitch to slow to best glide (68), hold altitude with power","Slowly slow to MCA, no stall horn","Stabilize: heading ±10°, altitude ±100","Climb 100–200 ft, then descend back","Two 90° turns, bank no more than 10°","On entry heading: full power","Lower pitch to hold altitude as speed builds","Flap retraction procedure","Cruise power, post-maneuver check"]},
-{g:"Air work",n:"Power-off stall",f:[["Config","Flaps full"],["Setup","Descend at VREF 61"],["Recover","Pitch, level, power"]],acs:"Private ACS: heading ±10° straight; turning bank not over 20° ±10°. Recover promptly with minimum altitude loss.",s:["Pre-maneuver check, at least 2,000 AGL","Power 1,500 RPM, hold altitude with pitch","Flaps full as speed allows","Turning stall: bank up to 20°","Slow to VREF (61), then descend at VREF","Power to idle, raise the nose to bleed speed","Increase back pressure to hold stalling attitude","Announce the stall (imminent or full)","PH:Recovery","Lower pitch to reduce AOA","Level the wings","Full power","Flap retraction procedure, accelerate to VX climb","Level off clear of simulated obstacles","Cruise power, post-maneuver check"]},
-{g:"Air work",n:"Power-on stall",f:[["Config","Flaps 0° or 10°"],["Setup","Slow to VR 55"],["Pitch","Max 30° nose up"]],acs:"Private ACS: heading ±10° straight; turning bank not over 20° ±10°. Recover promptly with minimum altitude loss.",s:["Pre-maneuver check, at least 2,000 AGL","Power 1,500 RPM, hold altitude with pitch","Verify flaps 0° or takeoff position","Turning stall: bank up to 20°","Slow to VR (55)","Full power and raise pitch together (max 30°)","Hold a pitch for steady speed decay","Increase back pressure to hold stalling attitude","Announce the stall (imminent or full)","PH:Recovery","Lower pitch to break the stall","Level the wings","Accelerate to a VX climb","Flap retraction procedure","Level off clear of simulated obstacles","Cruise power, post-maneuver check"]},
-{g:"Air work",n:"Accelerated stall",f:[["Min alt","3,000 AGL"],["Bank","45°"],["Stall","Imminent only"]],acs:"Evaluated in FL-21 at OSU. Taken to imminent stall only.",s:["Pre-maneuver check, at least 3,000 AGL","Power 1,500 RPM, hold altitude","Verify flaps up","Slow to entry speed or below VA","Roll into 45° bank","Smoothly increase back pressure, steadily raising AOA","At the imminent stall, recover:","Reduce pitch (AOA), level the wings, full power, together","Accelerate to a VX climb","Level off clear of simulated obstacles","Cruise power, post-maneuver check"]},
-{g:"Emergencies",n:"Emergency descent",f:[["Bank","45°"],["Smooth air","≤140 KIAS clean"],["Turbulent","Flaps, ≤ VFE"]],acs:"Private ACS: stay within structural limits; recover at the specified altitude. OSU: end at or above 1,000 AGL, not solo.",s:["Clear the area (pre-maneuver check unless surprise)","Mixture rich","Pick airspeed: smooth ≤140 clean; light chop ≤ VNO (129); turbulent: landing config ≤ VFE","Power to idle","Roll into a 45° bank","Lower the nose, keep positive g","Hold the target airspeed","PH:Recovery","Gently roll wings level","Gently raise the nose to cruise attitude","Add power, don't overspeed the engine","Flap retraction if used","Post-maneuver check"]},
-{g:"Emergencies",n:"Engine failure in flight",f:[["Speed","VG 68"],["Restart","Fuel, pump, mixture, mags"],["Floor","Go around by 500 AGL"]],acs:"Private ACS: establish best glide, pick a field, complete the checklist. OSU: terminates by 500 AGL, not solo.",s:["Power to idle (simulated)","Pitch for best glide, 68 KIAS","Pick a suitable landing site","Turn toward it and plan the pattern","PH:Restart (POH)","Fuel shutoff valve ON (push in)","Fuel selector BOTH","Fuel pump ON","Mixture RICH","Magnetos BOTH (START if prop stopped)","PH:If no restart","Notional: 121.5 / Mayday, squawk 7700","Notional: secure fuel and electrical, brief passengers","Flaps as needed on final","Go around at 500 AGL or when told"]}
-];
-
-const EVENTS=[
-["Block Test 1","After GL-7","Patterns, collision avoidance, FSS, turns and flaps, C172S speeds, crosswind, E6-B, performance charts, Part 1 and 91, engines, weather, W&B","80%","Flashcards: Speeds, Regs, Weather"],
-["FL-7 Progress Check","End of Block 1","Dual XC: pilotage and DR, VOR/GPS, landing more than 50 nm from KOSU, diversion, lost procedures, loss of GPS, 0.2 hr instruments","Private ACS","Quiz: OSU, Weather"],
-["Block Test 2","Before FL-14","Charts and lat/long, electrical and induction systems, engine failures, icing, ADM and SA, night lighting and regs, vision, respiration, alcohol, minimum altitudes","80%","Flashcards: Block 2"],
-["FL-14 Progress Check","End of Block 2","Dual XC plus normal/crosswind, short-field, soft-field, partial or no-flap landings","Private ACS","Maneuvers: Takeoffs, Landings"],
-["Block Test 3","Before FL-21","Spins, ground effect, load factor, wake turbulence, ground handling, leaning, service ceiling, vacuum, instruments, E6-B, performance, Part 23/61/91, altimetry","80%","Flashcards: Block 3"],
-["FL-21 Progress Check","End of Block 3","Stage check rehearsal: XC, diversion, steep turns, slow flight, power-on, power-off and accelerated stalls, emergency descent, engine failure, two malfunctions, all landings, go-around, instruments","Private ACS","Maneuvers: all"],
-["FL-22 Stage Check","End of course","Oral: 2 knowledge and 2 risk items from each Private ACS task plus OSU ground items. Flight: sample of Private ACS tasks","Oral 80%; flight to ACS","Everything"]
-];
-
-const COURSES=[
-{id:"2101",n:"Private Stage I",t:"Private Pilot Flight Laboratory (Stage I)"},
-{id:"2102",n:"Private Stage II",t:"Private Pilot Flight Laboratory (Stage II)"},
-{id:"2501",n:"Commercial Stage I",t:"Commercial Pilot Flight Laboratory (Stage I)"},
-{id:"3101",n:"Instrument Rating",t:"Instrument Rating Flight Laboratory"},
-{id:"4101",n:"Commercial Stage II",t:"Commercial Pilot ASEL Flight Laboratory (Stage II)"},
-{id:"4102",n:"Commercial Stage III",t:"Commercial Pilot ASEL Flight Laboratory (Stage III)"},
-{id:"4301",n:"Commercial Multi-Engine",t:"Commercial Pilot AMEL Flight Laboratory"},
-{id:"5101",n:"CFI Airplane",t:"Flight Instructor Airplane Flight Laboratory"},
-{id:"5200",n:"CFII Ground",t:"Flight Instructor Instrument"},
-{id:"5201",n:"CFII Flight",t:"Flight Instructor Instrument Flight Laboratory"}];
-const ALL=[...new Set(CARDS.map(c=>c.d))];
-const TO=["Normal takeoff","Short-field takeoff","Soft-field takeoff","Crosswind takeoff"],LD=["Normal landing","Short-field landing","Soft-field landing","No-flap landing","Crosswind landing","Go-around"];
-const TARGETS=[
-{id:"bt1",n:"Block Test 1",k:"Block test",ev:0,d:["Speeds","Aircraft","Regs","Airspace","Weather","Aero"],m:[]},
-{id:"fl7",n:"FL-7 Progress Check",k:"Prog check · dual XC",ev:1,d:["OSU","Weather","Airspace","Human"],m:["Pre-maneuver check","Normal takeoff","Normal landing","Go-around","Engine failure in flight"]},
-{id:"bt2",n:"Block Test 2",k:"Block test",ev:2,d:["Block 2","Human","Regs"],m:[]},
-{id:"fl14",n:"FL-14 Progress Check",k:"Prog check · XC and landings",ev:3,d:["OSU","Speeds","Weather"],m:[...TO,...LD,"180° power-off"]},
-{id:"bt3",n:"Block Test 3",k:"Block test",ev:4,d:["Block 3","Aero","Aircraft"],m:[]},
-{id:"fl21",n:"FL-21 Progress Check",k:"Prog check · stage check rehearsal",ev:5,d:["Speeds","OSU","Aircraft","Aero"],m:"all"},
-{id:"fl22",n:"FL-22 Stage Check",k:"Stage check · oral and flight",ev:6,d:ALL,m:"all"},
-{id:"all",n:"Everything in 2501",k:"All cards, questions and maneuvers",ev:-1,d:ALL,m:"all"}];
-
-// every course: same shape as 2501. Course files in courses/ add to window.OSU.
-const DATA={"2501":{cards:CARDS,quiz:QUIZ,man:MAN,events:EVENTS,targets:TARGETS,
- sub:"Cessna 172S. Graded to the Private Pilot ACS.",
- mnote:"Say the next step out loud, then tap to check. Procedures from the OSU Procedures Manual (Rev. 40), speeds from the C172S POH, standards from the Private Pilot ACS (FAA-S-ACS-6C).",
- knote:"Progress checks 20%, block tests 20% (first attempt), stage check 40% (first attempt), lessons complete 20%. Every flight is graded to the Private Pilot ACS."}};
+// Content lives in data/ and courses/ (edit them with edit.html). Course files add themselves to window.OSU.
+const COURSES=window.COURSE_LIST||[];
 const SRC=window.OSU||{};
+const MAN=(SRC["2501"]&&SRC["2501"].man)||[]; // shared C172S maneuvers, borrowed by other courses with useMan
+const DATA={};
 for(const id in SRC){const x=SRC[id];
- const cards=x.cards.map(([d,q,a,r],i)=>({id:id+"-c"+i,d,q,a,r}));
+ const pre=id==="2501"?"c":id+"-c";const cards=x.cards.map((c,i)=>c&&{id:pre+i,d:c[0],q:c[1],a:c[2],r:c[3]}).filter(Boolean);
  const decks=[...new Set(cards.map(c=>c.d))];
  const man=[...MAN.filter(m=>(x.useMan||[]).includes(m.n)).map(m=>x.manPatch&&x.manPatch[m.n]?{...m,...x.manPatch[m.n]}:m),...(x.man||[])];
  const targets=x.targets.map(t=>({...t,d:t.d==="ALL"?decks:t.d}));
@@ -362,6 +133,7 @@ for(const id in SRC){const x=SRC[id];
 for(const id in DATA)DATA[id].targets.forEach(t=>{t.c=id;t.gid=id==="2501"?t.id:id+"-"+t.id});
 COURSES.forEach(c=>c.ready=!!DATA[c.id]);
 const ALLT=Object.values(DATA).flatMap(k=>k.targets);
+const TARGETS=(DATA["2501"]||Object.values(DATA)[0]).targets;
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -422,8 +194,8 @@ function drawCard(){rings();const b=$("#cardbox");
   $("#toquiz").onclick=()=>{tab="quiz";showTab()};
   $("#cram").onclick=()=>{pool().forEach(c=>{if(S[c.id])S[c.id].n=now()});save();next();drawCard()};return}
  b.innerHTML=`<div class="card"><div class="tag"><span>${esc(cur.d)}</span><span>Box ${box(cur)+1} of 6</span></div><div class="q${cur.q.length>70?" long":""}">${esc(cur.q)}</div>${shown?`<div class="a"><div>${cur.a}</div><div class="ref">${esc(cur.r)}</div></div>`:`<p class="ref hintline">Say or write your answer first.</p>`}
- <div class="row${shown?" rate":""}">${shown?`<button class="btn m" data-r="0">Missed<kbd>1</kbd></button><button class="btn pri" data-r="1">Got it<kbd>2</kbd></button><button class="btn e" data-r="2">Easy<kbd>3</kbd></button>`:`<button class="btn pri" id="show">Show answer<kbd>Space</kbd></button>`}</div></div>`;
- b.onclick=e=>{if(e.target.closest("#show")){shown=true;drawCard()}const r=e.target.closest("[data-r]");if(r)rate(+r.dataset.r)}}
+ <div class="row${shown?" rate":""}">${shown?`<button class="btn m" data-r="0">Missed<kbd>1</kbd></button><button class="btn pri" data-r="1">Got it<kbd>2</kbd></button><button class="btn e" data-r="2">Easy<kbd>3</kbd></button>`:`<button class="btn pri" id="show">Show answer<kbd>Space</kbd></button>`}</div>${reportBtn()}</div>`;
+ b.onclick=e=>{if(e.target.closest("[data-report]")){reportIssue(`Course ${T.c} · flashcard ${cur.id} · deck ${cur.d}`,`Q: ${cur.q}\nA: ${cur.a}\nRef: ${cur.r}`);return}if(e.target.closest("#show")){shown=true;drawCard()}const r=e.target.closest("[data-r]");if(r)rate(+r.dataset.r)}}
 function rate(r){const o=S[cur.id]||{b:0};const nb=r===0?0:Math.min(5,o.b+(r===2?2:1));
  S[cur.id]={b:nb,n:r===0?now():now()+GAP[nb]*DAY-36e5};save();next();drawCard()}
 $("#resetDeck").onclick=()=>{pool().forEach(c=>delete S[c.id]);save();next();drawCard()};
@@ -439,8 +211,8 @@ function drawQ(){const b=$("#quizbox");
  if(q.t==="mc")body=`<div class="qz">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
  if(q.t==="fill")body=`<form id="ff" class="row"><input type="text" id="fin" name="answer" autocomplete="off" aria-label="Your answer"><button class="btn pri">Check</button></form>`;
  if(q.t==="frq")body=`<textarea id="frt" name="response" aria-label="Your answer" placeholder="Answer like you would in the oral"></textarea><div class="row"><button class="btn pri" id="frb">Compare with key points</button></div>`;
- b.innerHTML=`<div class="prog" aria-hidden="true"><i style="--p:${qi/Q.length}"></i></div><div class="card"><div class="tag"><span>${esc(q.d)}, ${q.t==="mc"?"multiple choice":q.t==="fill"?"fill in the blank":"free response"}</span><span>${qi+1} of ${Q.length}</span></div><div class="q${q.q.length>70?" long":""}">${esc(q.q)}</div>${body}<div id="fbk"></div></div>`;
- ans=false;
+ b.innerHTML=`<div class="prog" aria-hidden="true"><i style="--p:${qi/Q.length}"></i></div><div class="card"><div class="tag"><span>${esc(q.d)}, ${q.t==="mc"?"multiple choice":q.t==="fill"?"fill in the blank":"free response"}</span><span>${qi+1} of ${Q.length}</span></div><div class="q${q.q.length>70?" long":""}">${esc(q.q)}</div>${body}<div id="fbk"></div>${reportBtn()}</div>`;
+ ans=false;b.onclick=e=>{if(e.target.closest("[data-report]"))reportIssue(`Course ${T.c} · quiz question ${K.quiz.indexOf(q)+1} · deck ${q.d}`,`Q: ${q.q}`+(q.o?`\nOptions: ${q.o.join(" | ")}\nMarked correct: ${q.o[q.a]}`:"")+(q.t==="fill"?`\nAccepted: ${q.a.join(", ")}`:"")+(q.k?`\nKey points: ${q.k.join(" | ")}`:""))};
  if(q.t==="mc")b.querySelector(".qz").onclick=e=>{const o=e.target.closest(".opt");if(!o||ans)return;ans=true;const i=+o.dataset.i,ok=i===q.a;if(ok)score++;
   b.querySelectorAll(".opt").forEach((x,k)=>{if(k===q.a)x.classList.add("right");else if(k===i)x.classList.add("wrong")});fb(ok,q.e)};
  if(q.t==="fill")$("#ff").onsubmit=e=>{e.preventDefault();if(ans)return;ans=true;const ok=q.a.some(x=>norm(x)===norm($("#fin").value));if(ok)score++;fb(ok,(ok?"":"Answer: "+q.a[0]+". ")+q.e)};
@@ -456,19 +228,17 @@ function drawM(){const L=tMan(T);if(!L.length)return;if(mi>=L.length)mi=0;const 
  const lis=steps.map(s=>{if(s.startsWith("PH:"))return`<li class="ph">${esc(s.slice(3))}</li>`;k++;return k<=rev?`<li${k===rev?' class="now"':""}>${esc(s)}</li>`:`<li class="hid">${k===rev+1?"What’s next?":""}</li>`}).join("");
  const total=steps.filter(s=>!s.startsWith("PH:")).length;
  $("#mbox").innerHTML=`<div class="mhead"><h2>${esc(m.n)}</h2><p class="ref">${esc(m.acs)}</p></div><div class="facts">${m.f.map(([a,b])=>`<div class="fact"><b>${esc(b)}</b>${esc(a)}</div>`).join("")}</div>
- <div class="row"><button class="btn pri" id="nx"${rev>=total?" disabled":""}>Reveal next step<kbd>Space</kbd></button><button class="btn" id="all">Show all</button><button class="btn" id="rs">Start over</button><span class="ref">${rev} of ${total}</span></div><ol class="steps">${lis}</ol>`;
+ <div class="row"><button class="btn pri" id="nx"${rev>=total?" disabled":""}>Reveal next step<kbd>Space</kbd></button><button class="btn" id="all">Show all</button><button class="btn" id="rs">Start over</button><span class="ref">${rev} of ${total}</span></div><ol class="steps">${lis}</ol>${reportBtn()}`;
+ $("#mbox").onclick=e=>{if(e.target.closest("[data-report]"))reportIssue(`Course ${T.c} · maneuver "${m.n}"`,`Standards: ${m.acs}\nSteps: ${m.s.join(" / ")}`)};
  $("#nx").onclick=()=>{if(rev<total){rev++;drawM()}};$("#all").onclick=()=>{rev=total;drawM()};$("#rs").onclick=()=>{rev=0;drawM()}}
 $("#mlist").onclick=e=>{const b=e.target.closest("button[data-i]");if(b){mi=+b.dataset.i;rev=0;drawM()}};
 
 // practice area
-const MAPS=[
-{k:"Interactive map",live:1},
-{k:"Sectional",src:"img/pa-sectional.jpg",alt:"VFR sectional with the OSU practice area outlined and sub-areas numbered 1 to 7",cap:"The practice area outlined on the sectional, with OSU's sub-areas 1 to 7. Area 7, up to Richwood, is the complex and multi-engine triangle. Figure from OSU's Practice Area ground lesson."},
-{k:"Satellite with landmarks",src:"img/pa-satellite.jpg",alt:"Satellite map northwest of Columbus with OSU landmark waypoints labeled",cap:"Satellite view with OSU's landmark waypoints, from the Practice Area ground lesson. KOSU is at the bottom; the magenta ring is the Columbus Class C."},
-{k:"KOSU departures and arrivals",src:"img/kosu-dep-arr.jpg",alt:"Street map of KOSU departure and arrival routes by runway in use",cap:"Departure and arrival routes by runway in use, from the OSU Procedures Manual."}];
-const WPTS=[["Powell",40.1578,-83.0752,1,"right"],["Packer Lake", 40.401, -83.2335, 7, "right"], ["GUNNE (fix on V144)", 40.3635, -83.2325, -1, "right"], ["Delaware Reservoir", 40.3644, -83.0674, 6, "right"], ["North-Alum", 40.325, -82.9487, 3, "right"], ["Ostrander", 40.2704, -83.2154, 11, "right"], ["Land Bridge", 40.2424, -82.9719, 4, "top"], ["Alum Creek", 40.2116, -82.9652, 3, "bottom"], ["The Quarry", 40.2171, -83.1999, 9, "right"], ["Square Lakes", 40.2077, -83.071, 2, "right"], ["New Bridge", 40.2005, -83.1391, 8, "left"], ["Zoo", 40.1583, -83.1153, 0, "bottom"], ["O'Shaughnessy Dam", 40.1583, -83.1256, 0, "left"], ["33-42", 40.165, -83.2319, 10, "left"], ["Plain City", 40.1116, -83.2654, 13, "right"], ["River-Belt", 40.1125, -83.1122, 15, "top"], ["33N River", 40.1026, -83.1101, 15, "bottom"], ["315-Belt", 40.1157, -83.0348, 15, "top"], ["71-Belt", 40.1145, -82.977, 15, "top"]];
-const MAJOR=["Powell","Zoo","Delaware Reservoir","Packer Lake","North-Alum","Plain City","Ostrander","Land Bridge","33-42","Square Lakes"];
-const APTS=[["KOSU", 40.0795, -83.0732, -1, "right", "Ohio State University Airport. Tower 118.8, Ground 121.7, ATIS 121.35."], ["KDLZ", 40.2795, -83.1134, 5, "right", ""], ["KMRT", 40.2245, -83.3517, 12, "right", ""]];
+const PAD=window.PRACTICE_AREA||{};
+const MAPS=PAD.maps;
+const WPTS=PAD.waypoints;
+const MAJOR=PAD.major;
+const APTS=PAD.airports;
 let LM=null,lmLayers=null;
 function ge(la,lo){return `https://earth.google.com/web/@${la},${lo},300a,2500d,35y,0h,60t,0r`}
 function loadLeaflet(cb){if(window.L)return cb();const c=document.createElement("link");c.rel="stylesheet";c.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(c);
@@ -492,38 +262,12 @@ function drawMap(){chips($("#mapchips"),MAPS.map(m=>m.k),MAPS[mapk].k,d=>{mapk=M
  if(m.live){initLmap();$("#mapcap").innerHTML=`Tap any waypoint for what it is, why it matters and a 3D view. Switch to the FAA sectional at top right. Zoom in to see labels. <strong>Waypoint positions were traced from OSU's ForeFlight map (accurate to roughly a quarter mile) and the practice area boundary is not drawn here.</strong> Use the Sectional tab for OSU's official boundary, and a current chart in flight.`;return}
  $("#mapimg").src=m.src;$("#mapimg").alt=m.alt;$("#mapcap").innerHTML=esc(m.cap)+` Live charts: <a href="https://skyvector.com/airport/OSU">SkyVector</a> · 3D: <a href="https://earth.google.com/web/search/Ohio+State+University+Airport">Google Earth</a>.`}
 const G=q=>"https://earth.google.com/web/search/"+encodeURIComponent(q);
-const LMS=[
-["Zoo and O'Shaughnessy Dam","Columbus Zoo on the east bank of the Scioto; the dam sits just west of it. A big parking lot and the dam's spillway stand out.","Inbound report point when 9L, 9R or 5 is in use. When departing on those runways, avoid flying over it (head toward Powell).","img/lm-zoo-dam.jpg","O'Shaughnessy Dam, Ohio"],
-["Powell","Town north-northeast of KOSU, along OH-750 and the Olentangy (OH-315) corridor.","Inbound report point when 27L, 27R or 23 is in use. Avoid flying over it when departing on 27s.","","Powell, Ohio"],
-["Square Lakes","Four rectangular water reservoirs between Liberty Rd and OH-315, north of Home Rd.","Easy-to-spot checkpoint north of Powell, east of the Scioto.","img/lm-square-lakes.jpg","Liberty Township, Delaware County, Ohio"],
-["Alum Creek Reservoir and North-Alum","Long, narrow reservoir running north-south; North-Alum is its north end near Kilbourne and OH-521.","Eastern boundary: the practice area runs along its west side. The dam's western tip anchors the southeast corner.","img/lm-alum-creek.jpg","Alum Creek Lake, Ohio"],
-["Land Bridge","A crossing over the middle of Alum Creek Reservoir, shown on OSU's map just south of US-36.","Eastern-edge checkpoint. Position taken from OSU's map; confirm on a current chart.","","Alum Creek Lake, Ohio"],
-["Delaware and KDLZ","City of Delaware, with Delaware Municipal (KDLZ) just west. AWOS 119.025, CTAF 122.7, elevation 945.","Weather or emergency option in the north-central area. Expect pattern and approach traffic; V144 passes overhead.","","Delaware Municipal Airport, Ohio"],
-["Delaware Reservoir","Reservoir north of Delaware along US-23.","Northeast checkpoint near the boundary's Route 42 edge.","","Delaware Lake, Ohio"],
-["Packer Lake and 5E9","Packer Airport (5E9) near Richwood, CTAF 122.9, elevation 918.","In the complex and multi-engine triangle (area 7).","","Richwood, Ohio"],
-["New Bridge","Bridge over the Scioto north of the O'Shaughnessy Dam, per OSU's map.","Checkpoint between KOSU and the central practice area.","","O'Shaughnessy Reservoir, Ohio"],
-["The Quarry","Quarry west of the Scioto, between Dublin and Ostrander, per OSU's map.","Central-west checkpoint.","","Ostrander, Ohio"],
-["33-42","Where US-33 and US-42 meet, northwest of Dublin.","Checkpoint on the way to the western areas.","","US 33 and US 42, Ohio"],
-["Ostrander","Village between Delaware and Marysville.","Central checkpoint dividing the north areas.","","Ostrander, Ohio"],
-["Marysville and KMRT","City of Marysville, with Union County Airport (KMRT). AWOS 119.275, CTAF 122.8, elevation 1,021.","Weather or emergency option in the west.","","Union County Airport, Marysville, Ohio"],
-["Plain City","Small town at the southwest edge, along US-42.","Boundary corner: the southern edge runs east from here.","","Plain City, Ohio"],
-["TRC and Mechanicsburg","Transportation Research Center's 7½-mile oval near East Liberty; Mechanicsburg to the southwest.","Western boundary: TRC, then south of Mechanicsburg.","","Transportation Research Center, East Liberty, Ohio"],
-["The Belt (I-270)","River-Belt, 315-Belt and 71-Belt are where the Scioto, OH-315 and I-71 cross the I-270 outerbelt.","OSU's ground lesson uses them on arrivals. Confirm the exact report with your instructor; the Procedures Manual only names the Zoo, the Dam and Powell.","","Interstate 270 and Ohio 315, Columbus"]];
+const LMS=PAD.landmarks;
 function drawLms(){const why=u=>`<strong>Why it matters:</strong> ${esc(u)}`,view=(n,q)=>`<a href="${G(q)}" aria-label="3D view of ${esc(n)}">3D view</a>`;
  $("#lmlist").innerHTML=`<div class="lmphotos">${LMS.filter(l=>l[3]).map(([n,w,u,img,q])=>`<article class="lmp"><img src="${img}" alt="${esc(n)} from above"><h2>${esc(n)}</h2><div>${esc(w)}</div><div class="ref">${why(u)}</div>${view(n,q)}</article>`).join("")}</div><div class="lmrows">${LMS.filter(l=>!l[3]).map(([n,w,u,,q])=>`<article class="lmr"><h2>${esc(n)}</h2><div>${esc(w)}</div><div class="ref">${why(u)}</div>${view(n,q)}</article>`).join("")}</div>`}
-const FREQ=[["Practice area","122.75"],["OSU flight school","123.30"],["KOSU ATIS","121.35"],["KOSU Ground","121.70"],["KOSU Tower","118.80"],["Columbus Approach (north)","125.95"]];
-const RULES=["Announce location, altitude and intentions on 122.75 regularly. Not everyone is on it.","Someone already working an area has the right-of-way there. Find another area.","Stay inside the boundary unless training needs or traffic require otherwise.","Avoid long stays near airport traffic patterns, and watch approach corridors (KDLZ, KMRT, V144).","Leave early enough to get back. If weather drops fast, land at a nearby airport, then call the school.","No turns below 500 AGL out of KOSU as a normal procedure. Decline a tower request if it isn't safe.","Columbus Class C overlies the east side of KOSU's arrivals and departures.","Slow flight and stalls at 2,000 AGL or higher; accelerated stalls 3,000 AGL; ground reference at 1,000 AGL.","Simulated engine failures end by 500 AGL; emergency descents end by 1,000 AGL."];
-const DRILL=[
-{q:"ATIS says runway 27L in use. You're coming back from the practice area. Where do you report?",o:["Over the Zoo","Over Powell","Over the O'Shaughnessy Dam","Over Plain City"],a:1,e:"27s in use: report over Powell (OSU PM Sec. 5)."},
-{q:"Departing 9R for the practice area. Which way?",o:["Toward the Zoo","Toward Powell, avoiding the Zoo and Dam","Straight east","Toward Plain City"],a:1,e:"9s and 5 departures fly toward Powell and avoid the Zoo/Dam, because inbound traffic reports there."},
-{q:"Departing 27R for the practice area. What should you avoid?",o:["The Zoo","The Dam","Powell","Square Lakes"],a:2,e:"27s departures fly toward the Zoo or Dam and avoid Powell, where inbounds report."},
-{q:"You arrive at the area you planned and another OSU airplane is already doing steep turns there.",o:["Work alongside them, it's shared","They have the right-of-way: move to another area and announce on 122.75","Ask them to leave on 123.30","Climb 500 ft above them"],a:1,e:"OSU PM: whoever is already in an area has effective right-of-way."},
-{q:"Clouds are lowering fast to the west while you're near Ostrander. Your best option?",o:["Finish the lesson first","Head back now; if it's already bad, land at KDLZ or KMRT and call the school","Climb above the layer","Wait it out in the area"],a:1,e:"Plan the return early. Landing nearby and calling OSU is approved."},
-{q:"Which frequency do you use to talk to the OSU flight school from the practice area?",o:["122.75","123.30","121.35","118.80"],a:1,e:"122.75 is the practice area advisory frequency; 123.30 reaches the school."},
-{q:"You want to practice in the triangle up to Richwood in a 172S on a normal lesson. OK?",o:["Yes, any time","It's set aside for complex and multi-engine training","Only above 5,000 ft","Only solo"],a:1,e:"OSU PM: the triangle north to Richwood is for complex and multi-engine training."},
-{q:"What marks the eastern edge of the practice area?",o:["I-71","The west side of Alum Creek Reservoir","The Scioto River","US-23"],a:1,e:"North along the west side of Alum Creek Reservoir up to Route 42."},
-{q:"Engine fails at 3,000 AGL just east of Marysville. Nearest airport option?",o:["KOSU","KMRT (Union County)","5E9 Packer","KCMH"],a:1,e:"KMRT sits at Marysville. Know the airports under every part of the area."},
-{q:"You're about to start S-turns. Minimum altitude?",o:["500 AGL","1,000 AGL","2,000 AGL","3,000 AGL"],a:1,e:"Ground reference maneuvers at 1,000 AGL (OSU PM Sec. 11)."}];
+const FREQ=PAD.freqs;
+const RULES=PAD.rules;
+const DRILL=PAD.drill;
 let di=0,dscore=0,dans=false;
 function drawDrill(){const b=$("#drillbox");if(di>=DRILL.length){b.innerHTML=`<div class="card empty"><h2>${dscore} of ${DRILL.length}</h2><p>Run it again until it's automatic.</p><div class="row"><button class="btn pri" id="dagain">Again</button></div></div>`;$("#dagain").onclick=()=>{di=0;dscore=0;shuffle(DRILL);drawDrill()};return}
  const q=DRILL[di];b.innerHTML=`<div class="prog" aria-hidden="true"><i style="--p:${di/DRILL.length}"></i></div><div class="card"><div class="tag"><span>Practice area call</span><span>${di+1} of ${DRILL.length}</span></div><div class="q${q.q.length>70?" long":""}">${esc(q.q)}</div><div class="qz">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div><div id="dfb"></div></div>`;dans=false;

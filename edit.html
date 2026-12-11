@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Site editor · OSU Flight Study Deck</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="edit/editor.css">
+</head>
+<body>
+<header class="top">
+ <b class="brand">Site editor</b>
+ <span id="conn" class="pill"></span>
+ <span class="grow"></span>
+ <a class="btn" href="index.html" target="_blank" rel="noopener">View site</a>
+ <a class="btn" href="rare-air.html" target="_blank" rel="noopener">View Rare Air</a>
+ <button class="btn" id="setbtn" type="button">GitHub connection</button>
+ <button class="btn pri" id="pubbtn" type="button">Review and publish</button>
+</header>
+<div id="banner"></div>
+<div class="wrap">
+ <nav id="nav" aria-label="Sections"></nav>
+ <main id="main"><p class="muted">Loading content…</p></main>
+</div>
+
+<dialog id="dlg"><form method="dialog" id="dlgbody"></form></dialog>
+<datalist id="sides"><option value="right"><option value="left"><option value="top"><option value="bottom"></datalist>
+
+<script src="edit/format.js"></script>
+<script src="edit/editor.js"></script>
+</body>
+</html>

@@ -1,11 +1,13 @@
 // AVN 2102 Private Stage II (C172S). Sources: 2102 AU26 syllabus, 2102 block study guides (B5, B6),
 // 2102 GL 7-12, OSU Procedures Manual Rev. 40, C172S POH, Private Pilot ACS (FAA-S-ACS-6C), 14 CFR, 49 CFR 830, AIM, PHAK, AFH, AC 00-45H.
-// Append new cards to the END of cards so saved progress stays matched.
-(window.OSU=window.OSU||{})["2102"]={
-sub:"Cessna 172S. Solo, navigation, cross-country and night, ending in the end-of-course stage check for the private certificate.",
-mnote:"Say the next step out loud, then tap to check. Procedures from the OSU Procedures Manual (Rev. 40), speeds from the C172S POH, standards from the Private Pilot ACS (FAA-S-ACS-6C).",
-knote:"Progress checks 20%, block tests 20% (first attempt), stage check 40% (first attempt), lessons complete 20%. Block tests need 80%. The end-of-course check is flown to the Private Pilot ACS.",
-events:[
+// Edit this file with the site editor (edit.html), or by hand: it must stay valid JSON after the line ending in "=".
+// Cards are matched to saved progress by position: add new cards at the END; a deleted card stays as null.
+(window.OSU=window.OSU||{})["2102"]=
+{
+"sub":"Cessna 172S. Solo, navigation, cross-country and night, ending in the end-of-course stage check for the private certificate.",
+"mnote":"Say the next step out loud, then tap to check. Procedures from the OSU Procedures Manual (Rev. 40), speeds from the C172S POH, standards from the Private Pilot ACS (FAA-S-ACS-6C).",
+"knote":"Progress checks 20%, block tests 20% (first attempt), stage check 40% (first attempt), lessons complete 20%. Block tests need 80%. The end-of-course check is flown to the Private Pilot ACS.",
+"events":[
 ["FL-19 / FL-21 Solo proficiency checks","Start of Block 5","Pattern work and landings before your first and second solo (FL-20 first solo: 3 full-stop landings at a towered airport)","Instructor sign-off","Maneuvers: Takeoffs, Landings"],
 ["Block Test 5","Before FL-32","Sectional symbology and airspace, Victor airways, MOAs, OSU lost procedures, VFR into IMC, VOR (CDI, ident, OBS), GPS satellites, ground effect, density altitude, takeoff/landing and crosswind charts, short/soft technique, W&B, 91.119/135/155/159/171/413, NTSB 830","80%","Flashcards: Navigation, Performance, Regs"],
 ["FL-34 Progress Check","Block 6","Dual cross-country: pilotage and dead reckoning, VOR/GPS, diversion, lost procedures, 0.4 hr instruments","Private ACS","Maneuvers: Navigation"],
@@ -13,23 +15,44 @@ events:[
 ["GL-13 / FL-43 Recommendation checks","Block 7","Ground and flight progress checks that recommend you for the end-of-course check: all private tasks, grass field ops, no-flap","Private ACS","Everything"],
 ["FL-44 End of Course Stage Check","End of course","Private pilot oral and flight: full ACS sample including XC planning, navigation, performance takeoffs and landings, air work, emergencies, night knowledge","Private ACS","Everything"]
 ],
-targets:[
-{id:"solo",n:"Solo proficiency checks",k:"FL-19 and FL-21 · pattern and landings",ev:0,d:["Performance","Regs","Emergencies"],m:["Normal takeoff","Crosswind takeoff","Normal landing","Crosswind landing","Go-around","No-flap landing"]},
-{id:"bt5",n:"Block Test 5",k:"Block test",ev:1,d:["Charts","Navigation","Performance","Regs","Emergencies"],m:[]},
-{id:"fl34",n:"FL-34 Progress Check",k:"Prog check · dual cross-country",ev:2,d:["Navigation","Charts","Weather","Emergencies"],m:["Lost procedures","Diversion","VFR into IMC"]},
-{id:"bt6",n:"Block Test 6",k:"Block test",ev:3,d:["Weather","Human factors","Night","Charts","Navigation"],m:[]},
-{id:"rec",n:"GL-13 / FL-43 Recommendation",k:"Prog checks · ground and flight",ev:4,d:"ALL",m:"all"},
-{id:"eoc",n:"FL-44 End of Course Stage Check",k:"Stage check · oral and flight",ev:5,d:"ALL",m:"all"},
-{id:"all",n:"Everything in 2102",k:"All cards, questions and maneuvers",ev:-1,d:"ALL",m:"all"}
+"targets":[
+{"id":"solo","n":"Solo proficiency checks","k":"FL-19 and FL-21 · pattern and landings","ev":0,"d":["Performance","Regs","Emergencies"],"m":["Normal takeoff","Crosswind takeoff","Normal landing","Crosswind landing","Go-around","No-flap landing"]},
+{"id":"bt5","n":"Block Test 5","k":"Block test","ev":1,"d":["Charts","Navigation","Performance","Regs","Emergencies"],"m":[]},
+{"id":"fl34","n":"FL-34 Progress Check","k":"Prog check · dual cross-country","ev":2,"d":["Navigation","Charts","Weather","Emergencies"],"m":["Lost procedures","Diversion","VFR into IMC"]},
+{"id":"bt6","n":"Block Test 6","k":"Block test","ev":3,"d":["Weather","Human factors","Night","Charts","Navigation"],"m":[]},
+{"id":"rec","n":"GL-13 / FL-43 Recommendation","k":"Prog checks · ground and flight","ev":4,"d":"ALL","m":"all"},
+{"id":"eoc","n":"FL-44 End of Course Stage Check","k":"Stage check · oral and flight","ev":5,"d":"ALL","m":"all"},
+{"id":"all","n":"Everything in 2102","k":"All cards, questions and maneuvers","ev":-1,"d":"ALL","m":"all"}
 ],
-useMan:["Normal takeoff","Short-field takeoff","Soft-field takeoff","Crosswind takeoff","Normal landing","Short-field landing","Soft-field landing","Crosswind landing","No-flap landing","Go-around","Pre-maneuver check","Steep turns","Rectangular course","Turns around a point","S-turns","Slow flight","Power-off stall","Power-on stall","Emergency descent","Engine failure in flight"],
-man:[
-{g:"Navigation",n:"Lost procedures",f:[["Memory","Climb, circle, conserve"],["Then","Crosscheck, communicate"],["Columbus App","N 125.95 / S 134.00"]],acs:"Private ACS PA.VI.D: select an appropriate course of action, maintain altitude ±200 ft and heading ±15° once established.",s:["Stay calm, keep flying the airplane","Climb if needed to see more terrain and landmarks","Circle at a slow rate to stay roughly in place","Conserve fuel: low cruise power, lean properly","Crosscheck outside cues against charted landmarks","If that fails, crosscheck VORs / GPS to fix your position","Communicate: Columbus Approach north 125.95, south 134.00, or any nearby center, approach or tower","Outside the area: consider a precautionary landing at a nearby airport, then call the flight school"]},
-{g:"Navigation",n:"Diversion",f:[["Decide","Early"],["Heading","Turn first, refine later"],["Then","Time, fuel, notify"]],acs:"Private ACS PA.VI.C: promptly select a suitable airport and route, make a reasonable estimate of heading, groundspeed, arrival time and fuel; altitude ±200 ft, heading ±15°.",s:["Recognize the reason to divert (weather, fuel, sick passenger, mechanical)","Pick a suitable airport (runway, services, weather)","Turn toward it right away; estimate heading from the chart","Estimate distance, groundspeed, time en route and fuel","Use GPS / VOR to confirm the course once headed there","Check the new airport’s info (Chart Supplement, AWOS, NOTAMs)","Update the flight plan / notify ATC or FSS","Brief the arrival and set up for landing"]},
-{g:"Emergencies",n:"VFR into IMC",f:[["First","Trust the instruments"],["Turn","Standard rate 180°"],["Ask","ATC for help"]],acs:"Private ACS PA.VIII (basic instrument maneuvers) and PHAK 17: recognize, avoid spatial disorientation, exit IMC.",s:["Recognize it: losing the horizon or entering cloud","Go to the instruments; attitude indicator is primary","Wings level, hold altitude, don’t chase the VSI","Note your heading","Make a coordinated standard-rate 180° turn (≤ 15–20° bank)","Roll out on the reciprocal heading","Climb only if needed for terrain; avoid a descent you can’t see out of","Contact ATC: declare, ask for vectors to VFR","Once VFR, land at the nearest suitable airport if needed"]},
-{g:"Landings",n:"Forward slip to landing",f:[["Use","Lose altitude, no speed gain"],["Controls","Aileron into wind, opposite rudder"],["Track","Centerline"]],acs:"Private ACS PA.IV.M: stabilized slip, no flap-limited slip warnings ignored; touch down within 400 ft of the point with no side drift.",s:["Recognize you’re high on final with flaps already out","Power idle","Lower one wing (into the wind if crosswind) with aileron","Opposite rudder to keep the track along the centerline","Lower the nose to hold approach airspeed (airspeed indicator may read wrong in a slip)","172S POH: avoid steep slips with more than 20° of flaps (elevator oscillation)","Recover before the flare: level the wings, neutralize rudder","Normal flare and touchdown, longitudinal axis on centerline"]}
+"useMan":[
+"Normal takeoff",
+"Short-field takeoff",
+"Soft-field takeoff",
+"Crosswind takeoff",
+"Normal landing",
+"Short-field landing",
+"Soft-field landing",
+"Crosswind landing",
+"No-flap landing",
+"Go-around",
+"Pre-maneuver check",
+"Steep turns",
+"Rectangular course",
+"Turns around a point",
+"S-turns",
+"Slow flight",
+"Power-off stall",
+"Power-on stall",
+"Emergency descent",
+"Engine failure in flight"
 ],
-cards:[
+"man":[
+{"g":"Navigation","n":"Lost procedures","f":[["Memory","Climb, circle, conserve"],["Then","Crosscheck, communicate"],["Columbus App","N 125.95 / S 134.00"]],"acs":"Private ACS PA.VI.D: select an appropriate course of action, maintain altitude ±200 ft and heading ±15° once established.","s":["Stay calm, keep flying the airplane","Climb if needed to see more terrain and landmarks","Circle at a slow rate to stay roughly in place","Conserve fuel: low cruise power, lean properly","Crosscheck outside cues against charted landmarks","If that fails, crosscheck VORs / GPS to fix your position","Communicate: Columbus Approach north 125.95, south 134.00, or any nearby center, approach or tower","Outside the area: consider a precautionary landing at a nearby airport, then call the flight school"]},
+{"g":"Navigation","n":"Diversion","f":[["Decide","Early"],["Heading","Turn first, refine later"],["Then","Time, fuel, notify"]],"acs":"Private ACS PA.VI.C: promptly select a suitable airport and route, make a reasonable estimate of heading, groundspeed, arrival time and fuel; altitude ±200 ft, heading ±15°.","s":["Recognize the reason to divert (weather, fuel, sick passenger, mechanical)","Pick a suitable airport (runway, services, weather)","Turn toward it right away; estimate heading from the chart","Estimate distance, groundspeed, time en route and fuel","Use GPS / VOR to confirm the course once headed there","Check the new airport’s info (Chart Supplement, AWOS, NOTAMs)","Update the flight plan / notify ATC or FSS","Brief the arrival and set up for landing"]},
+{"g":"Emergencies","n":"VFR into IMC","f":[["First","Trust the instruments"],["Turn","Standard rate 180°"],["Ask","ATC for help"]],"acs":"Private ACS PA.VIII (basic instrument maneuvers) and PHAK 17: recognize, avoid spatial disorientation, exit IMC.","s":["Recognize it: losing the horizon or entering cloud","Go to the instruments; attitude indicator is primary","Wings level, hold altitude, don’t chase the VSI","Note your heading","Make a coordinated standard-rate 180° turn (≤ 15–20° bank)","Roll out on the reciprocal heading","Climb only if needed for terrain; avoid a descent you can’t see out of","Contact ATC: declare, ask for vectors to VFR","Once VFR, land at the nearest suitable airport if needed"]},
+{"g":"Landings","n":"Forward slip to landing","f":[["Use","Lose altitude, no speed gain"],["Controls","Aileron into wind, opposite rudder"],["Track","Centerline"]],"acs":"Private ACS PA.IV.M: stabilized slip, no flap-limited slip warnings ignored; touch down within 400 ft of the point with no side drift.","s":["Recognize you’re high on final with flaps already out","Power idle","Lower one wing (into the wind if crosswind) with aileron","Opposite rudder to keep the track along the centerline","Lower the nose to hold approach airspeed (airspeed indicator may read wrong in a slip)","172S POH: avoid steep slips with more than 20° of flaps (elevator oscillation)","Recover before the flare: level the wings, neutralize rudder","Normal flare and touchdown, longitudinal axis on centerline"]}
+],
+"cards":[
 ["Charts","Victor airway dimensions?","<b>4 NM each side</b> of centerline (8 NM wide), from <b>1,200 AGL up to but not including 18,000 MSL</b>","JO 7400.2; AIM 3-2-6"],
 ["Charts","Military Operations Area (MOA)?","Separates military training from IFR traffic. VFR may enter, but <b>use caution</b>; contact the controlling agency for status.","AIM 3-4-5"],
 ["Charts","Restricted vs prohibited vs warning area?","Prohibited: <b>no entry</b>. Restricted: need <b>permission when active</b>. Warning: beyond 3 NM offshore, hazardous, <b>no clearance required</b>.","AIM 3-4"],
@@ -102,28 +125,28 @@ cards:[
 ["Performance","E6-B: 120 NM at 100 kt GS, 9 gph?","<b>1 hr 12 min</b>, about <b>10.8 gal</b>","E6-B instructions"],
 ["Performance","Time, fuel, distance to climb: how?","POH <b>climb table</b>: subtract the departure field values from the cruise altitude values","POH Sec. 5"]
 ],
-quiz:[
-{t:"mc",d:"Charts",q:"Victor airways extend from:",o:["700 AGL to 14,500 MSL","1,200 AGL up to but not including 18,000 MSL","Surface to 18,000 MSL","1,200 AGL to FL 600"],a:1,e:"AIM 3-2-6: 1,200 AGL to (not including) 18,000 MSL, 4 NM each side."},
-{t:"mc",d:"Charts",q:"Which special use airspace requires permission to enter when active?",o:["MOA","Alert area","Restricted area","Warning area"],a:2,e:"Restricted needs controlling agency permission when active. MOAs don’t, but be careful."},
-{t:"mc",d:"Navigation",q:"How many satellites does a GPS receiver need for a 3-D position?",o:["3","4","5","6"],a:1,e:"4 for 3-D; 5 for RAIM."},
-{t:"mc",d:"Navigation",q:"OBS 090, needle full right, TO flag. You are:",o:["North of the 090 course, needle says turn right","South of course","On the 270 radial","Past the station"],a:0,e:"Needle right = course is to your right. With 090 TO you’re west of the station and north of the inbound course."},
-{t:"fill",d:"Navigation",q:"You hear no Morse ident on a VOR. Is it usable for navigation? (yes/no)",a:["no"],e:"No ident or TEST ident = unusable."},
-{t:"mc",d:"Performance",q:"Per the 172S POH, after touchdown on a short-field landing you should:",o:["Hold full flaps for drag","Retract flaps for better braking","Add power to stay light","Lower the nose and brake hard with full flaps"],a:1,e:"Flaps up puts weight on the wheels for braking."},
-{t:"mc",d:"Performance",q:"Why lift off early on a soft-field takeoff?",o:["To reach VX sooner","To get the weight off the wheels and reduce surface drag","To avoid P-factor","It’s a POH limitation"],a:1,e:"Then accelerate in ground effect."},
-{t:"mc",d:"Regs",q:"VFR cruising on a 185° magnetic course at 5,500 AGL. Correct altitude?",o:["5,500","6,500","7,500","6,000"],a:1,e:"180–359: even thousands + 500."},
-{t:"mc",d:"Regs",q:"Which requires immediate NTSB notification?",o:["Blown tire on landing","In-flight fire","Bird strike with no damage","Flat spot on a tire"],a:1,e:"830.5 lists in-flight fire."},
-{t:"fill",d:"Regs",q:"After an accident, the written NTSB report is due within how many days?",a:["10","ten","10 days"],e:"830.15: 10 days; 7 days for an overdue aircraft still missing."},
-{t:"mc",d:"Weather",q:"Which AIRMET covers moderate icing?",o:["Sierra","Tango","Zulu","Convective SIGMET"],a:2,e:"Zulu: icing and freezing levels."},
-{t:"mc",d:"Weather",q:"Ceiling 2,000 BKN, visibility 4 SM. Flight category?",o:["VFR","MVFR","IFR","LIFR"],a:1,e:"MVFR: 1,000–3,000 ft and/or 3–5 SM."},
-{t:"mc",d:"Weather",q:"A convective SIGMET is valid for:",o:["1 hour","2 hours","4 hours","6 hours"],a:1,e:"Issued at 55 past each hour, valid 2 hours."},
-{t:"mc",d:"Weather",q:"Clear, calm night, temp/dew point spread closing. Most likely?",o:["Advection fog","Radiation fog","Upslope fog","Steam fog"],a:1,e:"Radiation fog: clear skies, light wind, ground cooling."},
-{t:"mc",d:"Human factors",q:"“It won’t happen to me” is which attitude?",o:["Macho","Invulnerability","Impulsivity","Resignation"],a:1,e:"Antidote: it could happen to me."},
-{t:"mc",d:"Human factors",q:"Carbon monoxide poisoning causes which hypoxia?",o:["Hypoxic","Hypemic","Stagnant","Histotoxic"],a:1,e:"CO binds hemoglobin so blood can’t carry oxygen."},
-{t:"mc",d:"Night",q:"At night you see a steady red light and a steady green light on another aircraft at your altitude. It is:",o:["Crossing left to right","Headed away","Head-on","Climbing"],a:2,e:"Red (left wing) and green (right wing) both visible: it’s coming at you."},
-{t:"mc",d:"Night",q:"Runway edge lights turn yellow:",o:["On the last 2,000 ft of instrument runways","At taxiway intersections","At the threshold","Never"],a:0,e:"Caution zone on instrument runways."},
-{t:"mc",d:"Emergencies",q:"First step of OSU’s lost procedure?",o:["Squawk 7700","Climb when necessary for a better view","Land at the nearest field","Call the flight school"],a:1,e:"Climb, circle, conserve, crosscheck, communicate."},
-{t:"frq",d:"Emergencies",q:"You inadvertently fly into a cloud on a solo XC. Walk through what you do.",k:["Go to the instruments, attitude indicator primary","Keep wings level and hold altitude","Standard-rate 180° turn back toward VFR","Contact ATC for help / declare if needed"],e:"PHAK 17 and the AFH’s emergency procedures."},
-{t:"frq",d:"Weather",q:"Compare the weather you’d expect ahead of a fast-moving cold front vs a warm front.",k:["Cold: narrow band, cumuliform, showers or thunderstorms","Cold: gusty winds, turbulence, good visibility after passage","Warm: wide band, stratiform, steady precipitation","Warm: low ceilings, poor visibility, fog possible"],e:"PHAK 12."},
-{t:"frq",d:"Regs",q:"What do you need to carry a passenger at night next week?",k:["Private certificate and current medical / BasicMed","Flight review within 24 calendar months","3 takeoffs and 3 landings in 90 days (day currency)","3 full-stop night takeoffs and landings in 90 days, 1 hr after sunset to 1 hr before sunrise"],e:"61.56, 61.57."}
+"quiz":[
+{"t":"mc","d":"Charts","q":"Victor airways extend from:","o":["700 AGL to 14,500 MSL","1,200 AGL up to but not including 18,000 MSL","Surface to 18,000 MSL","1,200 AGL to FL 600"],"a":1,"e":"AIM 3-2-6: 1,200 AGL to (not including) 18,000 MSL, 4 NM each side."},
+{"t":"mc","d":"Charts","q":"Which special use airspace requires permission to enter when active?","o":["MOA","Alert area","Restricted area","Warning area"],"a":2,"e":"Restricted needs controlling agency permission when active. MOAs don’t, but be careful."},
+{"t":"mc","d":"Navigation","q":"How many satellites does a GPS receiver need for a 3-D position?","o":["3","4","5","6"],"a":1,"e":"4 for 3-D; 5 for RAIM."},
+{"t":"mc","d":"Navigation","q":"OBS 090, needle full right, TO flag. You are:","o":["North of the 090 course, needle says turn right","South of course","On the 270 radial","Past the station"],"a":0,"e":"Needle right = course is to your right. With 090 TO you’re west of the station and north of the inbound course."},
+{"t":"fill","d":"Navigation","q":"You hear no Morse ident on a VOR. Is it usable for navigation? (yes/no)","a":["no"],"e":"No ident or TEST ident = unusable."},
+{"t":"mc","d":"Performance","q":"Per the 172S POH, after touchdown on a short-field landing you should:","o":["Hold full flaps for drag","Retract flaps for better braking","Add power to stay light","Lower the nose and brake hard with full flaps"],"a":1,"e":"Flaps up puts weight on the wheels for braking."},
+{"t":"mc","d":"Performance","q":"Why lift off early on a soft-field takeoff?","o":["To reach VX sooner","To get the weight off the wheels and reduce surface drag","To avoid P-factor","It’s a POH limitation"],"a":1,"e":"Then accelerate in ground effect."},
+{"t":"mc","d":"Regs","q":"VFR cruising on a 185° magnetic course at 5,500 AGL. Correct altitude?","o":["5,500","6,500","7,500","6,000"],"a":1,"e":"180–359: even thousands + 500."},
+{"t":"mc","d":"Regs","q":"Which requires immediate NTSB notification?","o":["Blown tire on landing","In-flight fire","Bird strike with no damage","Flat spot on a tire"],"a":1,"e":"830.5 lists in-flight fire."},
+{"t":"fill","d":"Regs","q":"After an accident, the written NTSB report is due within how many days?","a":["10","ten","10 days"],"e":"830.15: 10 days; 7 days for an overdue aircraft still missing."},
+{"t":"mc","d":"Weather","q":"Which AIRMET covers moderate icing?","o":["Sierra","Tango","Zulu","Convective SIGMET"],"a":2,"e":"Zulu: icing and freezing levels."},
+{"t":"mc","d":"Weather","q":"Ceiling 2,000 BKN, visibility 4 SM. Flight category?","o":["VFR","MVFR","IFR","LIFR"],"a":1,"e":"MVFR: 1,000–3,000 ft and/or 3–5 SM."},
+{"t":"mc","d":"Weather","q":"A convective SIGMET is valid for:","o":["1 hour","2 hours","4 hours","6 hours"],"a":1,"e":"Issued at 55 past each hour, valid 2 hours."},
+{"t":"mc","d":"Weather","q":"Clear, calm night, temp/dew point spread closing. Most likely?","o":["Advection fog","Radiation fog","Upslope fog","Steam fog"],"a":1,"e":"Radiation fog: clear skies, light wind, ground cooling."},
+{"t":"mc","d":"Human factors","q":"“It won’t happen to me” is which attitude?","o":["Macho","Invulnerability","Impulsivity","Resignation"],"a":1,"e":"Antidote: it could happen to me."},
+{"t":"mc","d":"Human factors","q":"Carbon monoxide poisoning causes which hypoxia?","o":["Hypoxic","Hypemic","Stagnant","Histotoxic"],"a":1,"e":"CO binds hemoglobin so blood can’t carry oxygen."},
+{"t":"mc","d":"Night","q":"At night you see a steady red light and a steady green light on another aircraft at your altitude. It is:","o":["Crossing left to right","Headed away","Head-on","Climbing"],"a":2,"e":"Red (left wing) and green (right wing) both visible: it’s coming at you."},
+{"t":"mc","d":"Night","q":"Runway edge lights turn yellow:","o":["On the last 2,000 ft of instrument runways","At taxiway intersections","At the threshold","Never"],"a":0,"e":"Caution zone on instrument runways."},
+{"t":"mc","d":"Emergencies","q":"First step of OSU’s lost procedure?","o":["Squawk 7700","Climb when necessary for a better view","Land at the nearest field","Call the flight school"],"a":1,"e":"Climb, circle, conserve, crosscheck, communicate."},
+{"t":"frq","d":"Emergencies","q":"You inadvertently fly into a cloud on a solo XC. Walk through what you do.","k":["Go to the instruments, attitude indicator primary","Keep wings level and hold altitude","Standard-rate 180° turn back toward VFR","Contact ATC for help / declare if needed"],"e":"PHAK 17 and the AFH’s emergency procedures."},
+{"t":"frq","d":"Weather","q":"Compare the weather you’d expect ahead of a fast-moving cold front vs a warm front.","k":["Cold: narrow band, cumuliform, showers or thunderstorms","Cold: gusty winds, turbulence, good visibility after passage","Warm: wide band, stratiform, steady precipitation","Warm: low ceilings, poor visibility, fog possible"],"e":"PHAK 12."},
+{"t":"frq","d":"Regs","q":"What do you need to carry a passenger at night next week?","k":["Private certificate and current medical / BasicMed","Flight review within 24 calendar months","3 takeoffs and 3 landings in 90 days (day currency)","3 full-stop night takeoffs and landings in 90 days, 1 hr after sunset to 1 hr before sunrise"],"e":"61.56, 61.57."}
 ]
 };

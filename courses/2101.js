@@ -1,11 +1,13 @@
 // AVN 2101 Private Stage I (C172S). Sources: 2101 AU26 syllabus, 2101 block study guides (B1&2, B3, B4),
 // 2101 GL 1-6, OSU Procedures Manual Rev. 40, C172S POH, Private Pilot ACS (FAA-S-ACS-6C), 14 CFR, AIM, PHAK, AFH.
-// Append new cards to the END of cards so saved progress stays matched.
-(window.OSU=window.OSU||{})["2101"]={
-sub:"Cessna 172S. Blocks 1 to 4, ending in the Stage I check and the pre-solo written.",
-mnote:"Say the next step out loud, then tap to check. Procedures from the OSU Procedures Manual (Rev. 40), speeds from the C172S POH and OSU data sheet, standards from the Private Pilot ACS (FAA-S-ACS-6C).",
-knote:"Progress checks 20%, block tests 20% (first attempt), stage check 40% (first attempt), lessons complete 20%. Block tests need 80%. Every missed question on the Block 4 pre-solo written gets reviewed with your instructor before solo.",
-events:[
+// Edit this file with the site editor (edit.html), or by hand: it must stay valid JSON after the line ending in "=".
+// Cards are matched to saved progress by position: add new cards at the END; a deleted card stays as null.
+(window.OSU=window.OSU||{})["2101"]=
+{
+"sub":"Cessna 172S. Blocks 1 to 4, ending in the Stage I check and the pre-solo written.",
+"mnote":"Say the next step out loud, then tap to check. Procedures from the OSU Procedures Manual (Rev. 40), speeds from the C172S POH and OSU data sheet, standards from the Private Pilot ACS (FAA-S-ACS-6C).",
+"knote":"Progress checks 20%, block tests 20% (first attempt), stage check 40% (first attempt), lessons complete 20%. Block tests need 80%. Every missed question on the Block 4 pre-solo written gets reviewed with your instructor before solo.",
+"events":[
 ["FL-3 Progress Check","End of Block 1","Preflight and fundamentals of flight: straight and level, climbs, descents, turns, checklists, taxi","Instructor, toward Private ACS","Flashcards: Aircraft, OSU"],
 ["Block Test 1 & 2","Before FL-8","Turning tendencies, four forces, AOA and chord, load factor and stall speed, required documents (ARROW), 91.103 and 91.409, checklists, OSU post-flight and stall procedures, collision avoidance, crosswind taxi, altimetry, C172S V-speeds, flaps, fuel burn, oil capacity","80%","Flashcards: Aero, Regs, Aircraft"],
 ["FL-8 Progress Check","End of Block 2","Stalls, steep turns, slow flight","Private ACS","Maneuvers: Air work"],
@@ -15,22 +17,39 @@ events:[
 ["Block Test 4 (pre-solo written)","Before GL-6 / solo","Ground effect, spins, Class C and D, VFR minimums, light gun signals, towered ops, hold short, runway exit, segmented circle, OSU frequencies and reporting points, hot spots, wake turbulence, crosswind inputs, pressure and density altitude, crosswind and takeoff charts, W&B, student pilot regs, inspections, fuel, equipment, minimum altitudes, pitot-static and vacuum, METAR and TAF","80%; misses reviewed before solo","Flashcards: Regs, Weather, Performance"],
 ["FL-18 Stage I Stage Check","End of course","Private pilot maneuvers: oral plus flight on the Stage I tasks (air work, ground reference, emergencies, pattern work)","Private ACS","Everything"]
 ],
-targets:[
-{id:"fl3",n:"FL-3 Progress Check",k:"Prog check · preflight and fundamentals",ev:0,d:["Aircraft","OSU","Aero"],m:["Normal takeoff","Normal landing"]},
-{id:"bt12",n:"Block Test 1 & 2",k:"Block test",ev:1,d:["Aero","Regs","OSU","Aircraft","Altimetry"],m:[]},
-{id:"fl8",n:"FL-8 Progress Check",k:"Prog check · stalls, steep turns, slow flight",ev:2,d:["Aero","OSU","Aircraft"],m:["Pre-maneuver check","Steep turns","Slow flight","Power-off stall","Power-on stall","Spin recovery (awareness)"]},
-{id:"bt3",n:"Block Test 3",k:"Block test",ev:3,d:["Systems","OSU","Airport","Aero","Altimetry","Regs"],m:[]},
-{id:"fl12",n:"FL-12 Progress Check",k:"Prog check · all maneuvers",ev:4,d:["OSU","Aero","Systems"],m:["Pre-maneuver check","Steep turns","Slow flight","Power-off stall","Power-on stall","Rectangular course","Turns around a point","S-turns","Emergency descent","Engine failure in flight"]},
-{id:"fl17",n:"FL-17 Progress Check",k:"Prog check · pattern, ground reference, maneuvers",ev:5,d:["Airport","OSU","Aircraft"],m:"all"},
-{id:"bt4",n:"Block Test 4 (pre-solo written)",k:"Block test · pre-solo",ev:6,d:["Regs","Airport","Weather","Performance","Systems","Aero"],m:[]},
-{id:"fl18",n:"FL-18 Stage I Stage Check",k:"Stage check · oral and flight",ev:7,d:"ALL",m:"all"},
-{id:"all",n:"Everything in 2101",k:"All cards, questions and maneuvers",ev:-1,d:"ALL",m:"all"}
+"targets":[
+{"id":"fl3","n":"FL-3 Progress Check","k":"Prog check · preflight and fundamentals","ev":0,"d":["Aircraft","OSU","Aero"],"m":["Normal takeoff","Normal landing"]},
+{"id":"bt12","n":"Block Test 1 & 2","k":"Block test","ev":1,"d":["Aero","Regs","OSU","Aircraft","Altimetry"],"m":[]},
+{"id":"fl8","n":"FL-8 Progress Check","k":"Prog check · stalls, steep turns, slow flight","ev":2,"d":["Aero","OSU","Aircraft"],"m":["Pre-maneuver check","Steep turns","Slow flight","Power-off stall","Power-on stall","Spin recovery (awareness)"]},
+{"id":"bt3","n":"Block Test 3","k":"Block test","ev":3,"d":["Systems","OSU","Airport","Aero","Altimetry","Regs"],"m":[]},
+{"id":"fl12","n":"FL-12 Progress Check","k":"Prog check · all maneuvers","ev":4,"d":["OSU","Aero","Systems"],"m":["Pre-maneuver check","Steep turns","Slow flight","Power-off stall","Power-on stall","Rectangular course","Turns around a point","S-turns","Emergency descent","Engine failure in flight"]},
+{"id":"fl17","n":"FL-17 Progress Check","k":"Prog check · pattern, ground reference, maneuvers","ev":5,"d":["Airport","OSU","Aircraft"],"m":"all"},
+{"id":"bt4","n":"Block Test 4 (pre-solo written)","k":"Block test · pre-solo","ev":6,"d":["Regs","Airport","Weather","Performance","Systems","Aero"],"m":[]},
+{"id":"fl18","n":"FL-18 Stage I Stage Check","k":"Stage check · oral and flight","ev":7,"d":"ALL","m":"all"},
+{"id":"all","n":"Everything in 2101","k":"All cards, questions and maneuvers","ev":-1,"d":"ALL","m":"all"}
 ],
-useMan:["Normal takeoff","Crosswind takeoff","Normal landing","Crosswind landing","No-flap landing","Go-around","Pre-maneuver check","Steep turns","Rectangular course","Turns around a point","S-turns","Slow flight","Power-off stall","Power-on stall","Emergency descent","Engine failure in flight"],
-man:[
-{g:"Air work",n:"Spin recovery (awareness)",f:[["Min alt","3,000 AGL"],["Airplanes","C152, C172P only"],["Memory","PARE"]],acs:"Private ACS PA.VII.D is knowledge and risk only (no flight). OSU: intentional spins only in the C152 or C172P in the utility category, never solo.",s:["PH:Entry (instructor demo)","At least 3,000 AGL, pre-maneuver check","Flaps up, power idle","Hold altitude, let speed decay toward best glide −5","Raise the nose to stall","Near the stall: full aft elevator and full rudder in the spin direction, ailerons neutral","PH:Recovery (PARE)","Power: idle","Ailerons: neutral","Rudder: full opposite the rotation","Elevator: forward to break the stall","Rotation stops: neutralize rudder, level the wings","Ease out of the dive without exceeding VA or VNE, avoid a secondary stall","Cruise power, post-maneuver check"]}
+"useMan":[
+"Normal takeoff",
+"Crosswind takeoff",
+"Normal landing",
+"Crosswind landing",
+"No-flap landing",
+"Go-around",
+"Pre-maneuver check",
+"Steep turns",
+"Rectangular course",
+"Turns around a point",
+"S-turns",
+"Slow flight",
+"Power-off stall",
+"Power-on stall",
+"Emergency descent",
+"Engine failure in flight"
 ],
-cards:[
+"man":[
+{"g":"Air work","n":"Spin recovery (awareness)","f":[["Min alt","3,000 AGL"],["Airplanes","C152, C172P only"],["Memory","PARE"]],"acs":"Private ACS PA.VII.D is knowledge and risk only (no flight). OSU: intentional spins only in the C152 or C172P in the utility category, never solo.","s":["PH:Entry (instructor demo)","At least 3,000 AGL, pre-maneuver check","Flaps up, power idle","Hold altitude, let speed decay toward best glide −5","Raise the nose to stall","Near the stall: full aft elevator and full rudder in the spin direction, ailerons neutral","PH:Recovery (PARE)","Power: idle","Ailerons: neutral","Rudder: full opposite the rotation","Elevator: forward to break the stall","Rotation stops: neutralize rudder, level the wings","Ease out of the dive without exceeding VA or VNE, avoid a secondary stall","Cruise power, post-maneuver check"]}
+],
+"cards":[
 ["Aircraft","C172S VX, VY, VR?","VX <b>62</b>, VY <b>74</b>, VR <b>55</b> KIAS","POH Sec. 4; OSU data sheet"],
 ["Aircraft","C172S best glide?","<b>68 KIAS</b>","POH Sec. 3"],
 ["Aircraft","C172S VNO and VNE?","VNO <b>129</b>, VNE <b>163</b> KIAS","POH Sec. 2"],
@@ -129,28 +148,28 @@ cards:[
 ["OSU","OSU VFR minimums, dual vs solo?","Visibility <b>3 / 5 SM</b>. Ceiling local <b>1,500</b>, XC <b>2,500 AGL</b>. Max wind <b>30 / 20 kt</b>.","OSU PM Sec. 5"],
 ["OSU","OSU max training pitch and bank?","Pitch <b>+30° / −20°</b>, bank <b>60°</b>","OSU PM Sec. 5"]
 ],
-quiz:[
-{t:"mc",d:"Aero",q:"In which situation are left-turning tendencies greatest?",o:["Cruise at 2,400 RPM","Full power climb at VY","Idle descent at 90 KIAS","Steep turn at 95 KIAS"],a:1,e:"High power, low airspeed and high AOA."},
-{t:"mc",d:"Aero",q:"Your stall speed is 48 KIAS wings level. About what is it in a level 60° bank?",o:["48","56","68","96"],a:2,e:"2 g in a 60° bank raises stall speed by √2, about 1.41 × 48 ≈ 68."},
-{t:"mc",d:"Regs",q:"Which document is NOT required on board for a domestic VFR flight in an OSU 172?",o:["Airworthiness certificate","Registration","FCC station license","Weight and balance data"],a:2,e:"The radio station license is only needed for international flight."},
-{t:"mc",d:"Regs",q:"The airplane is due for a 100-hour. Which inspection may be done instead?",o:["Preflight","Annual","Transponder check","ELT check"],a:1,e:"91.409(b): an annual can substitute for a 100-hour."},
-{t:"fill",d:"Regs",q:"Day VFR fuel reserve beyond the first point of intended landing (minutes)?",a:["30","30 min","30 minutes"],e:"91.151: 30 min day, 45 min night."},
-{t:"mc",d:"Airport",q:"In the air, the tower gives you a flashing green light. Meaning?",o:["Cleared to land","Return for landing","Give way and continue circling","Airport unsafe"],a:1,e:"Flashing green in flight: return for landing (to be followed by steady green)."},
-{t:"mc",d:"Airport",q:"A red sign with white letters “9R-27L” means:",o:["You are on runway 9R-27L","Direction to runway 9R-27L","Hold short: runway holding position","Runway exit"],a:2,e:"White on red is mandatory: runway holding position."},
-{t:"mc",d:"Airport",q:"Taxiing with a quartering tailwind from the left rear. Control position?",o:["Left aileron up, elevator up","Left aileron down, elevator down","Right aileron up, elevator neutral","Ailerons neutral, elevator up"],a:1,e:"Dive away from a tailwind: aileron down on the wind side (yoke right), elevator down."},
-{t:"mc",d:"Altimetry",q:"Field elevation 900 ft, altimeter setting 30.42. Pressure altitude?",o:["400 ft","900 ft","1,400 ft","1,320 ft"],a:0,e:"(29.92 − 30.42) × 1,000 = −500; 900 − 500 = 400."},
-{t:"mc",d:"Systems",q:"With a fixed-pitch prop, the first sign of carburetor ice is:",o:["Rise in oil temperature","Loss of RPM","Loss of manifold pressure only","Rough running at full rich only"],a:1,e:"Fixed-pitch: RPM drop, then rough running."},
-{t:"mc",d:"Systems",q:"Which corrects a rising CHT in a climb?",o:["Lean the mixture and raise the nose","Enrich, reduce power, lower the nose","Turn on carb heat","Increase power for more cooling air"],a:1,e:"Rich mixture and more airflow cool the engine."},
-{t:"mc",d:"Aero",q:"Ground effect on takeoff can cause you to:",o:["Need more runway than charted","Lift off below the speed needed to climb out of it","Stall at a lower AOA","Lose elevator authority entirely"],a:1,e:"Reduced induced drag lets the airplane fly in ground effect at a speed too low to climb once out of it."},
-{t:"fill",d:"Airport",q:"Transponder code for lost communications?",a:["7600"],e:"7500 hijack, 7600 lost comms, 7700 emergency."},
-{t:"mc",d:"Regs",q:"Over a sparsely populated area, the minimum distance from any structure is:",o:["500 ft","1,000 ft","2,000 ft","No minimum"],a:0,e:"91.119(c)."},
-{t:"mc",d:"Regs",q:"A student pilot (age 22) received a third-class medical on June 3, 2026. It expires:",o:["June 30, 2028","June 3, 2031","June 30, 2031","June 30, 2027"],a:2,e:"Under 40: 60 calendar months, end of the month."},
-{t:"mc",d:"OSU",q:"OSU minimum altitude for power-on stalls in the 172?",o:["1,500 AGL","2,000 AGL","3,000 AGL","4,000 AGL"],a:1,e:"2,000 AGL; accelerated stalls and spins 3,000 AGL."},
-{t:"mc",d:"Performance",q:"High density altitude will:",o:["Shorten takeoff roll","Increase climb rate","Lengthen takeoff roll and reduce climb","Lower true airspeed at the same indicated"],a:2,e:"Less dense air: less power, less lift, less prop thrust."},
-{t:"frq",d:"Aero",q:"Explain why an airplane can stall at any airspeed and any attitude.",k:["Stall is exceeding the critical AOA","AOA is relative to the relative wind, not the horizon","Higher load factor (turn, pull) raises stall speed","So a hard pull at high speed can still stall it"],e:"The critical AOA is fixed; speed and attitude only change how close you are to it."},
-{t:"frq",d:"Regs",q:"Walk through the 91.103 preflight action you’d do for a local practice area flight vs a cross-country.",k:["All available information","Runway lengths and takeoff/landing distances for every flight","Away from the vicinity: weather reports and forecasts","Fuel requirements and alternatives if the flight can’t be completed, plus known ATC delays"],e:"Every flight: runway and performance data. Away from the airport: add weather, fuel, alternatives, delays."},
-{t:"frq",d:"Airport",q:"How do you avoid wake turbulence landing behind a departing large jet?",k:["Wake starts at its rotation point","Land before the jet’s rotation point","Stay above / avoid below its flight path","Be wary of light quartering tailwind keeping the wake on the runway"],e:"AIM 7-4-6."},
-{t:"mc",d:"Weather",q:"METAR: KOSU 121753Z 27012G20KT 10SM SCT025 BKN040 OVC090 08/M02 A3012. The ceiling is:",o:["2,500","4,000","9,000","No ceiling"],a:1,e:"First broken or overcast layer: BKN040 = 4,000 AGL."},
-{t:"mc",d:"Aero",q:"Spin recovery in the 172 begins with:",o:["Full forward elevator","Power idle and ailerons neutral","Full aileron opposite the spin","Full power"],a:1,e:"PARE: power idle, ailerons neutral, rudder opposite, elevator forward."}
+"quiz":[
+{"t":"mc","d":"Aero","q":"In which situation are left-turning tendencies greatest?","o":["Cruise at 2,400 RPM","Full power climb at VY","Idle descent at 90 KIAS","Steep turn at 95 KIAS"],"a":1,"e":"High power, low airspeed and high AOA."},
+{"t":"mc","d":"Aero","q":"Your stall speed is 48 KIAS wings level. About what is it in a level 60° bank?","o":["48","56","68","96"],"a":2,"e":"2 g in a 60° bank raises stall speed by √2, about 1.41 × 48 ≈ 68."},
+{"t":"mc","d":"Regs","q":"Which document is NOT required on board for a domestic VFR flight in an OSU 172?","o":["Airworthiness certificate","Registration","FCC station license","Weight and balance data"],"a":2,"e":"The radio station license is only needed for international flight."},
+{"t":"mc","d":"Regs","q":"The airplane is due for a 100-hour. Which inspection may be done instead?","o":["Preflight","Annual","Transponder check","ELT check"],"a":1,"e":"91.409(b): an annual can substitute for a 100-hour."},
+{"t":"fill","d":"Regs","q":"Day VFR fuel reserve beyond the first point of intended landing (minutes)?","a":["30","30 min","30 minutes"],"e":"91.151: 30 min day, 45 min night."},
+{"t":"mc","d":"Airport","q":"In the air, the tower gives you a flashing green light. Meaning?","o":["Cleared to land","Return for landing","Give way and continue circling","Airport unsafe"],"a":1,"e":"Flashing green in flight: return for landing (to be followed by steady green)."},
+{"t":"mc","d":"Airport","q":"A red sign with white letters “9R-27L” means:","o":["You are on runway 9R-27L","Direction to runway 9R-27L","Hold short: runway holding position","Runway exit"],"a":2,"e":"White on red is mandatory: runway holding position."},
+{"t":"mc","d":"Airport","q":"Taxiing with a quartering tailwind from the left rear. Control position?","o":["Left aileron up, elevator up","Left aileron down, elevator down","Right aileron up, elevator neutral","Ailerons neutral, elevator up"],"a":1,"e":"Dive away from a tailwind: aileron down on the wind side (yoke right), elevator down."},
+{"t":"mc","d":"Altimetry","q":"Field elevation 900 ft, altimeter setting 30.42. Pressure altitude?","o":["400 ft","900 ft","1,400 ft","1,320 ft"],"a":0,"e":"(29.92 − 30.42) × 1,000 = −500; 900 − 500 = 400."},
+{"t":"mc","d":"Systems","q":"With a fixed-pitch prop, the first sign of carburetor ice is:","o":["Rise in oil temperature","Loss of RPM","Loss of manifold pressure only","Rough running at full rich only"],"a":1,"e":"Fixed-pitch: RPM drop, then rough running."},
+{"t":"mc","d":"Systems","q":"Which corrects a rising CHT in a climb?","o":["Lean the mixture and raise the nose","Enrich, reduce power, lower the nose","Turn on carb heat","Increase power for more cooling air"],"a":1,"e":"Rich mixture and more airflow cool the engine."},
+{"t":"mc","d":"Aero","q":"Ground effect on takeoff can cause you to:","o":["Need more runway than charted","Lift off below the speed needed to climb out of it","Stall at a lower AOA","Lose elevator authority entirely"],"a":1,"e":"Reduced induced drag lets the airplane fly in ground effect at a speed too low to climb once out of it."},
+{"t":"fill","d":"Airport","q":"Transponder code for lost communications?","a":["7600"],"e":"7500 hijack, 7600 lost comms, 7700 emergency."},
+{"t":"mc","d":"Regs","q":"Over a sparsely populated area, the minimum distance from any structure is:","o":["500 ft","1,000 ft","2,000 ft","No minimum"],"a":0,"e":"91.119(c)."},
+{"t":"mc","d":"Regs","q":"A student pilot (age 22) received a third-class medical on June 3, 2026. It expires:","o":["June 30, 2028","June 3, 2031","June 30, 2031","June 30, 2027"],"a":2,"e":"Under 40: 60 calendar months, end of the month."},
+{"t":"mc","d":"OSU","q":"OSU minimum altitude for power-on stalls in the 172?","o":["1,500 AGL","2,000 AGL","3,000 AGL","4,000 AGL"],"a":1,"e":"2,000 AGL; accelerated stalls and spins 3,000 AGL."},
+{"t":"mc","d":"Performance","q":"High density altitude will:","o":["Shorten takeoff roll","Increase climb rate","Lengthen takeoff roll and reduce climb","Lower true airspeed at the same indicated"],"a":2,"e":"Less dense air: less power, less lift, less prop thrust."},
+{"t":"frq","d":"Aero","q":"Explain why an airplane can stall at any airspeed and any attitude.","k":["Stall is exceeding the critical AOA","AOA is relative to the relative wind, not the horizon","Higher load factor (turn, pull) raises stall speed","So a hard pull at high speed can still stall it"],"e":"The critical AOA is fixed; speed and attitude only change how close you are to it."},
+{"t":"frq","d":"Regs","q":"Walk through the 91.103 preflight action you’d do for a local practice area flight vs a cross-country.","k":["All available information","Runway lengths and takeoff/landing distances for every flight","Away from the vicinity: weather reports and forecasts","Fuel requirements and alternatives if the flight can’t be completed, plus known ATC delays"],"e":"Every flight: runway and performance data. Away from the airport: add weather, fuel, alternatives, delays."},
+{"t":"frq","d":"Airport","q":"How do you avoid wake turbulence landing behind a departing large jet?","k":["Wake starts at its rotation point","Land before the jet’s rotation point","Stay above / avoid below its flight path","Be wary of light quartering tailwind keeping the wake on the runway"],"e":"AIM 7-4-6."},
+{"t":"mc","d":"Weather","q":"METAR: KOSU 121753Z 27012G20KT 10SM SCT025 BKN040 OVC090 08/M02 A3012. The ceiling is:","o":["2,500","4,000","9,000","No ceiling"],"a":1,"e":"First broken or overcast layer: BKN040 = 4,000 AGL."},
+{"t":"mc","d":"Aero","q":"Spin recovery in the 172 begins with:","o":["Full forward elevator","Power idle and ailerons neutral","Full aileron opposite the spin","Full power"],"a":1,"e":"PARE: power idle, ailerons neutral, rudder opposite, elevator forward."}
 ]
 };
